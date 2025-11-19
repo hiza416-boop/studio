@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-truck",
+      "description": "Modern truck on a highway for the hero section",
+      "imageUrl": "https://images.unsplash.com/photo-1528797249377-0257bfb1a183?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0cnVjayUyMGhpZ2h3YXl8ZW58MHx8fHwxNzYzNTUzNTgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "truck highway"
+    },
+    {
+      "id": "fleet-tautliner",
+      "description": "A tautliner truck",
+      "imageUrl": "https://images.unsplash.com/photo-1722678078406-7752f4a23bfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0YXV0bGluZXIlMjB0cnVja3xlbnwwfHx8fDE3NjM1ODA1MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tautliner truck"
+    },
+    {
+      "id": "fleet-frigo",
+      "description": "A refrigerated truck",
+      "imageUrl": "https://images.unsplash.com/photo-1683426571481-9d3c67b77295?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZWZyaWdlcmF0ZWQlMjB0cnVja3xlbnwwfHx8fDE3NjM1MTUwNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "refrigerated truck"
+    },
+    {
+      "id": "fleet-gondola",
+      "description": "A lowboy trailer truck for heavy machinery",
+      "imageUrl": "https://images.unsplash.com/photo-1604210722789-29c044c1339d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsb3dib3klMjB0cmFpbGVyfGVufDB8fHx8MTc2MzU4MDUyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lowboy trailer"
+    },
+    {
+      "id": "fleet-light",
+      "description": "A light commercial vehicle or van",
+      "imageUrl": "https://images.unsplash.com/photo-1606711870127-b75161315ea4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsaWdodCUyMHZlaGljbGV8ZW58MHx8fHwxNzYzNTgwNTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "light vehicle"
+    },
+    {
+      "id": "about-us-office",
+      "description": "A modern office interior for the about us section",
+      "imageUrl": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBvZmZpY2V8ZW58MHx8fHwxNzYzNDU5ODUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "coverage-map",
+      "description": "A map of Western Europe",
+      "imageUrl": "https://images.unsplash.com/photo-1728985381714-8660eebcf9b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxldXJvcGUlMjBtYXB8ZW58MHx8fHwxNzYzNTQzODU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "europe map"
+    }
+  ]
 }
