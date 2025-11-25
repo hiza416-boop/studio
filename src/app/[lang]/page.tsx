@@ -10,6 +10,7 @@ import Contact from '@/components/sections/contact';
 import WhatsAppFAB from '@/components/whatsapp-fab';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
+import BlogPreview from '@/components/sections/blog-preview';
 
 export default async function LangHome({ params: { lang } }: { params: { lang: Locale } }) {
   const dictionary = await getDictionary(lang);
@@ -24,6 +25,7 @@ export default async function LangHome({ params: { lang } }: { params: { lang: L
         <About dictionary={dictionary.about} />
         <Coverage dictionary={dictionary.coverage} />
         <Advantages dictionary={dictionary.advantages} />
+        <BlogPreview dictionary={dictionary.blogPreview} lang={lang} />
         <Contact dictionary={dictionary.contact} />
       </main>
       <Footer dictionary={dictionary.footer} />

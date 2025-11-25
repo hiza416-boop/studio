@@ -13,6 +13,8 @@ import { i18n, type Locale } from '@/i18n-config';
 
 export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const isBlogPage = pathname.includes('/blog');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,14 +24,24 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const getLinkHref = (href: string) => {
+    if (isBlogPage && href.startsWith('#')) {
+      return `/${lang}/${href}`;
+    }
+    if (href.startsWith('/')) {
+        return href;
+    }
+    return href;
+  }
+
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      isScrolled ? "bg-background/80 shadow-md backdrop-blur-sm" : "bg-transparent"
+      (isScrolled || isBlogPage) ? "bg-background/80 shadow-md backdrop-blur-sm" : "bg-transparent"
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          <Link href="#inici" className="flex items-center gap-2 text-xl font-bold text-primary">
+          <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
             <Truck className="h-7 w-7" />
             <span className="hidden sm:inline">{dictionary.logoText}</span>
           </Link>
@@ -38,7 +50,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           <nav className="hidden lg:flex items-center gap-1">
             {dictionary.navLinks.map((link: any) => (
               <Button key={link.href} variant="ghost" asChild>
-                <Link href={link.href} className="text-sm font-medium">{link.label}</Link>
+                <Link href={getLinkHref(link.href)} className="text-sm font-medium">{link.label}</Link>
               </Button>
             ))}
           </nav>
@@ -55,10 +67,10 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     <span className="sr-only">{dictionary.openMenu}</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left">
+                <SheetContent side="left" className="p-0">
                   <div className="flex flex-col h-full">
                     <div className="p-4 border-b">
-                      <Link href="#inici" className="flex items-center gap-2 text-xl font-bold text-primary">
+                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
                          <Truck className="h-7 w-7" />
                          <span>{dictionary.logoTextShort}</span>
                       </Link>
@@ -66,7 +78,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     <nav className="flex flex-col gap-2 p-4">
                       {dictionary.navLinks.map((link: any) => (
                         <SheetClose asChild key={link.href}>
-                          <Link href={link.href} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+                          <Link href={getLinkHref(link.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
                             {link.label}
                           </Link>
                         </SheetClose>
@@ -90,8 +102,17 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
     const changeLanguage = (newLocale: Locale) => {
         if (!pathname) return '/';
         const segments = pathname.split('/');
-        segments[1] = newLocale;
-        router.push(segments.join('/'));
+        
+        const isBlog = segments[2] === 'blog';
+
+        if (isBlog) {
+            // For /ca/blog or /ca/blog/slug
+            segments[1] = newLocale;
+            router.push(segments.join('/'));
+        } else {
+             // For home page /ca
+            router.push(`/${newLocale}`);
+        }
     };
 
     return (

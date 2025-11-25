@@ -9,6 +9,7 @@
       { "href": "#sobre-nosaltres", "label": "Sobre nosaltres" },
       { "href": "#cobertura", "label": "Àrea de cobertura" },
       { "href": "#avantatges", "label": "Avantatges" },
+      { "href": "/ca/blog", "label": "Blog" },
       { "href": "#contacte", "label": "Contacte" }
     ],
     "openMenu": "Obrir menú",
@@ -207,6 +208,7 @@
       "links": [
         { "href": "#serveis", "label": "Serveis" },
         { "href": "#flota", "label": "Flota" },
+        { "href": "/ca/blog", "label": "Blog" },
         { "href": "#sobre-nosaltres", "label": "Sobre Nosaltres" },
         { "href": "#contacte", "label": "Contacte" }
       ]
@@ -229,5 +231,19 @@
   },
   "whatsapp": {
     "ariaLabel": "Contactar per WhatsApp"
+  },
+  "blogPreview": {
+      "title": "El Nostre Blog",
+      "subtitle": "Notícies, consells i tendències del sector del transport i la logística.",
+      "viewAll": "Veure tot el blog",
+      "readingTimeSuffix": "min de lectura"
+  },
+  "blogPage": {
+      "title": "Blog de Transibèria Logistics",
+      "subtitle": "Aquí trobaràs articles d'actualitat, anàlisis i consells pràctics sobre el món del transport per carretera i la logística."
+  },
+  "blogPost": {
+      "readingTimeSuffix": "min de lectura",
+      "backToBlog": "Tornar al blog"
   }
 }
