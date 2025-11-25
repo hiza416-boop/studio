@@ -45,6 +45,7 @@ export default async function BlogPostPage({ params: { lang, slug } }: { params:
                 alt={post.title}
                 fill
                 className="object-cover"
+                priority
               />
             </div>
             
