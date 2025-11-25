@@ -17,6 +17,68 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "transformacion-digital-logistica",
+    date: "10 de setembre de 2024",
+    readingTime: 5,
+    image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaWdpdGFsJTIwbG9naXN0aWNzfGVufDB8fHx8MTcyOTI0NzI1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+    content: {
+      ca: {
+        title: "La Transformació Digital en la Logística: Més Enllà del Transport",
+        description: "Explorem com tecnologies com la IA, l'IoT i el blockchain estan revolucionant la gestió de la cadena de subministrament.",
+        category: "Tecnologia",
+        content: `
+          <h2>Una nova era per a la logística</h2>
+          <p>La transformació digital ha deixat de ser una opció per convertir-se en una necessitat imperiosa en el sector logístic. Les empreses que adopten noves tecnologies no només optimitzen les seves operacions, sinó que també guanyen una avantatge competitiva crucial en un mercat globalitzat.</p>
+          <h3>Intel·ligència Artificial (IA) en la predicció de la demanda</h3>
+          <p>Els algoritmes d'IA analitzen grans volums de dades històriques i de mercat per predir la demanda futura amb una precisió sense precedents. Això permet una millor planificació d'inventaris, reduint costos d'emmagatzematge i evitant trencaments d'estoc.</p>
+          <h3>Internet de les Coses (IoT) per a una visibilitat total</h3>
+          <p>Els sensors IoT instal·lats en vehicles, contenidors i fins i tot en els mateixos paquets ofereixen una visibilitat en temps real de tota la cadena de subministrament. Es pot monitorar la ubicació, la temperatura, la humitat i altres condicions, garantint la integritat de la mercaderia, especialment en el transport frigorífic.</p>
+          <h3>Blockchain per a la seguretat i la transparència</h3>
+          <p>La tecnologia blockchain crea un registre immutable i transparent de cada transacció i moviment dins de la cadena de subministrament. Això augmenta la seguretat, combat la falsificació i millora la confiança entre totes les parts implicades, des del productor fins al consumidor final.</p>
+          <h3>L'automatització de magatzems</h3>
+          <p>Robots autònoms (AMR) que organitzen l'estoc, sistemes de picking automatitzat i drons per a l'inventari estan transformant els magatzems en centres altament eficients. L'automatització redueix errors humans, accelera els processos i millora la seguretat laboral.</p>
+          <p>En conclusió, la digitalització no és només implementar tecnologia, sinó reimaginar els processos logístics per ser més àgils, eficients i resilients. A Transibèria Logistics, estem compromesos amb la innovació per oferir el millor servei als nostres clients.</p>
+        `,
+      },
+      es: {
+        title: "La Transformación Digital en la Logística: Más Allá del Transporte",
+        description: "Exploramos cómo tecnologías como la IA, el IoT y el blockchain están revolucionando la gestión de la cadena de suministro.",
+        category: "Tecnología",
+        content: `
+          <h2>Una nueva era para la logística</h2>
+          <p>La transformación digital ha dejado de ser una opción para convertirse en una necesidad imperiosa en el sector logístico. Las empresas que adoptan nuevas tecnologías no solo optimizan sus operaciones, sino que también ganan una ventaja competitiva crucial en un mercado globalizado.</p>
+          <h3>Inteligencia Artificial (IA) en la predicción de la demanda</h3>
+          <p>Los algoritmos de IA analizan grandes volúmenes de datos históricos y de mercado para predecir la demanda futura con una precisión sin precedentes. Esto permite una mejor planificación de inventarios, reduciendo costes de almacenaje y evitando roturas de stock.</p>
+          <h3>Internet de las Cosas (IoT) para una visibilidad total</h3>
+          <p>Los sensores IoT instalados en vehículos, contenedores e incluso en los propios paquetes ofrecen una visibilidad en tiempo real de toda la cadena de suministro. Se puede monitorizar la ubicación, la temperatura, la humedad y otras condiciones, garantizando la integridad de la mercancía, especialmente en el transporte frigorífico.</p>
+          <h3>Blockchain para la seguridad y la transparencia</h3>
+          <p>La tecnología blockchain crea un registro inmutable y transparente de cada transacción y movimiento dentro de la cadena de suministro. Esto aumenta la seguridad, combate la falsificación y mejora la confianza entre todas las partes implicadas, desde el productor hasta el consumidor final.</p>
+          <h3>La automatización de almacenes</h3>
+          <p>Robots autónomos (AMR) que organizan el stock, sistemas de picking automatizado y drones para el inventario están transformando los almacenes en centros altamente eficientes. La automatización reduce errores humanos, acelera los procesos y mejora la seguridad laboral.</p>
+          <p>En conclusión, la digitalización no es solo implementar tecnología, sino reimaginar los procesos logísticos para ser más ágiles, eficientes y resilientes. En Transibèria Logistics, estamos comprometidos con la innovación para ofrecer el mejor servicio a nuestros clientes.</p>
+        `,
+      },
+      en: {
+        title: "The Digital Transformation in Logistics: Beyond Transportation",
+        description: "We explore how technologies like AI, IoT, and blockchain are revolutionizing supply chain management.",
+        category: "Technology",
+        content: `
+          <h2>A New Era for Logistics</h2>
+          <p>Digital transformation is no longer an option but a critical necessity in the logistics sector. Companies that adopt new technologies not only optimize their operations but also gain a crucial competitive advantage in a globalized market.</p>
+          <h3>Artificial Intelligence (AI) in Demand Forecasting</h3>
+          <p>AI algorithms analyze large volumes of historical and market data to predict future demand with unprecedented accuracy. This allows for better inventory planning, reducing storage costs and preventing stockouts.</p>
+          <h3>Internet of Things (IoT) for Total Visibility</h3>
+          <p>IoT sensors installed in vehicles, containers, and even on the packages themselves offer real-time visibility of the entire supply chain. Location, temperature, humidity, and other conditions can be monitored, ensuring the integrity of the goods, especially in refrigerated transport.</p>
+          <h3>Blockchain for Security and Transparency</h3>
+          <p>Blockchain technology creates an immutable and transparent record of every transaction and movement within the supply chain. This increases security, combats counterfeiting, and enhances trust among all parties involved, from the producer to the end consumer.</p>
+          <h3>Warehouse Automation</h3>
+          <p>Autonomous Mobile Robots (AMRs) that organize stock, automated picking systems, and drones for inventory are transforming warehouses into highly efficient centers. Automation reduces human errors, speeds up processes, and improves workplace safety.</p>
+          <p>In conclusion, digitalization is not just about implementing technology, but about reimagining logistics processes to be more agile, efficient, and resilient. At Transibèria Logistics, we are committed to innovation to offer the best service to our clients.</p>
+        `,
+      },
+    },
+  },
+  {
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
