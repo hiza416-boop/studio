@@ -1,3 +1,4 @@
+
 import { Locale } from "@/i18n-config";
 
 type PostContent = {
@@ -82,7 +83,7 @@ const posts: Post[] = [
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
-    image: "https://images.unsplash.com/photo-1579591963094-1b4a7a8f8d59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyb3V0ZSUyMG9wdGltaXphdGlvbnxlbnwwfHx8fDE3NjM1ODMwMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1547042344-327a32151344?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsb2dpc3RpY3MlMjBwbGFubmluZyUyMG1hcHxlbnwwfHx8fDE3MzEwMjI1NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
     content: {
       ca: {
         title: "5 claus per a l'optimització de rutes en el transport de mercaderies",
