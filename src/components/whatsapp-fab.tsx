@@ -9,13 +9,13 @@ const WhatsAppIcon = () => (
 );
 
 
-const WhatsAppFAB = () => {
+const WhatsAppFAB = ({ dictionary }: { dictionary: any }) => {
   return (
     <a
       href="https://wa.me/34000000000" // Replace with your actual WhatsApp number
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contactar per WhatsApp"
+      aria-label={dictionary.ariaLabel}
       className="fixed bottom-6 right-6 z-40"
     >
       <Button

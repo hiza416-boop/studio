@@ -11,23 +11,24 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 
-function SubmitButton() {
+function SubmitButton({ dictionary }: { dictionary: any }) {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" className="w-full" disabled={pending}>
-      {pending ? "Enviant..." : "Enviar sol·licitud"}
+      {pending ? dictionary.submitting : dictionary.submit}
     </Button>
   );
 }
 
-const Contact = () => {
+const Contact = ({ dictionary }: { dictionary: any }) => {
   const [state, formAction] = useFormState(submitContactForm, null);
   const { toast } = useToast();
+  const t = dictionary;
 
   useEffect(() => {
     if (state?.success) {
       toast({
-        title: "Enviat!",
+        title: t.form.toast.success.title,
         description: state.message,
       });
       // Optionally reset the form
@@ -35,86 +36,84 @@ const Contact = () => {
 
     } else if (state?.message && !state.success) {
       toast({
-        title: "Error",
+        title: t.form.toast.error.title,
         description: state.message,
         variant: 'destructive'
       });
     }
-  }, [state, toast]);
+  }, [state, toast, t]);
 
   return (
     <section id="contacte" className="py-20 lg:py-28 bg-white dark:bg-card">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary">Contacta amb nosaltres</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-primary">{t.title}</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Tens alguna pregunta o necessites un pressupost? Omple el formulari i et respondrem el més aviat possible.
+            {t.subtitle}
           </p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           <div className="lg:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle>Sol·licita un pressupost</CardTitle>
-                <CardDescription>Explica'ns què necessites i et farem una oferta a mida.</CardDescription>
+                <CardTitle>{t.form.title}</CardTitle>
+                <CardDescription>{t.form.description}</CardDescription>
               </CardHeader>
               <CardContent>
                 <form id="contact-form" action={formAction} className="space-y-4">
+                  <input type="hidden" name="lang" value={t.lang} />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label htmlFor="name">Nom</label>
-                      <Input id="name" name="name" placeholder="El teu nom complet" required />
+                      <label htmlFor="name">{t.form.fields.name.label}</label>
+                      <Input id="name" name="name" placeholder={t.form.fields.name.placeholder} required />
                       {state?.errors?.name && <p className="text-red-500 text-sm">{state.errors.name[0]}</p>}
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor="phone">Telèfon</label>
-                      <Input id="phone" name="phone" type="tel" placeholder="El teu telèfon de contacte" required />
+                      <label htmlFor="phone">{t.form.fields.phone.label}</label>
+                      <Input id="phone" name="phone" type="tel" placeholder={t.form.fields.phone.placeholder} required />
                        {state?.errors?.phone && <p className="text-red-500 text-sm">{state.errors.phone[0]}</p>}
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="email">Email</label>
-                    <Input id="email" name="email" type="email" placeholder="El teu correu electrònic" required />
+                    <label htmlFor="email">{t.form.fields.email.label}</label>
+                    <Input id="email" name="email" type="email" placeholder={t.form.fields.email.placeholder} required />
                      {state?.errors?.email && <p className="text-red-500 text-sm">{state.errors.email[0]}</p>}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <label htmlFor="serviceType">Tipus de servei</label>
+                      <label htmlFor="serviceType">{t.form.fields.serviceType.label}</label>
                       <Select name="serviceType" required>
                         <SelectTrigger id="serviceType">
-                          <SelectValue placeholder="Selecciona un servei" />
+                          <SelectValue placeholder={t.form.fields.serviceType.placeholder} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="completa">Càrrega Completa</SelectItem>
-                          <SelectItem value="fraccionada">Càrrega Fraccionada</SelectItem>
-                          <SelectItem value="urgent">Transport Urgent</SelectItem>
-                          <SelectItem value="frigorific">Transport Frigorífic</SelectItem>
-                          <SelectItem value="adr">Transport ADR</SelectItem>
-                          <SelectItem value="logistica">Logística i Emmagatzematge</SelectItem>
+                          {t.form.fields.serviceType.options.map((option: any) => (
+                            <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                        {state?.errors?.serviceType && <p className="text-red-500 text-sm">{state.errors.serviceType[0]}</p>}
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor="originDest">Origen - Destí</label>
-                      <Input id="originDest" name="originDest" placeholder="Ex: Barcelona - París" required />
+                      <label htmlFor="originDest">{t.form.fields.originDest.label}</label>
+                      <Input id="originDest" name="originDest" placeholder={t.form.fields.originDest.placeholder} required />
                        {state?.errors?.originDest && <p className="text-red-500 text-sm">{state.errors.originDest[0]}</p>}
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="message">Missatge</label>
-                    <Textarea id="message" name="message" placeholder="Descriu la teva mercaderia, mides, pes, etc." required />
+                    <label htmlFor="message">{t.form.fields.message.label}</label>
+                    <Textarea id="message" name="message" placeholder={t.form.fields.message.placeholder} required />
                      {state?.errors?.message && <p className="text-red-500 text-sm">{state.errors.message[0]}</p>}
                   </div>
                   <div>
-                    <SubmitButton />
+                    <SubmitButton dictionary={t.form.submitButton} />
                   </div>
                 </form>
               </CardContent>
             </Card>
           </div>
           <div className="space-y-6">
-            <h3 className="text-2xl font-semibold">Altres vies de contacte</h3>
+            <h3 className="text-2xl font-semibold">{t.otherContact.title}</h3>
             <div className="space-y-4 text-lg">
               <a href="tel:+34931234567" className="flex items-center gap-3 group">
                 <Phone className="h-6 w-6 text-primary group-hover:text-secondary transition-colors" />
@@ -127,8 +126,8 @@ const Contact = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                 <div>
-                  <p>Carrer de la Logística, 123</p>
-                  <p className="text-muted-foreground">08040 Barcelona, Espanya</p>
+                  <p>{t.otherContact.address.line1}</p>
+                  <p className="text-muted-foreground">{t.otherContact.address.line2}</p>
                 </div>
               </div>
             </div>

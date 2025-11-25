@@ -8,25 +8,26 @@ import Coverage from '@/components/sections/coverage';
 import Advantages from '@/components/sections/advantages';
 import Contact from '@/components/sections/contact';
 import WhatsAppFAB from '@/components/whatsapp-fab';
+import { getDictionary } from '@/lib/dictionaries';
+import { Locale } from '@/i18n-config';
 
-// This component will handle language-specific rendering
-// For now, it will render the same content as the root page.
+export default async function LangHome({ params: { lang } }: { params: { lang: Locale } }) {
+  const dictionary = await getDictionary(lang);
 
-export default function LangHome() {
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
+      <Header dictionary={dictionary.header} lang={lang} />
       <main className="flex-grow">
-        <Hero />
-        <Services />
-        <Fleet />
-        <About />
-        <Coverage />
-        <Advantages />
-        <Contact />
+        <Hero dictionary={dictionary.hero} />
+        <Services dictionary={dictionary.services} />
+        <Fleet dictionary={dictionary.fleet} />
+        <About dictionary={dictionary.about} />
+        <Coverage dictionary={dictionary.coverage} />
+        <Advantages dictionary={dictionary.advantages} />
+        <Contact dictionary={dictionary.contact} />
       </main>
-      <Footer />
-      <WhatsAppFAB />
+      <Footer dictionary={dictionary.footer} />
+      <WhatsAppFAB dictionary={dictionary.whatsapp} />
     </div>
   );
 }

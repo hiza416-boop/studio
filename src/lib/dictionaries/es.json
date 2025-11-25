@@ -1,0 +1,233 @@
+{
+  "header": {
+    "logoText": "Transibèria Logistics",
+    "logoTextShort": "Transibèria",
+    "navLinks": [
+      { "href": "#inici", "label": "Inicio" },
+      { "href": "#serveis", "label": "Servicios" },
+      { "href": "#flota", "label": "Flota" },
+      { "href": "#sobre-nosaltres", "label": "Sobre nosotros" },
+      { "href": "#cobertura", "label": "Área de cobertura" },
+      { "href": "#avantatges", "label": "Ventajas" },
+      { "href": "#contacte", "label": "Contacto" }
+    ],
+    "openMenu": "Abrir menú",
+    "languageSelector": {
+      "selectLanguage": "Seleccionar idioma",
+      "languages": {
+        "ca": "Català",
+        "es": "Español",
+        "en": "English"
+      }
+    }
+  },
+  "hero": {
+    "h1": "Transporte de mercancías por carretera nacional e internacional",
+    "p": "Soluciones logísticas eficientes, seguras y puntuales para tu empresa.",
+    "button1": "Solicitar presupuesto",
+    "button2": "Ver servicios"
+  },
+  "services": {
+    "title": "Nuestros Servicios",
+    "subtitle": "Ofrecemos una gama completa de soluciones de transporte para satisfacer todas tus necesidades logísticas.",
+    "servicesList": [
+      {
+        "icon": "Box",
+        "title": "Carga Completa (FTL)",
+        "description": "Transporte exclusivo para tu mercancía, optimizando tiempo y seguridad."
+      },
+      {
+        "icon": "Boxes",
+        "title": "Carga Fraccionada (LTL)",
+        "description": "Soluciones de grupaje flexibles y económicas para envíos más pequeños."
+      },
+      {
+        "icon": "Rocket",
+        "title": "Transporte Urgente / Exprés",
+        "description": "Entregas rápidas y puntuales para tus necesidades más urgentes, 24/7."
+      },
+      {
+        "icon": "Snowflake",
+        "title": "Transporte Frigorífico",
+        "description": "Cadena de frío garantizada para productos perecederos y sensibles a la temperatura."
+      },
+      {
+        "icon": "ShieldAlert",
+        "title": "Transporte ADR",
+        "description": "Manipulación y transporte seguro de mercancías peligrosas con personal cualificado."
+      },
+      {
+        "icon": "Warehouse",
+        "title": "Logística y Almacenaje",
+        "description": "Servicios integrales de logística, gestión de stocks y almacenaje seguro."
+      }
+    ]
+  },
+  "fleet": {
+    "title": "Nuestra Flota",
+    "subtitle": "Disponemos de una flota moderna y diversa para adaptarnos a cualquier tipo de mercancía.",
+    "fleetData": [
+      {
+        "id": "fleet-tautliner",
+        "title": "Camiones Tautliner",
+        "description": "8 unidades. Versátiles y perfectos para carga general, paletizada o a granel."
+      },
+      {
+        "id": "fleet-frigo",
+        "title": "Frigoríficos",
+        "description": "5 unidades. Equipados con tecnología de control de temperatura para mercancías sensibles."
+      },
+      {
+        "id": "fleet-gondola",
+        "title": "Góndolas",
+        "description": "3 unidades. Ideales para transporte especial de maquinaria pesada y cargas voluminosas."
+      },
+      {
+        "id": "fleet-light",
+        "title": "Vehículos Ligeros",
+        "description": "4 unidades. Para transporte urgente y distribución capilar de menos de 3.500 kg."
+      }
+    ]
+  },
+  "about": {
+    "title": "Sobre Transibèria Logistics",
+    "p1": "Somos una empresa familiar con más de 20 años de historia, dedicada a ofrecer soluciones logísticas y de transporte por carretera. Nuestra misión es conectar negocios y personas, garantizando siempre la máxima eficiencia, seguridad y puntualidad.",
+    "p2": "En Transibèria Logistics, creemos en la innovación constante, la profesionalidad de nuestro equipo y el compromiso con el medio ambiente. Cada envío es un compromiso, y cada cliente, un socio estratégico."
+  },
+  "coverage": {
+    "title": "Nuestra Área de Cobertura",
+    "subtitle": "Conectamos la Península Ibérica con los principales mercados europeos, ofreciendo una cobertura amplia y fiable.",
+    "destinationsTitle": "Principales destinos:",
+    "coverageAreas": [
+      "Península Ibérica (España y Portugal)",
+      "Francia",
+      "Italia",
+      "Benelux (Bélgica, Países Bajos, Luxemburgo)",
+      "Alemania"
+    ],
+    "customSolutions": {
+      "text": "¿Necesitas transportar a otro destino?",
+      "link": "Contáctanos"
+    }
+  },
+  "advantages": {
+    "title": "¿Por qué elegirnos?",
+    "subtitle": "Nuestro compromiso es ofrecerte un servicio que supere tus expectativas.",
+    "advantagesList": [
+      {
+        "icon": "Award",
+        "title": "+20 años de experiencia",
+        "description": "Dos décadas en el sector avalan nuestra profesionalidad y conocimiento del mercado."
+      },
+      {
+        "icon": "Truck",
+        "title": "Flota propia y moderna",
+        "description": "Control total sobre nuestros vehículos para garantizar la máxima calidad y disponibilidad."
+      },
+      {
+        "icon": "MapPin",
+        "title": "Seguimiento GPS 24h",
+        "description": "Visibilidad completa de tu mercancía en tiempo real, desde el origen hasta el destino."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Seguro de mercancía",
+        "description": "Tu carga está protegida con un seguro a todo riesgo para tu total tranquilidad."
+      },
+      {
+        "icon": "Users",
+        "title": "Conductores profesionales",
+        "description": "Un equipo de conductores expertos y en formación continua, comprometidos con la seguridad."
+      },
+      {
+        "icon": "Leaf",
+        "title": "Compromiso medioambiental",
+        "description": "Nuestra flota cumple con la normativa Euro 6, reduciendo emisiones y cuidando el planeta."
+      }
+    ]
+  },
+  "contact": {
+    "lang": "es",
+    "title": "Contacta con nosotros",
+    "subtitle": "¿Tienes alguna pregunta o necesitas un presupuesto? Rellena el formulario y te responderemos lo antes posible.",
+    "form": {
+      "title": "Solicita un presupuesto",
+      "description": "Cuéntanos qué necesitas y te haremos una oferta a medida.",
+      "fields": {
+        "name": { "label": "Nombre", "placeholder": "Tu nombre completo" },
+        "phone": { "label": "Teléfono", "placeholder": "Tu teléfono de contacto" },
+        "email": { "label": "Email", "placeholder": "Tu correo electrónico" },
+        "serviceType": {
+          "label": "Tipo de servicio",
+          "placeholder": "Selecciona un servicio",
+          "options": [
+            { "value": "completa", "label": "Carga Completa" },
+            { "value": "fraccionada", "label": "Carga Fraccionada" },
+            { "value": "urgent", "label": "Transporte Urgente" },
+            { "value": "frigorific", "label": "Transporte Frigorífico" },
+            { "value": "adr", "label": "Transporte ADR" },
+            { "value": "logistica", "label": "Logística y Almacenaje" }
+          ]
+        },
+        "originDest": { "label": "Origen - Destino", "placeholder": "Ej: Barcelona - París" },
+        "message": { "label": "Mensaje", "placeholder": "Describe tu mercancía, medidas, peso, etc." }
+      },
+      "submitButton": {
+        "submit": "Enviar solicitud",
+        "submitting": "Enviando..."
+      },
+      "toast": {
+        "success": { "title": "¡Enviado!" },
+        "error": { "title": "Error" }
+      },
+      "validationError": "Error de validación.",
+      "successMessage": "¡Mensaje enviado correctamente! Nos pondremos en contacto en breve.",
+      "errorMessage": "Error al enviar el formulario. Por favor, inténtalo de nuevo.",
+      "errors": {
+        "nameRequired": "El nombre es obligatorio.",
+        "phoneRequired": "El teléfono es obligatorio.",
+        "emailInvalid": "El email no es válido.",
+        "serviceTypeRequired": "Selecciona un tipo de servicio.",
+        "originDestRequired": "El origen y destino son obligatorios.",
+        "messageMinLength": "El mensaje debe tener al menos 10 caracteres."
+      }
+    },
+    "otherContact": {
+      "title": "Otras vías de contacto",
+      "address": {
+        "line1": "Carrer de la Logística, 123",
+        "line2": "08040 Barcelona, España"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Tu solución de confianza para el transporte de mercancías por carretera, nacional e internacional.",
+    "quickLinks": {
+      "title": "Enlaces rápidos",
+      "links": [
+        { "href": "#serveis", "label": "Servicios" },
+        { "href": "#flota", "label": "Flota" },
+        { "href": "#sobre-nosaltres", "label": "Sobre Nosotros" },
+        { "href": "#contacte", "label": "Contacto" }
+      ]
+    },
+    "contact": {
+      "title": "Contacto",
+      "details": [
+        { "text": "TRANSIBÈRIA LOGISTICS, SL" },
+        { "text": "B12345678" },
+        { "text": "Carrer de la Logística, 123" },
+        { "text": "08040 Barcelona, España" },
+        { "text": "Tel: +34 93 123 45 67", "href": "tel:+34931234567" },
+        { "text": "info@transiberia.cat", "href": "mailto:info@transiberia.cat" }
+      ]
+    },
+    "followUs": {
+      "title": "Síguenos"
+    },
+    "copy": "Todos los derechos reservados."
+  },
+  "whatsapp": {
+    "ariaLabel": "Contactar por WhatsApp"
+  }
+}

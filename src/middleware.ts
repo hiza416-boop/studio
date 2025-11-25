@@ -1,13 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-
-const locales = ['ca', 'es', 'en'];
-const defaultLocale = 'ca';
+import { i18n } from './i18n-config';
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const pathname = request.nextUrl.pathname;
 
-  const pathnameHasLocale = locales.some(
+  // `/_next/` and `/api/` are ignored by the watcher, but we need to ignore static files
+  if (
+    [
+      '/manifest.json',
+      '/favicon.ico',
+      // your other static files
+    ].includes(pathname)
+  )
+    return;
+    
+  const pathnameHasLocale = i18n.locales.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
@@ -15,7 +23,7 @@ export function middleware(request: NextRequest) {
 
   // Redirect to the default locale
   const url = request.nextUrl.clone();
-  url.pathname = `/${defaultLocale}${pathname}`;
+  url.pathname = `/${i18n.defaultLocale}${pathname}`;
   return NextResponse.redirect(url);
 }
 

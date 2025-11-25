@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const Hero = () => {
+const Hero = ({ dictionary }: { dictionary: any }) => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-truck');
 
   return (
@@ -21,17 +21,17 @@ const Hero = () => {
       <div className="absolute inset-0 bg-primary/70"></div>
       <div className="relative z-10 p-4 max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
-          Transport de mercaderies per carretera nacional i internacional
+          {dictionary.h1}
         </h1>
         <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-          Solucions logístiques eficients, segures i puntuals per a la teva empresa.
+          {dictionary.p}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" asChild className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-            <Link href="#contacte">Sol·licitar pressupost</Link>
+            <Link href="#contacte">{dictionary.button1}</Link>
           </Button>
           <Button size="lg" variant="outline" asChild className="bg-transparent border-white text-white hover:bg-white hover:text-primary">
-            <Link href="#serveis">Veure serveis</Link>
+            <Link href="#serveis">{dictionary.button2}</Link>
           </Button>
         </div>
       </div>

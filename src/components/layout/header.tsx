@@ -8,18 +8,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Menu, Truck, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
+import { i18n, type Locale } from '@/i18n-config';
 
-const navLinks = [
-  { href: '#inici', label: 'Inici' },
-  { href: '#serveis', label: 'Serveis' },
-  { href: '#flota', label: 'Flota' },
-  { href: '#sobre-nosaltres', label: 'Sobre nosaltres' },
-  { href: '#cobertura', label: 'Àrea de cobertura' },
-  { href: '#avantatges', label: 'Avantatges' },
-  { href: '#contacte', label: 'Contacte' },
-];
 
-export default function Header() {
+export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -39,12 +31,12 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           <Link href="#inici" className="flex items-center gap-2 text-xl font-bold text-primary">
             <Truck className="h-7 w-7" />
-            <span className="hidden sm:inline">Transibèria Logistics</span>
+            <span className="hidden sm:inline">{dictionary.logoText}</span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {dictionary.navLinks.map((link: any) => (
               <Button key={link.href} variant="ghost" asChild>
                 <Link href={link.href} className="text-sm font-medium">{link.label}</Link>
               </Button>
@@ -52,7 +44,7 @@ export default function Header() {
           </nav>
           
           <div className="flex items-center gap-2">
-            <LanguageSelector />
+            <LanguageSelector lang={lang} dictionary={dictionary.languageSelector} />
             
             {/* Mobile Navigation */}
             <div className="lg:hidden">
@@ -60,7 +52,7 @@ export default function Header() {
                 <SheetTrigger asChild>
                   <Button variant="outline" size="icon">
                     <Menu className="h-6 w-6" />
-                    <span className="sr-only">Obrir menú</span>
+                    <span className="sr-only">{dictionary.openMenu}</span>
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
@@ -68,11 +60,11 @@ export default function Header() {
                     <div className="p-4 border-b">
                       <Link href="#inici" className="flex items-center gap-2 text-xl font-bold text-primary">
                          <Truck className="h-7 w-7" />
-                         <span>Transibèria</span>
+                         <span>{dictionary.logoTextShort}</span>
                       </Link>
                     </div>
                     <nav className="flex flex-col gap-2 p-4">
-                      {navLinks.map((link) => (
+                      {dictionary.navLinks.map((link: any) => (
                         <SheetClose asChild key={link.href}>
                           <Link href={link.href} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
                             {link.label}
@@ -91,13 +83,15 @@ export default function Header() {
   );
 }
 
-function LanguageSelector() {
+function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any }) {
     const router = useRouter();
     const pathname = usePathname();
 
-    const changeLanguage = (lang: string) => {
-        const newPath = `/${lang}${pathname.startsWith('/ca') || pathname.startsWith('/es') || pathname.startsWith('/en') ? pathname.substring(3) : pathname}`;
-        router.push(newPath);
+    const changeLanguage = (newLocale: Locale) => {
+        if (!pathname) return '/';
+        const segments = pathname.split('/');
+        segments[1] = newLocale;
+        router.push(segments.join('/'));
     };
 
     return (
@@ -105,19 +99,15 @@ function LanguageSelector() {
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
                     <Globe className="h-5 w-5" />
-                    <span className="sr-only">Seleccionar idioma</span>
+                    <span className="sr-only">{dictionary.selectLanguage}</span>
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => changeLanguage('ca')}>
-                    Català
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => changeLanguage('es')}>
-                    Español
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => changeLanguage('en')}>
-                    English
-                </DropdownMenuItem>
+                {i18n.locales.map((locale) => (
+                    <DropdownMenuItem key={locale} onSelect={() => changeLanguage(locale)} disabled={lang === locale}>
+                        {dictionary.languages[locale]}
+                    </DropdownMenuItem>
+                ))}
             </DropdownMenuContent>
         </DropdownMenu>
     )

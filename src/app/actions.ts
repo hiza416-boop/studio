@@ -2,16 +2,24 @@
 
 import { z } from 'zod';
 
-const contactSchema = z.object({
-  name: z.string().min(2, { message: "El nom és obligatori." }),
-  phone: z.string().min(9, { message: "El telèfon és obligatori." }),
-  email: z.string().email({ message: "L'email no és vàlid." }),
-  serviceType: z.string().min(1, { message: "Selecciona un tipus de servei." }),
-  originDest: z.string().min(3, { message: "L'origen i destí són obligatoris." }),
-  message: z.string().min(10, { message: "El missatge ha de tenir almenys 10 caràcters." }),
+const createContactSchema = (t: any) => z.object({
+  name: z.string().min(2, { message: t.nameRequired }),
+  phone: z.string().min(9, { message: t.phoneRequired }),
+  email: z.string().email({ message: t.emailInvalid }),
+  serviceType: z.string().min(1, { message: t.serviceTypeRequired }),
+  originDest: z.string().min(3, { message: t.originDestRequired }),
+  message: z.string().min(10, { message: t.messageMinLength }),
 });
 
+
 export async function submitContactForm(prevState: any, formData: FormData) {
+  const lang = formData.get('lang') || 'ca';
+  // Lazy load the dictionary to avoid importing all languages on every request
+  const dictionary = (await import(`@/lib/dictionaries/${lang}.json`)).default;
+  const t = dictionary.contact.form.errors;
+
+  const contactSchema = createContactSchema(t);
+
   try {
     const data = Object.fromEntries(formData.entries());
     const validatedFields = contactSchema.safeParse(data);
@@ -19,7 +27,7 @@ export async function submitContactForm(prevState: any, formData: FormData) {
     if (!validatedFields.success) {
       return {
         errors: validatedFields.error.flatten().fieldErrors,
-        message: 'Error de validació.',
+        message: dictionary.contact.form.validationError,
       };
     }
 
@@ -28,9 +36,9 @@ export async function submitContactForm(prevState: any, formData: FormData) {
 
     // Here you would typically send an email, save to a database, etc.
     
-    return { success: true, message: "Missatge enviat correctament! Ens posarem en contacte aviat." };
+    return { success: true, message: dictionary.contact.form.successMessage };
   } catch (error) {
     console.error(error);
-    return { success: false, message: "Error en enviar el formulari. Si us plau, intenta-ho de nou." };
+    return { success: false, message: dictionary.contact.form.errorMessage };
   }
 }
