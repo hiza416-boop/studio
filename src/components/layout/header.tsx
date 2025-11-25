@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Menu, Truck, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -68,23 +68,22 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="p-0">
-                  <div className="flex flex-col h-full">
-                    <div className="p-4 border-b">
-                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-                         <Truck className="h-7 w-7" />
-                         <span>{dictionary.logoTextShort}</span>
-                      </Link>
-                    </div>
-                    <nav className="flex flex-col gap-2 p-4">
-                      {dictionary.navLinks.map((link: any) => (
-                        <SheetClose asChild key={link.href}>
-                          <Link href={getLinkHref(link.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
-                            {link.label}
-                          </Link>
-                        </SheetClose>
-                      ))}
-                    </nav>
-                  </div>
+                  <SheetHeader className="p-4 border-b">
+                    <SheetTitle className="sr-only">{dictionary.mobileMenuTitle}</SheetTitle>
+                    <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
+                        <Truck className="h-7 w-7" />
+                        <span>{dictionary.logoTextShort}</span>
+                    </Link>
+                  </SheetHeader>
+                  <nav className="flex flex-col gap-2 p-4">
+                    {dictionary.navLinks.map((link: any) => (
+                      <SheetClose asChild key={link.href}>
+                        <Link href={getLinkHref(link.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+                          {link.label}
+                        </Link>
+                      </SheetClose>
+                    ))}
+                  </nav>
                 </SheetContent>
               </Sheet>
             </div>

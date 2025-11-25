@@ -13,6 +13,7 @@
       { "href": "#contacte", "label": "Contacte" }
     ],
     "openMenu": "Obrir menú",
+    "mobileMenuTitle": "Menú principal",
     "languageSelector": {
       "selectLanguage": "Seleccionar idioma",
       "languages": {
