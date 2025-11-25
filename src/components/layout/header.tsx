@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/s
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Menu, Truck, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { usePathname, useRouter } from 'next/navigation';
 
 const navLinks = [
   { href: '#inici', label: 'Inici' },
@@ -91,6 +92,14 @@ export default function Header() {
 }
 
 function LanguageSelector() {
+    const router = useRouter();
+    const pathname = usePathname();
+
+    const changeLanguage = (lang: string) => {
+        const newPath = `/${lang}${pathname.startsWith('/ca') || pathname.startsWith('/es') || pathname.startsWith('/en') ? pathname.substring(3) : pathname}`;
+        router.push(newPath);
+    };
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -100,13 +109,13 @@ function LanguageSelector() {
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-                <DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => changeLanguage('ca')}>
                     Català
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => changeLanguage('es')}>
                     Español
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => changeLanguage('en')}>
                     English
                 </DropdownMenuItem>
             </DropdownMenuContent>

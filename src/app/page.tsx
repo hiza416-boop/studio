@@ -1,3 +1,6 @@
+// This page will be removed in favor of /[lang]/page.tsx by the middleware
+// It can be an empty component or redirect, but for now we leave it as is
+// so existing structure is not completely broken if middleware fails.
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import Hero from '@/components/sections/hero';
