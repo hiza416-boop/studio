@@ -83,7 +83,7 @@ const posts: Post[] = [
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmcmVpZ2h0JTIwdHJhbnNwb3J0fGVufDB8fHx8MTc2NDExNjgxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "/RUTABLOG.JPG",
     content: {
       ca: {
         title: "5 claus per a l'optimització de rutes en el transport de mercaderies",
