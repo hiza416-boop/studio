@@ -83,7 +83,7 @@ const posts: Post[] = [
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
-    image: "https://images.unsplash.com/photo-1547042344-327a32151344?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsb2dpc3RpY3MlMjBwbGFubmluZyUyMG1hcHxlbnwwfHx8fDE3MzEwMjI1NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "https://images.unsplash.com/photo-1583344689033-280595357335?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkaWdpdGFsJTIwbWFwJTIwcm91dGUlMjBwbGFubmluZ3xlbnwwfHx8fDE3NjM2MDM3ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
     content: {
       ca: {
         title: "5 claus per a l'optimització de rutes en el transport de mercaderies",
@@ -169,7 +169,7 @@ const posts: Post[] = [
             <li><strong>Flux d'aire adequat:</strong> Una correcta estiba de la càrrega, deixant espais per a la circulació de l'aire fred, és crucial per mantenir una temperatura homogènia.</li>
             <li><strong>Personal format:</strong> Els conductors i operaris han de ser conscients de la importància de minimitzar les obertures de portes i actuar ràpidament davant qualsevol alarma de temperatura.</li>
           </ul>
-          <p>A Transibèria Logistics, ens prenem molt seriosament la cadena de fred. La nostra flota de frigorífics està equipada amb la tecnologia més avançada i el nostre personal rep formació contínua per garantir que la teva mercaderia arribi sempre en perfectes condicions.</p>
+          <p>A Transibèria Logistics, ens prenem molt seriosament la cadena de fred. La nostra flota de frigorífics està equipada amb la tecnologia més avançada i el nostro personal rep formació contínua per garantir que la teva mercaderia arribi sempre en perfectes condicions.</p>
         `,
       },
       es: {
