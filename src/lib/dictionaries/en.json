@@ -3,14 +3,14 @@
     "logoText": "Transibèria Logistics",
     "logoTextShort": "Transibèria",
     "navLinks": [
-      { "href": "#inici", "label": "Home" },
-      { "href": "#serveis", "label": "Services" },
-      { "href": "#flota", "label": "Fleet" },
-      { "href": "#sobre-nosaltres", "label": "About us" },
-      { "href": "#cobertura", "label": "Coverage Area" },
-      { "href": "#avantatges", "label": "Advantages" },
-      { "href": "/en/blog", "label": "Blog" },
-      { "href": "#contacte", "label": "Contact" }
+      { "href": "/", "label": "Home" },
+      { "href": "/services", "label": "Services" },
+      { "href": "/fleet", "label": "Fleet" },
+      { "href": "/about-us", "label": "About us" },
+      { "href": "/coverage", "label": "Coverage Area" },
+      { "href": "/advantages", "label": "Advantages" },
+      { "href": "/blog", "label": "Blog" },
+      { "href": "/contact", "label": "Contact" }
     ],
     "openMenu": "Open menu",
     "mobileMenuTitle": "Main menu",
@@ -207,11 +207,11 @@
     "quickLinks": {
       "title": "Quick Links",
       "links": [
-        { "href": "#serveis", "label": "Services" },
-        { "href": "#flota", "label": "Fleet" },
-        { "href": "/en/blog", "label": "Blog" },
-        { "href": "#sobre-nosaltres", "label": "About Us" },
-        { "href": "#contacte", "label": "Contact" }
+        { "href": "/services", "label": "Services" },
+        { "href": "/fleet", "label": "Fleet" },
+        { "href": "/blog", "label": "Blog" },
+        { "href": "/about-us", "label": "About Us" },
+        { "href": "/contact", "label": "Contact" }
       ]
     },
     "contact": {

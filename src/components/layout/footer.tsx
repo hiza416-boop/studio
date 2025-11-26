@@ -9,7 +9,7 @@ const Footer = ({ dictionary }: { dictionary: any }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <Link href="#inici" className="flex items-center gap-2 text-xl font-bold">
+            <Link href="/" className="flex items-center gap-2 text-xl font-bold">
               <Image src="/LOGOTRANSIBERIA.JPG" alt="Logotip" width={28} height={28} className="h-7 w-7" />
               <span>Transibèria Logistics</span>
             </Link>
