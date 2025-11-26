@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Menu, Truck, Globe } from 'lucide-react';
+import { Menu, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
@@ -42,7 +43,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-            <Truck className="h-7 w-7" />
+            <Image src="/logo.png" alt="Logotip" width={32} height={32} className="h-8 w-8" />
             <span className="hidden sm:inline">{dictionary.logoText}</span>
           </Link>
 
@@ -71,7 +72,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   <SheetHeader className="p-4 border-b">
                     <SheetTitle className="sr-only">{dictionary.mobileMenuTitle}</SheetTitle>
                     <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-                        <Truck className="h-7 w-7" />
+                        <Image src="/logo.png" alt="Logotip" width={32} height={32} className="h-8 w-8" />
                         <span>{dictionary.logoTextShort}</span>
                     </Link>
                   </SheetHeader>
