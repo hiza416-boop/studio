@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Menu, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -30,7 +30,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       return `/${lang}/${href}`;
     }
     if (href.startsWith('/')) {
-        return href;
+        return `/${lang}${href.substring(3)}`;
     }
     return href;
   }
@@ -69,9 +69,9 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="p-0">
-                  <SheetHeader className="p-4 border-b">
+                   <SheetHeader className="p-4 border-b">
                     <SheetTitle className="sr-only">{dictionary.mobileMenuTitle}</SheetTitle>
-                    <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
+                     <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
                         <Image src="/logo.png" alt="Logotip" width={32} height={32} className="h-8 w-8" />
                         <span>{dictionary.logoTextShort}</span>
                     </Link>
@@ -102,17 +102,8 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
     const changeLanguage = (newLocale: Locale) => {
         if (!pathname) return '/';
         const segments = pathname.split('/');
-        
-        const isBlog = segments[2] === 'blog';
-
-        if (isBlog) {
-            // For /ca/blog or /ca/blog/slug
-            segments[1] = newLocale;
-            router.push(segments.join('/'));
-        } else {
-             // For home page /ca
-            router.push(`/${newLocale}`);
-        }
+        segments[1] = newLocale;
+        router.push(segments.join('/'));
     };
 
     return (
