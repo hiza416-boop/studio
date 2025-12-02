@@ -21,7 +21,7 @@ const posts: Post[] = [
     slug: "transformacion-digital-logistica",
     date: "10 de setembre de 2024",
     readingTime: 5,
-    image: "/RUTABLOG.JPG",
+    image: "https://images.unsplash.com/photo-1605792657660-596af9009e82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsb2dpc3RpY3MlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc2NDE1OTk1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
     content: {
       ca: {
         title: "La Transformació Digital en la Logística: Més Enllà del Transport",
@@ -83,7 +83,7 @@ const posts: Post[] = [
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
-    image: "/RUTABLOG.JPG",
+    image: "https://images.unsplash.com/photo-1578574577315-3fbeb0ce9206?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb3V0ZSUyMHBsYW5uaW5nJTIwbWFwfGVufDB8fHx8MTc2NDE2MDAwMnww&ixlib=rb-4.1.0&q=80&w=1080",
     content: {
       ca: {
         title: "5 claus per a l'optimització de rutes en el transport de mercaderies",
@@ -409,4 +409,3 @@ export function getPostBySlug(slug: string, lang: Locale): MappedPost | undefine
   }
   return mapPost(post, lang);
 }
-
