@@ -21,7 +21,7 @@ const posts: Post[] = [
     slug: "transformacion-digital-logistica",
     date: "10 de setembre de 2024",
     readingTime: 5,
-    image: "https://images.unsplash.com/photo-1577562529883-5840634c3de4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsb2dpc3RpY3N8ZW58MHx8fHwxNzY0MTE2NzU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "/RUTABLOG.JPG",
     content: {
       ca: {
         title: "La Transformació Digital en la Logística: Més Enllà del Transport",
@@ -312,6 +312,68 @@ const posts: Post[] = [
         `
       }
     }
+  },
+  {
+    slug: "logistica-sostenible-futur-transport",
+    date: "20 de setembre de 2024",
+    readingTime: 5,
+    image: "https://images.unsplash.com/photo-1621287636601-2a1834240905?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlbGVjdHJpYyUyMHRydWNrfGVufDB8fHx8MTc2NDExNjk1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+    content: {
+      ca: {
+        title: "Logística Sostenible: El Futur Verd del Transport",
+        description: "Com la indústria logística està adoptant pràctiques més ecològiques per reduir el seu impacte ambiental i avançar cap a un futur més verd.",
+        category: "Sostenibilitat",
+        content: `
+          <h2>El camí cap a una logística verda</h2>
+          <p>La sostenibilitat ha passat de ser una tendència a una necessitat estratègica per al sector del transport. Reduir la petjada de carboni no només és una responsabilitat ambiental, sinó també una demanda creixent per part dels consumidors i una via per a la innovació i l'eficiència.</p>
+          <h3>Vehicles Elèctrics i Combustibles Alternatius</h3>
+          <p>La transició cap a flotes de vehicles elèctrics o que utilitzen combustibles alternatius com l'hidrogen verd o el GNL (Gas Natural Liquat) és un pas fonamental. Aquests vehicles redueixen dràsticament les emissions de gasos d'efecte hivernacle i la contaminació acústica a les ciutats.</p>
+          <h3>Optimització de Rutes i Càrregues</h3>
+          <p>Com vam veure en un article anterior, l'optimització de rutes és clau. Planificar els trajectes més eficients i consolidar les càrregues per maximitzar la capacitat dels camions redueix el consum de combustible i el nombre de vehicles a la carretera.</p>
+          <h3>L'Embalatge Ecològic (Packaging)</h3>
+          <p>La sostenibilitat també arriba a l'embalatge. Utilitzar materials reciclats, reciclables o biodegradables i optimitzar la mida dels paquets per evitar l'ús innecessari de material i reduir el volum transportat, és una pràctica cada cop més estesa.</p>
+          <h3>Economia Circular a la Logística</h3>
+          <p>Implementar un model d'economia circular, conegut com a logística inversa, és una altra clau. Consisteix a gestionar eficientment la devolució de productes, la seva reparació, reciclatge o reutilització, tancant el cicle de vida del producte i minimitzant els residus.</p>
+          <p>El futur de la logística serà verd, o no serà. A Transibèria Logistics estem compromesos a integrar pràctiques sostenibles en totes les nostres operacions, contribuint a un planeta més saludable per a les properes generacions.</p>
+        `
+      },
+      es: {
+        title: "Logística Sostenible: El Futuro Verde del Transporte",
+        description: "Cómo la industria logística está adoptando prácticas más ecológicas para reducir su impacto ambiental y avanzar hacia un futuro más verde.",
+        category: "Sostenibilidad",
+        content: `
+          <h2>El camino hacia una logística verde</h2>
+          <p>La sostenibilidad ha pasado de ser una tendencia a una necesidad estratégica para el sector del transporte. Reducir la huella de carbono no solo es una responsabilidad ambiental, sino también una demanda creciente por parte de los consumidores y una vía para la innovación y la eficiencia.</p>
+          <h3>Vehículos Eléctricos y Combustibles Alternativos</h3>
+          <p>La transición hacia flotas de vehículos eléctricos o que utilizan combustibles alternativos como el hidrógeno verde o el GNL (Gas Natural Licuado) es un paso fundamental. Estos vehículos reducen drásticamente las emisiones de gases de efecto invernadero y la contaminación acústica en las ciudades.</p>
+          <h3>Optimización de Rutas y Cargas</h3>
+          <p>Como vimos en un artículo anterior, la optimización de rutas es clave. Planificar los trayectos más eficientes y consolidar las cargas para maximizar la capacidad de los camiones reduce el consumo de combustible y el número de vehículos en la carretera.</p>
+          <h3>El Embalaje Ecológico (Packaging)</h3>
+          <p>La sostenibilidad también llega al embalaje. Utilizar materiales reciclados, reciclables o biodegradables y optimizar el tamaño de los paquetes para evitar el uso innecesario de material y reducir el volumen transportado, es una práctica cada vez más extendida.</p>
+          <h3>Economía Circular en la Logística</h3>
+          <p>Implementar un modelo de economía circular, conocido como logística inversa, es otra clave. Consiste en gestionar eficientemente la devolución de productos, su reparación, reciclaje o reutilización, cerrando el ciclo de vida del producto y minimizando los residuos.</p>
+          <p>El futuro de la logística será verde, o no será. En Transibèria Logistics estamos comprometidos a integrar prácticas sostenibles en todas nuestras operaciones, contribuyendo a un planeta más saludable para las próximas generaciones.</p>
+        `
+      },
+      en: {
+        title: "Sustainable Logistics: The Green Future of Transport",
+        description: "How the logistics industry is adopting more environmentally friendly practices to reduce its environmental impact and move towards a greener future.",
+        category: "Sustainability",
+        content: `
+          <h2>The Path to Green Logistics</h2>
+          <p>Sustainability has evolved from a trend to a strategic necessity for the transport sector. Reducing the carbon footprint is not only an environmental responsibility but also a growing demand from consumers and a pathway to innovation and efficiency.</p>
+          <h3>Electric Vehicles and Alternative Fuels</h3>
+          <p>The transition to fleets of electric vehicles or those using alternative fuels such as green hydrogen or LNG (Liquefied Natural Gas) is a fundamental step. These vehicles drastically reduce greenhouse gas emissions and noise pollution in cities.</p>
+          <h3>Route and Load Optimization</h3>
+          <p>As we saw in a previous article, route optimization is key. Planning the most efficient routes and consolidating loads to maximize truck capacity reduces fuel consumption and the number of vehicles on the road.</p>
+          <h3>Eco-friendly Packaging</h3>
+          <p>Sustainability also extends to packaging. Using recycled, recyclable, or biodegradable materials and optimizing package sizes to avoid unnecessary material use and reduce transported volume is an increasingly common practice.</p>
+          <h3>Circular Economy in Logistics</h3>
+          <p>Implementing a circular economy model, known as reverse logistics, is another key. It involves efficiently managing product returns, their repair, recycling, or reuse, closing the product life cycle and minimizing waste.</p>
+          <p>The future of logistics will be green, or it will not be. At Transibèria Logistics, we are committed to integrating sustainable practices into all our operations, contributing to a healthier planet for future generations.</p>
+        `
+      }
+    }
   }
 ];
 
@@ -347,3 +409,4 @@ export function getPostBySlug(slug: string, lang: Locale): MappedPost | undefine
   }
   return mapPost(post, lang);
 }
+
