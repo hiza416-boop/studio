@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Menu, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -12,6 +11,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
 import { DialogTitle } from '@radix-ui/react-dialog';
 
+
+const Logo = () => (
+    <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" className="h-8 w-8">
+      <rect width="100" height="100" rx="20" fill="hsl(var(--primary))" />
+      <path d="M25 30 H75 V40 H55 V70 H45 V40 H25 Z" fill="hsl(var(--primary-foreground))" />
+    </svg>
+  );
 
 export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,7 +52,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-            <Image src="/LOGOTRANSIBERIA.JPG" alt="Logotip" width={32} height={32} className="h-8 w-8" />
+            <Logo />
             <span className="hidden sm:inline">{dictionary.logoText}</span>
           </Link>
 
@@ -75,7 +81,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                    <SheetHeader className="p-4 border-b">
                     <DialogTitle className="sr-only">{dictionary.mobileMenuTitle}</DialogTitle>
                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-                        <Image src="/LOGOTRANSIBERIA.JPG" alt="Logotip" width={32} height={32} className="h-8 w-8" />
+                        <Logo />
                         <span>{dictionary.logoTextShort}</span>
                     </Link>
                   </SheetHeader>
