@@ -1,47 +1,14 @@
 "use client";
 
-import { useActionState, useEffect } from 'react';
-import { useFormStatus } from 'react-dom';
-import { submitContactForm } from '@/app/actions';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Phone, Mail, MapPin } from 'lucide-react';
-import { useToast } from "@/hooks/use-toast";
-
-function SubmitButton({ dictionary }: { dictionary: any }) {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" className="w-full" disabled={pending}>
-      {pending ? dictionary.submitting : dictionary.submit}
-    </Button>
-  );
-}
 
 const Contact = ({ dictionary }: { dictionary: any }) => {
-  const [state, formAction] = useActionState(submitContactForm, null);
-  const { toast } = useToast();
   const t = dictionary;
-
-  useEffect(() => {
-    if (state?.success) {
-      toast({
-        title: t.form.toast.success.title,
-        description: state.message,
-      });
-      // Optionally reset the form
-      (document.getElementById('contact-form') as HTMLFormElement)?.reset();
-
-    } else if (state?.message && !state.success) {
-      toast({
-        title: t.form.toast.error.title,
-        description: state.message,
-        variant: 'destructive'
-      });
-    }
-  }, [state, toast, t]);
 
   return (
     <section id="contacte" className="py-20 lg:py-28 bg-white dark:bg-card">
@@ -60,24 +27,20 @@ const Contact = ({ dictionary }: { dictionary: any }) => {
                 <CardDescription>{t.form.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <form id="contact-form" action={formAction} className="space-y-4">
-                  <input type="hidden" name="lang" value={t.lang} />
+                <form action="https://formspree.io/f/xgvgylgv" method="POST" className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
                       <label htmlFor="name">{t.form.fields.name.label}</label>
                       <Input id="name" name="name" placeholder={t.form.fields.name.placeholder} required />
-                      {state?.errors?.name && <p className="text-red-500 text-sm">{state.errors.name[0]}</p>}
                     </div>
                     <div className="space-y-1">
                       <label htmlFor="phone">{t.form.fields.phone.label}</label>
                       <Input id="phone" name="phone" type="tel" placeholder={t.form.fields.phone.placeholder} required />
-                       {state?.errors?.phone && <p className="text-red-500 text-sm">{state.errors.phone[0]}</p>}
                     </div>
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="email">{t.form.fields.email.label}</label>
                     <Input id="email" name="email" type="email" placeholder={t.form.fields.email.placeholder} required />
-                     {state?.errors?.email && <p className="text-red-500 text-sm">{state.errors.email[0]}</p>}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
@@ -92,21 +55,20 @@ const Contact = ({ dictionary }: { dictionary: any }) => {
                           ))}
                         </SelectContent>
                       </Select>
-                       {state?.errors?.serviceType && <p className="text-red-500 text-sm">{state.errors.serviceType[0]}</p>}
                     </div>
                     <div className="space-y-1">
                       <label htmlFor="originDest">{t.form.fields.originDest.label}</label>
                       <Input id="originDest" name="originDest" placeholder={t.form.fields.originDest.placeholder} required />
-                       {state?.errors?.originDest && <p className="text-red-500 text-sm">{state.errors.originDest[0]}</p>}
                     </div>
                   </div>
                   <div className="space-y-1">
                     <label htmlFor="message">{t.form.fields.message.label}</label>
                     <Textarea id="message" name="message" placeholder={t.form.fields.message.placeholder} required />
-                     {state?.errors?.message && <p className="text-red-500 text-sm">{state.errors.message[0]}</p>}
                   </div>
                   <div>
-                    <SubmitButton dictionary={t.form.submitButton} />
+                    <Button type="submit" className="w-full">
+                      {t.form.submitButton.submit}
+                    </Button>
                   </div>
                 </form>
               </CardContent>
