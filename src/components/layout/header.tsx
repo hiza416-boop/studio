@@ -33,30 +33,29 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }, [isHomePage]);
 
   const getLinkHref = (href: string) => {
-    return `/${lang}${href}`;
-  }
-
-  const getMobileLinkHref = (href: string) => {
     // For single page anchors on the home page
     if (href === '/') {
         return `/${lang}`;
     }
-    if (isHomePage) {
-        // Special mapping for slugs that differ from section names
-        const slugMap: { [key: string]: string } = {
-            '/sobre-nosaltres': '#sobre-nosaltres',
-            '/contacte': '#contacte',
-            '/serveis': '#serveis',
-            '/flota': '#flota',
-            '/cobertura': '#cobertura',
-            '/avantatges': '#avantatges'
-        };
+    
+    // Special mapping for slugs that differ from section names
+    const slugMap: { [key: string]: string } = {
+        '/sobre-nosaltres': '#sobre-nosaltres',
+        '/contacte': '#contacte',
+        '/serveis': '#serveis',
+        '/flota': '#flota',
+        '/cobertura': '#cobertura',
+        '/avantatges': '#avantatges'
+    };
+
+    if(isHomePage) {
         const sectionId = slugMap[href as keyof typeof slugMap];
         if (sectionId) {
-            return sectionId;
+            return `/${lang}${sectionId}`;
         }
     }
-    // For other pages, return the standard multi-page link
+    
+    // For other pages (like /blog), return the standard multi-page link
     return `/${lang}${href}`;
 }
 
@@ -104,7 +103,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   <nav className="flex flex-col gap-2 p-4">
                     {dictionary.navLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
-                        <Link href={getMobileLinkHref(link.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+                        <Link href={getLinkHref(link.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
                           {link.label}
                         </Link>
                       </SheetClose>

@@ -10,6 +10,7 @@ import Fleet from '@/components/sections/fleet';
 import About from '@/components/sections/about';
 import Coverage from '@/components/sections/coverage';
 import Advantages from '@/components/sections/advantages';
+import Contact from '@/components/sections/contact';
 
 export default async function LangHome({ params: { lang } }: { params: { lang: Locale } }) {
   const dictionary = await getDictionary(lang);
@@ -25,6 +26,7 @@ export default async function LangHome({ params: { lang } }: { params: { lang: L
         <Coverage dictionary={dictionary.coverage} />
         <Advantages dictionary={dictionary.advantages} />
         <BlogPreview dictionary={dictionary.blogPreview} lang={lang} />
+        <Contact dictionary={dictionary.contact} />
       </main>
       <Footer dictionary={dictionary.footer} />
       <WhatsAppFAB dictionary={dictionary.whatsapp} />
