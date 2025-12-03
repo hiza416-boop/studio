@@ -13,7 +13,7 @@ export function middleware(request: NextRequest) {
       '/LOGOTRANSIBERIA.JPG',
       '/RUTABLOG.JPG',
       '/logo.png',
-    ].includes(pathname) || pathname.startsWith('/_next/') || pathname.startsWith('/api/')
+    ].some(p => pathname.endsWith(p)) || pathname.startsWith('/_next/') || pathname.startsWith('/api/')
   ) {
     return;
   }
@@ -38,3 +38,5 @@ export const config = {
     '/((?!api|_next/static|_next/image|favicon.ico|images).*)',
   ],
 };
+
+    
