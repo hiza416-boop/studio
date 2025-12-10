@@ -1,13 +1,24 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getPostBySlug } from "@/lib/blog-posts";
+import { getPostBySlug, getPosts } from "@/lib/blog-posts";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { getDictionary } from "@/lib/dictionaries";
-import { Locale } from "@/i18n-config";
+import { i18n, type Locale } from "@/i18n-config";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
+
+export async function generateStaticParams() {
+  const posts = getPosts('ca'); // We can use any locale, slugs are the same
+  const allParams = i18n.locales.flatMap((lang) => 
+    posts.map((post) => ({
+      lang: lang,
+      slug: post.slug,
+    }))
+  );
+  return allParams;
+}
 
 export default async function BlogPostPage({ params: { lang, slug } }: { params: { lang: Locale, slug: string } }) {
   const dictionary = await getDictionary(lang);
