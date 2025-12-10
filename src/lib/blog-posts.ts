@@ -13,7 +13,7 @@ type Post = {
   date: string;
   readingTime: number;
   image: string;
-  content: Record<Locale, PostContent>;
+  content: Partial<Record<Locale, PostContent>>;
 };
 
 const posts: Post[] = [
@@ -390,18 +390,22 @@ type MappedPost = {
     content: string;
 }
 
-function mapPost(post: Post, lang: Locale): MappedPost {
+function mapPost(post: Post, lang: Locale): MappedPost | undefined {
+    const content = post.content[lang];
+    if (!content) {
+        return undefined;
+    }
     return {
         slug: post.slug,
         date: post.date,
         readingTime: post.readingTime,
         image: post.image,
-        ...post.content[lang]
+        ...content
     }
 }
 
 export function getPosts(lang: Locale): MappedPost[] {
-  return posts.map(p => mapPost(p, lang));
+  return posts.map(p => mapPost(p, lang)).filter((p): p is MappedPost => p !== undefined);
 }
 
 export function getPostBySlug(slug: string, lang: Locale): MappedPost | undefined {
