@@ -18,7 +18,8 @@ export async function generateStaticParams() {
   );
 }
 
-export default async function BlogPostPage({ params: { lang, slug } }: { params: { lang: Locale, slug: string } }) {
+export default async function BlogPostPage({ params }: { params: { lang: Locale, slug: string } }) {
+  const { lang, slug } = params;
   const dictionary = await getDictionary(lang);
   const post = getPostBySlug(slug, lang);
 
@@ -70,5 +71,3 @@ export default async function BlogPostPage({ params: { lang, slug } }: { params:
     </div>
   );
 }
-
-    
