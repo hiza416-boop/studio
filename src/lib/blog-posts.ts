@@ -377,6 +377,8 @@ const posts: Post[] = [
   }
 ];
 
+export const rawPosts: Post[] = posts;
+
 type MappedPost = {
     slug: string;
     date: string;

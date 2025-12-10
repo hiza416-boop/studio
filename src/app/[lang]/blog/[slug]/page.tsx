@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getPostBySlug, getPosts } from "@/lib/blog-posts";
+import { getPostBySlug, rawPosts } from "@/lib/blog-posts";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { getDictionary } from "@/lib/dictionaries";
@@ -10,9 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 
 export async function generateStaticParams() {
-  const posts = getPosts('ca'); // Slugs are the same for all languages
   return i18n.locales.flatMap((lang) =>
-    posts.map((post) => ({
+    rawPosts.map((post) => ({
       lang: lang,
       slug: post.slug,
     }))
@@ -72,25 +71,4 @@ export default async function BlogPostPage({ params: { lang, slug } }: { params:
   );
 }
 
-// Add prose styles to globals.css if they are not there
-// You might need to install @tailwindcss/typography
-// In globals.css:
-/*
-@layer base {
-  .prose {
-    @apply text-foreground;
-  }
-  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-    @apply text-primary;
-  }
-  .prose a {
-    @apply text-secondary;
-  }
-  .prose strong {
-    @apply text-foreground;
-  }
-  .prose blockquote {
-    @apply border-l-primary;
-  }
-}
-*/
+    
