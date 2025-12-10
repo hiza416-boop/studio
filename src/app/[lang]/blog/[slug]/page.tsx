@@ -10,12 +10,21 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 
 export async function generateStaticParams() {
-  return i18n.locales.flatMap((lang) =>
-    rawPosts.map((post) => ({
-      lang: lang,
-      slug: post.slug,
-    }))
+  const allParams = rawPosts.flatMap((post) =>
+    i18n.locales
+      .map((lang) => {
+        // Check if content for this language exists for the post
+        if (post.content[lang]) {
+          return {
+            lang: lang,
+            slug: post.slug,
+          };
+        }
+        return null;
+      })
+      .filter((param): param is { lang: Locale; slug: string } => param !== null)
   );
+  return allParams;
 }
 
 export default async function BlogPostPage({ params }: { params: { lang: Locale, slug: string } }) {
