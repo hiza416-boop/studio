@@ -10,14 +10,13 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 
 export async function generateStaticParams() {
-  const posts = getPosts('ca'); // We can use any locale, slugs are the same
-  const allParams = i18n.locales.flatMap((lang) => 
+  const posts = getPosts('ca'); // Slugs are the same for all languages
+  return i18n.locales.flatMap((lang) =>
     posts.map((post) => ({
       lang: lang,
       slug: post.slug,
     }))
   );
-  return allParams;
 }
 
 export default async function BlogPostPage({ params: { lang, slug } }: { params: { lang: Locale, slug: string } }) {
