@@ -46,21 +46,18 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
     setResult(null);
 
     try {
-      // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       const response = await fetch(`https://sheetdb.io/api/v1/kr9h1r9umeia4/search?tracking_code=${trackingCode}`);
       
       if (!response.ok) {
-        setError(dictionary.errorApi);
-        setIsLoading(false);
-        return;
+        throw new Error('Network response was not ok');
       }
 
       const data = await response.json();
       
       if (data && data.length > 0) {
-        setResult(data[0]);
+        setResult(data[0] as Shipment);
       } else {
         setError(dictionary.errorNotFound);
       }
@@ -108,13 +105,15 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
           </div>
         )}
 
-        {result && currentStatusInfo && (
+        {result && (
           <Card className="max-w-4xl mx-auto shadow-xl animate-fade-in-up">
             <CardHeader>
               <CardTitle>{dictionary.resultsTitle} {result.tracking_code}</CardTitle>
-              <CardDescription>
-                {dictionary.resultsSubtitle} <strong className={cn(result.Status === 'No entregat' && 'text-red-500')}>{dictionary.statuses[currentStatusInfo.labelKey]}</strong>
-              </CardDescription>
+              {currentStatusInfo && (
+                <CardDescription>
+                  {dictionary.resultsSubtitle} <strong className={cn(result.Status === 'No entregat' && 'text-red-500')}>{dictionary.statuses[currentStatusInfo.labelKey]}</strong>
+                </CardDescription>
+              )}
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 text-sm">
@@ -135,36 +134,38 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
                   <p className="text-lg">{result.Localización}</p>
                 </div>
               </div>
+              
+              {currentStatusInfo && (
+                <div className="space-y-4">
+                    <h3 className="font-semibold">{dictionary.timelineTitle}</h3>
+                    <div className="relative pt-2">
+                      <Progress value={currentStatusInfo.progress} className={cn(
+                          "h-2",
+                          result.Status === 'Lliurat' && '[&>div]:bg-green-500',
+                          result.Status === 'No entregat' && '[&>div]:bg-red-500',
+                      )} />
+                      <div className="flex justify-between mt-2 text-xs text-muted-foreground">
+                          {timelineSteps.map(step => {
+                              const stepInfo = statusConfig[step];
+                              const isCompleted = currentStatusInfo.progress >= stepInfo.progress;
+                              const isActive = result.Status === step;
 
-              <div className="space-y-4">
-                  <h3 className="font-semibold">{dictionary.timelineTitle}</h3>
-                  <div className="relative pt-2">
-                    <Progress value={currentStatusInfo.progress} className={cn(
-                        "h-2",
-                        result.Status === 'Lliurat' && '[&>div]:bg-green-500',
-                        result.Status === 'No entregat' && '[&>div]:bg-red-500',
-                    )} />
-                    <div className="flex justify-between mt-2 text-xs text-muted-foreground">
-                        {timelineSteps.map(step => {
-                            const stepInfo = statusConfig[step];
-                            const isCompleted = currentStatusInfo.progress >= stepInfo.progress;
-                            const isActive = result.Status === step;
-
-                            return (
-                                <div key={step} className={cn(
-                                    "flex-1 text-center",
-                                    (isCompleted || isActive) && 'font-bold text-primary',
-                                    isActive && 'relative',
-                                    result.Status === 'Lliurat' && isCompleted && 'text-green-600',
-                                )}>
-                                    {stepInfo.icon}
-                                    {dictionary.statuses[stepInfo.labelKey]}
-                                </div>
-                            )
-                        })}
+                              return (
+                                  <div key={step} className={cn(
+                                      "flex-1 text-center",
+                                      (isCompleted || isActive) && 'font-bold text-primary',
+                                      isActive && 'relative',
+                                      result.Status === 'Lliurat' && isCompleted && 'text-green-600',
+                                  )}>
+                                      {React.cloneElement(stepInfo.icon, { className: cn(stepInfo.icon.props.className, (isCompleted || isActive) ? 'text-primary' : 'text-muted-foreground', result.Status === 'Lliurat' && isCompleted && 'text-green-600' )})}
+                                      {dictionary.statuses[stepInfo.labelKey]}
+                                  </div>
+                              )
+                          })}
+                      </div>
                     </div>
-                  </div>
-              </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         )}
