@@ -264,8 +264,9 @@
     "timelineTitle": "Shipment Timeline",
     "statuses": {
       "En magatzem": "In Warehouse",
-      "En trànsit": "In Transit",
+      "En trànsit Origen": "In Transit (Origin)",
       "En aduana": "In Customs",
+      "En trànsit Destí": "In Transit (Destination)",
       "Última milla": "Last Mile",
       "Lliurat": "Delivered",
       "No entregat": "Not Delivered"

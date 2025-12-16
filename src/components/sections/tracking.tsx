@@ -15,19 +15,21 @@ type Shipment = {
   destination: string;
   eta: string;
   current_location: string;
-  status: 'En magatzem' | 'En trànsit' | 'En aduana' | 'Última milla' | 'Lliurat' | 'No entregat';
+  status: 'En magatzem' | 'En trànsit Origen' | 'En aduana' | 'En trànsit Destí' | 'Última milla' | 'Lliurat' | 'No entregat';
 };
 
 const statusConfig: { [key in Shipment['status']]: { progress: number; icon: React.ReactElement; labelKey: keyof typeof dictionary.statuses } } = {
   'En magatzem': { progress: 10, icon: <Warehouse className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En magatzem' },
-  'En trànsit': { progress: 40, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit' },
-  'En aduana': { progress: 60, icon: <Shield className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En aduana' },
+  'En trànsit Origen': { progress: 25, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit Origen' },
+  'En aduana': { progress: 50, icon: <Shield className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En aduana' },
+  'En trànsit Destí': { progress: 75, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit Destí' },
   'Última milla': { progress: 90, icon: <Rocket className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Última milla' },
   'Lliurat': { progress: 100, icon: <CheckCircle className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Lliurat' },
   'No entregat': { progress: 100, icon: <XCircle className="mx-auto mb-1 h-5 w-5 text-red-500" />, labelKey: 'No entregat' },
 };
 
-const timelineSteps: Shipment['status'][] = ['En magatzem', 'En trànsit', 'En aduana', 'Última milla', 'Lliurat'];
+const timelineSteps: Exclude<Shipment['status'], 'No entregat'>[] = ['En magatzem', 'En trànsit Origen', 'En aduana', 'En trànsit Destí', 'Última milla', 'Lliurat'];
+
 
 export default function Tracking({ dictionary }: { dictionary: any }) {
   const [trackingCode, setTrackingCode] = useState('');
