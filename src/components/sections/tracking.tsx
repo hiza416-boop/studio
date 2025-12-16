@@ -52,10 +52,7 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
       const response = await fetch(`https://sheetdb.io/api/v1/kr9h1r9umeia4/search?tracking_code=${trackingCode}`);
       
       if (!response.ok) {
-        // Handle HTTP errors like 404, 500, etc.
-        // SheetDB might return 404 if not found, or other errors.
-        // We'll treat any non-ok response as a potential "not found" or generic API error.
-        setError(dictionary.errorNotFound);
+        setError(dictionary.errorApi);
         setIsLoading(false);
         return;
       }
@@ -68,7 +65,6 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
         setError(dictionary.errorNotFound);
       }
     } catch (err) {
-      // Handle network errors (e.g., no internet connection)
       setError(dictionary.errorApi);
     } finally {
       setIsLoading(false);
