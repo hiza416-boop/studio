@@ -18,7 +18,7 @@ type Shipment = {
   status: 'En magatzem' | 'En trànsit Origen' | 'En aduana' | 'En trànsit Destí' | 'Última milla' | 'Lliurat' | 'No entregat';
 };
 
-const statusConfig: { [key in Shipment['status']]: { progress: number; icon: React.ReactElement; labelKey: keyof typeof dictionary.statuses } } = {
+const statusConfig: { [key in Shipment['status']]: { progress: number; icon: React.ReactElement; labelKey: keyof any } } = {
   'En magatzem': { progress: 10, icon: <Warehouse className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En magatzem' },
   'En trànsit Origen': { progress: 25, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit Origen' },
   'En aduana': { progress: 50, icon: <Shield className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En aduana' },
@@ -151,7 +151,7 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
                                     "flex-1 text-center",
                                     (isCompleted || isActive) && 'font-bold text-primary',
                                     isActive && 'relative',
-                                    result.status === 'Lliurat' && 'text-green-600',
+                                    result.status === 'Lliurat' && isCompleted && 'text-green-600',
                                 )}>
                                     {stepInfo.icon}
                                     {dictionary.statuses[stepInfo.labelKey]}
