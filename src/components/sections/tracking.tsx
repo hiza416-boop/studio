@@ -11,14 +11,14 @@ import { cn } from '@/lib/utils';
 type Shipment = {
   id: string;
   tracking_code: string;
-  origin: string;
-  destination: string;
-  eta: string;
-  current_location: string;
-  status: 'En magatzem' | 'En trànsit Origen' | 'En aduana' | 'En trànsit Destí' | 'Última milla' | 'Lliurat' | 'No entregat';
+  Origen: string;
+  Destino: string;
+  Eta: string;
+  Localización: string;
+  Status: 'En magatzem' | 'En trànsit Origen' | 'En aduana' | 'En trànsit Destí' | 'Última milla' | 'Lliurat' | 'No entregat';
 };
 
-const statusConfig: { [key in Shipment['status']]: { progress: number; icon: React.ReactElement; labelKey: keyof any } } = {
+const statusConfig: { [key in Shipment['Status']]: { progress: number; icon: React.ReactElement; labelKey: keyof any } } = {
   'En magatzem': { progress: 10, icon: <Warehouse className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En magatzem' },
   'En trànsit Origen': { progress: 25, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit Origen' },
   'En aduana': { progress: 50, icon: <Shield className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En aduana' },
@@ -28,7 +28,7 @@ const statusConfig: { [key in Shipment['status']]: { progress: number; icon: Rea
   'No entregat': { progress: 100, icon: <XCircle className="mx-auto mb-1 h-5 w-5 text-red-500" />, labelKey: 'No entregat' },
 };
 
-const timelineSteps: Exclude<Shipment['status'], 'No entregat'>[] = ['En magatzem', 'En trànsit Origen', 'En aduana', 'En trànsit Destí', 'Última milla', 'Lliurat'];
+const timelineSteps: Exclude<Shipment['Status'], 'No entregat'>[] = ['En magatzem', 'En trànsit Origen', 'En aduana', 'En trànsit Destí', 'Última milla', 'Lliurat'];
 
 
 export default function Tracking({ dictionary }: { dictionary: any }) {
@@ -71,7 +71,7 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
     }
   };
 
-  const currentStatusInfo = result?.status ? statusConfig[result.status] : null;
+  const currentStatusInfo = result?.Status ? statusConfig[result.Status] : null;
 
   return (
     <section id="tracking" className="py-20 lg:py-28 bg-background">
@@ -113,26 +113,26 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
             <CardHeader>
               <CardTitle>{dictionary.resultsTitle} {result.tracking_code}</CardTitle>
               <CardDescription>
-                {dictionary.resultsSubtitle} <strong className={cn(result.status === 'No entregat' && 'text-red-500')}>{dictionary.statuses[currentStatusInfo.labelKey]}</strong>
+                {dictionary.resultsSubtitle} <strong className={cn(result.Status === 'No entregat' && 'text-red-500')}>{dictionary.statuses[currentStatusInfo.labelKey]}</strong>
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 text-sm">
                 <div>
                   <p className="font-semibold text-muted-foreground">{dictionary.origin}</p>
-                  <p className="text-lg">{result.origin}</p>
+                  <p className="text-lg">{result.Origen}</p>
                 </div>
                 <div>
                   <p className="font-semibold text-muted-foreground">{dictionary.destination}</p>
-                  <p className="text-lg">{result.destination}</p>
+                  <p className="text-lg">{result.Destino}</p>
                 </div>
                 <div>
                   <p className="font-semibold text-muted-foreground">{dictionary.eta}</p>
-                  <p className="text-lg">{result.eta}</p>
+                  <p className="text-lg">{result.Eta}</p>
                 </div>
                 <div>
                   <p className="font-semibold text-muted-foreground">{dictionary.currentLocation}</p>
-                  <p className="text-lg">{result.current_location}</p>
+                  <p className="text-lg">{result.Localización}</p>
                 </div>
               </div>
 
@@ -141,21 +141,21 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
                   <div className="relative pt-2">
                     <Progress value={currentStatusInfo.progress} className={cn(
                         "h-2",
-                        result.status === 'Lliurat' && '[&>div]:bg-green-500',
-                        result.status === 'No entregat' && '[&>div]:bg-red-500',
+                        result.Status === 'Lliurat' && '[&>div]:bg-green-500',
+                        result.Status === 'No entregat' && '[&>div]:bg-red-500',
                     )} />
                     <div className="flex justify-between mt-2 text-xs text-muted-foreground">
                         {timelineSteps.map(step => {
                             const stepInfo = statusConfig[step];
                             const isCompleted = currentStatusInfo.progress >= stepInfo.progress;
-                            const isActive = result.status === step;
+                            const isActive = result.Status === step;
 
                             return (
                                 <div key={step} className={cn(
                                     "flex-1 text-center",
                                     (isCompleted || isActive) && 'font-bold text-primary',
                                     isActive && 'relative',
-                                    result.status === 'Lliurat' && isCompleted && 'text-green-600',
+                                    result.Status === 'Lliurat' && isCompleted && 'text-green-600',
                                 )}>
                                     {stepInfo.icon}
                                     {dictionary.statuses[stepInfo.labelKey]}
