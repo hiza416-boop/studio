@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -149,64 +149,3 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
     </section>
   );
 }
-
-// Custom CSS in globals.css is needed for the progress bar color
-// @layer base {
-//   ...
-//   .bg-progress-custom {
-//     background-color: var(--progress-color);
-//   }
-// }
-// However, to avoid touching globals, let's use inline style for the Indicator
-const OriginalProgress = Progress;
-const CustomProgress = React.forwardRef<
-    React.ElementRef<typeof OriginalProgress>,
-    React.ComponentPropsWithoutRef<typeof OriginalProgress>
->(({ value, ...props }, ref) => (
-    <OriginalProgress ref={ref} value={value} {...props} >
-        {/* The Indicator is an implementation detail of the Progress component, 
-            so we'll just style the root for now, or use a workaround if needed */}
-    </OriginalProgress>
-));
-CustomProgress.displayName = "Progress"
-
-// The Progress component doesn't easily allow changing indicator color via props.
-// A simple way is to use inline styles or a small CSS addition.
-// Let's modify the Progress component to accept a color. This is more complex.
-// The simplest, non-intrusive way is to just use a style property for a custom variable.
-const ProgressIndicator = React.forwardRef<
-  React.ElementRef<typeof Progress>,
-  React.ComponentPropsWithoutRef<typeof Progress>
->(({ className, value, ...props }, ref) => (
-  <ProgressPrimitive.Root
-    ref={ref}
-    className={cn(
-      "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
-      className
-    )}
-    {...props}
-  >
-    <ProgressPrimitive.Indicator
-      className="h-full w-full flex-1 bg-primary transition-all"
-      style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
-    />
-  </ProgressPrimitive.Root>
-))
-ProgressIndicator.displayName = "ProgressIndicator"
-import * as ProgressPrimitive from "@radix-ui/react-progress"
-
-// A better way to do this without changing the UI component is to add the color classes directly
-// and let tailwind purgeCSS do its magic.
-// The currentStatusInfo.color will be 'bg-yellow-500', 'bg-blue-500', 'bg-green-500'.
-// But Progress component is not built to accept a dynamic class for the indicator.
-// Let's use a trick with CSS variables.
-
-// In globals.css:
-// .custom-progress-indicator { background-color: var(--progress-indicator-color); }
-// <ProgressIndicator className="custom-progress-indicator" style={{ "--progress-indicator-color": color }} />
-
-// Even better, let's re-read the Progress component. It has an Indicator inside.
-// The current implementation of Progress doesn't expose the indicator.
-// Let's just override the color on the main Progress component, it will be simpler.
-// It seems the Progress component's indicator color is hardcoded to `bg-primary`.
-// Let's just create a more complete visual timeline instead of just a progress bar.
