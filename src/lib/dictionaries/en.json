@@ -10,6 +10,7 @@
       { "href": "/coverage", "label": "Coverage Area" },
       { "href": "/advantages", "label": "Advantages" },
       { "href": "/blog", "label": "Blog" },
+      { "href": "/tracking", "label": "Tracking" },
       { "href": "/contact", "label": "Contact" }
     ],
     "openMenu": "Open menu",
@@ -246,5 +247,25 @@
   "blogPost": {
       "readingTimeSuffix": "min read",
       "backToBlog": "Back to blog"
+  },
+  "tracking": {
+    "title": "Track Your Shipment",
+    "subtitle": "Enter your tracking code to see the current status of your delivery.",
+    "inputPlaceholder": "Your tracking code...",
+    "buttonText": "Search",
+    "errorNotFound": "Shipment code not found. Please check it and try again.",
+    "errorApi": "Could not connect to the server. Please try again later.",
+    "resultsTitle": "Shipment Details:",
+    "resultsSubtitle": "Current status:",
+    "origin": "Origin",
+    "destination": "Destination",
+    "eta": "Estimated (ETA)",
+    "currentLocation": "Current Location",
+    "timelineTitle": "Shipment Timeline",
+    "statuses": {
+      "En magatzem": "In Warehouse",
+      "En trànsit": "In Transit",
+      "Lliurat": "Delivered"
+    }
   }
 }

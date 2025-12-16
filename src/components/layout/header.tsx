@@ -127,11 +127,13 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
                 'cobertura': { 'es': 'cobertura', 'en': 'coverage' },
                 'avantatges': { 'es': 'ventajas', 'en': 'advantages' },
                 'contacte': { 'es': 'contacto', 'en': 'contact' },
+                'seguiment': { 'es': 'seguimiento', 'en': 'tracking' },
                  // es -> ca/en
                 'servicios': { 'ca': 'serveis', 'en': 'services' },
                 'sobre-nosotros': { 'ca': 'sobre-nosaltres', 'en': 'about-us' },
                 'ventajas': { 'ca': 'avantatges', 'en': 'advantages' },
                 'contacto': { 'ca': 'contacte', 'en': 'contact' },
+                'seguimiento': { 'ca': 'seguiment', 'en': 'tracking' },
                  // en -> ca/es
                 'services': { 'ca': 'serveis', 'es': 'servicios' },
                 'fleet': { 'ca': 'flota', 'es': 'flota' },
@@ -139,6 +141,7 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
                 'coverage': { 'ca': 'cobertura', 'es': 'cobertura' },
                 'advantages': { 'ca': 'avantatges', 'es': 'ventajas' },
                 'contact': { 'ca': 'contacte', 'es': 'contacto' },
+                'tracking': { 'ca': 'seguiment', 'es': 'seguimiento' },
             };
             
             if(slugMap[slug] && slugMap[slug][newLocale]) {

@@ -10,6 +10,7 @@
       { "href": "/cobertura", "label": "Àrea de cobertura" },
       { "href": "/avantatges", "label": "Avantatges" },
       { "href": "/blog", "label": "Blog" },
+      { "href": "/seguiment", "label": "Seguiment" },
       { "href": "/contacte", "label": "Contacte" }
     ],
     "openMenu": "Obrir menú",
@@ -246,5 +247,25 @@
   "blogPost": {
       "readingTimeSuffix": "min de lectura",
       "backToBlog": "Tornar al blog"
+  },
+  "tracking": {
+    "title": "Localitza el teu enviament",
+    "subtitle": "Introdueix el teu codi de seguiment per veure l'estat actual del teu lliurament.",
+    "inputPlaceholder": "El teu codi de seguiment...",
+    "buttonText": "Cercar",
+    "errorNotFound": "Codi d'enviament no trobat. Si us plau, verifica'l i torna-ho a provar.",
+    "errorApi": "No s'ha pogut connectar amb el servidor. Si us plau, intenta-ho més tard.",
+    "resultsTitle": "Detalls de l'enviament:",
+    "resultsSubtitle": "Estat actual:",
+    "origin": "Origen",
+    "destination": "Destí",
+    "eta": "Data prevista (ETA)",
+    "currentLocation": "Ubicació actual",
+    "timelineTitle": "Línia de temps de l'enviament",
+    "statuses": {
+      "En magatzem": "En magatzem",
+      "En trànsit": "En trànsit",
+      "Lliurat": "Lliurat"
+    }
   }
 }

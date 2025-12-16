@@ -10,6 +10,7 @@
       { "href": "/cobertura", "label": "Área de cobertura" },
       { "href": "/ventajas", "label": "Ventajas" },
       { "href": "/blog", "label": "Blog" },
+      { "href": "/seguimiento", "label": "Seguimiento" },
       { "href": "/contacto", "label": "Contacto" }
     ],
     "openMenu": "Abrir menú",
@@ -246,5 +247,25 @@
   "blogPost": {
       "readingTimeSuffix": "min de lectura",
       "backToBlog": "Volver al blog"
+  },
+  "tracking": {
+    "title": "Localiza tu envío",
+    "subtitle": "Introduce tu código de seguimiento para ver el estado actual de tu entrega.",
+    "inputPlaceholder": "Tu código de seguimiento...",
+    "buttonText": "Buscar",
+    "errorNotFound": "Código de envío no encontrado. Por favor, verifícalo y vuelve a intentarlo.",
+    "errorApi": "No se pudo conectar con el servidor. Por favor, inténtalo más tarde.",
+    "resultsTitle": "Detalles del envío:",
+    "resultsSubtitle": "Estado actual:",
+    "origin": "Origen",
+    "destination": "Destino",
+    "eta": "Fecha prevista (ETA)",
+    "currentLocation": "Ubicación actual",
+    "timelineTitle": "Línea de tiempo del envío",
+    "statuses": {
+      "En magatzem": "En almacén",
+      "En trànsit": "En tránsito",
+      "Lliurat": "Entregado"
+    }
   }
 }
