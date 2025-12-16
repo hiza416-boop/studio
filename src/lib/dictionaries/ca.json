@@ -264,12 +264,14 @@
     "timelineTitle": "Línia de temps de l'enviament",
     "statuses": {
       "En magatzem": "En magatzem",
-      "En trànsit Origen": "En trànsit (Origen)",
+      "En trànsit": "En trànsit",
       "En aduana": "En aduana",
-      "En trànsit Destí": "En trànsit (Destí)",
+      "Retenció documental": "Retenció documental",
       "Última milla": "Última milla",
       "Lliurat": "Lliurat",
       "No entregat": "No entregat"
     }
   }
 }
+
+    
