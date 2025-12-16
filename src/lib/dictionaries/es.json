@@ -265,7 +265,11 @@
     "statuses": {
       "En magatzem": "En almacén",
       "En trànsit": "En tránsito",
-      "Lliurat": "Entregado"
+      "En aduana": "En aduana",
+      "Arribat a destí": "Llegado a destino",
+      "Última milla": "Última milla",
+      "Lliurat": "Entregado",
+      "No entregat": "No entregado"
     }
   }
 }

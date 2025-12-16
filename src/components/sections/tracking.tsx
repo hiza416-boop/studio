@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Search, Loader2, Warehouse, Truck, CheckCircle } from 'lucide-react';
+import { Search, Loader2, Warehouse, Truck, CheckCircle, Shield, Archive, Rocket, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Shipment = {
@@ -15,14 +15,20 @@ type Shipment = {
   destination: string;
   eta: string;
   current_location: string;
-  status: 'En magatzem' | 'En trànsit' | 'Lliurat';
+  status: 'En magatzem' | 'En trànsit' | 'En aduana' | 'Arribat a destí' | 'Última milla' | 'Lliurat' | 'No entregat';
 };
 
-const statusConfig: { [key in Shipment['status']]: { progress: number; color: string; icon: React.ReactElement } } = {
-  'En magatzem': { progress: 10, color: 'bg-yellow-500', icon: <Warehouse /> },
-  'En trànsit': { progress: 50, color: 'bg-blue-500', icon: <Truck /> },
-  'Lliurat': { progress: 100, color: 'bg-green-500', icon: <CheckCircle /> },
+const statusConfig: { [key in Shipment['status']]: { progress: number; icon: React.ReactElement; labelKey: keyof typeof dictionary.statuses } } = {
+  'En magatzem': { progress: 10, icon: <Warehouse className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En magatzem' },
+  'En trànsit': { progress: 40, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit' },
+  'En aduana': { progress: 60, icon: <Shield className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En aduana' },
+  'Arribat a destí': { progress: 80, icon: <Archive className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Arribat a destí' },
+  'Última milla': { progress: 90, icon: <Rocket className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Última milla' },
+  'Lliurat': { progress: 100, icon: <CheckCircle className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Lliurat' },
+  'No entregat': { progress: 100, icon: <XCircle className="mx-auto mb-1 h-5 w-5 text-red-500" />, labelKey: 'No entregat' },
 };
+
+const timelineSteps: Shipment['status'][] = ['En magatzem', 'En trànsit', 'En aduana', 'Arribat a destí', 'Última milla', 'Lliurat'];
 
 export default function Tracking({ dictionary }: { dictionary: any }) {
   const [trackingCode, setTrackingCode] = useState('');
@@ -39,6 +45,9 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
     setResult(null);
 
     try {
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
       const response = await fetch(`https://sheetdb.io/api/v1/kr9h1r9umeia4/search?tracking_code=${trackingCode}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
@@ -98,7 +107,9 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
           <Card className="max-w-4xl mx-auto shadow-xl animate-fade-in-up">
             <CardHeader>
               <CardTitle>{dictionary.resultsTitle} {result.tracking_code}</CardTitle>
-              <CardDescription>{dictionary.resultsSubtitle} <strong>{dictionary.statuses[result.status]}</strong></CardDescription>
+              <CardDescription>
+                {dictionary.resultsSubtitle} <strong className={cn(result.status === 'No entregat' && 'text-red-500')}>{dictionary.statuses[currentStatusInfo.labelKey]}</strong>
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 text-sm">
@@ -123,22 +134,29 @@ export default function Tracking({ dictionary }: { dictionary: any }) {
               <div className="space-y-4">
                   <h3 className="font-semibold">{dictionary.timelineTitle}</h3>
                   <div className="relative pt-2">
-                    <Progress value={currentStatusInfo.progress} className={cn("h-2")} style={{
-                        '--progress-color': currentStatusInfo.progress === 100 ? 'hsl(var(--chart-2))' : 'hsl(var(--primary))'
-                    } as React.CSSProperties} />
+                    <Progress value={currentStatusInfo.progress} className={cn(
+                        "h-2",
+                        result.status === 'Lliurat' && '[&>div]:bg-green-500',
+                        result.status === 'No entregat' && '[&>div]:bg-red-500',
+                    )} />
                     <div className="flex justify-between mt-2 text-xs text-muted-foreground">
-                        <div className={cn("flex-1 text-left", currentStatusInfo.progress >= 10 && 'font-bold text-primary')}>
-                            <Warehouse className="mx-auto mb-1 h-5 w-5" />
-                            {dictionary.statuses['En magatzem']}
-                        </div>
-                        <div className={cn("flex-1 text-center", currentStatusInfo.progress >= 50 && 'font-bold text-primary')}>
-                            <Truck className="mx-auto mb-1 h-5 w-5" />
-                            {dictionary.statuses['En trànsit']}
-                        </div>
-                        <div className={cn("flex-1 text-right", currentStatusInfo.progress === 100 && 'font-bold text-primary')}>
-                            <CheckCircle className="mx-auto mb-1 h-5 w-5" />
-                            {dictionary.statuses['Lliurat']}
-                        </div>
+                        {timelineSteps.map(step => {
+                            const stepInfo = statusConfig[step];
+                            const isCompleted = currentStatusInfo.progress >= stepInfo.progress;
+                            const isActive = result.status === step;
+
+                            return (
+                                <div key={step} className={cn(
+                                    "flex-1 text-center",
+                                    (isCompleted || isActive) && 'font-bold text-primary',
+                                    isActive && 'relative',
+                                    result.status === 'Lliurat' && 'text-green-600',
+                                )}>
+                                    {stepInfo.icon}
+                                    {dictionary.statuses[stepInfo.labelKey]}
+                                </div>
+                            )
+                        })}
                     </div>
                   </div>
               </div>
