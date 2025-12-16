@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Linkedin, Facebook } from 'lucide-react';
-import Image from 'next/image';
+import Logo from '@/components/logo';
 
 const Footer = ({ dictionary }: { dictionary: any }) => {
   return (
@@ -10,7 +10,7 @@ const Footer = ({ dictionary }: { dictionary: any }) => {
           {/* Company Info */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2 text-xl font-bold">
-              <Image src="/LOGOTRANSIBERIA.JPG" alt="Logotip" width={28} height={28} className="h-7 w-7" />
+              <Logo size={28} />
               <span>Transibèria Logistics</span>
             </Link>
             <p className="text-sm text-primary-foreground/80">
