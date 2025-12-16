@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Search, Loader2, Warehouse, Truck, CheckCircle, Shield, Archive, Rocket, XCircle } from 'lucide-react';
+import { Search, Loader2, Warehouse, Truck, CheckCircle, Shield, Rocket, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Shipment = {
@@ -15,20 +15,19 @@ type Shipment = {
   destination: string;
   eta: string;
   current_location: string;
-  status: 'En magatzem' | 'En trànsit' | 'En aduana' | 'Arribat a destí' | 'Última milla' | 'Lliurat' | 'No entregat';
+  status: 'En magatzem' | 'En trànsit' | 'En aduana' | 'Última milla' | 'Lliurat' | 'No entregat';
 };
 
 const statusConfig: { [key in Shipment['status']]: { progress: number; icon: React.ReactElement; labelKey: keyof typeof dictionary.statuses } } = {
   'En magatzem': { progress: 10, icon: <Warehouse className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En magatzem' },
   'En trànsit': { progress: 40, icon: <Truck className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En trànsit' },
   'En aduana': { progress: 60, icon: <Shield className="mx-auto mb-1 h-5 w-5" />, labelKey: 'En aduana' },
-  'Arribat a destí': { progress: 80, icon: <Archive className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Arribat a destí' },
   'Última milla': { progress: 90, icon: <Rocket className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Última milla' },
   'Lliurat': { progress: 100, icon: <CheckCircle className="mx-auto mb-1 h-5 w-5" />, labelKey: 'Lliurat' },
   'No entregat': { progress: 100, icon: <XCircle className="mx-auto mb-1 h-5 w-5 text-red-500" />, labelKey: 'No entregat' },
 };
 
-const timelineSteps: Shipment['status'][] = ['En magatzem', 'En trànsit', 'En aduana', 'Arribat a destí', 'Última milla', 'Lliurat'];
+const timelineSteps: Shipment['status'][] = ['En magatzem', 'En trànsit', 'En aduana', 'Última milla', 'Lliurat'];
 
 export default function Tracking({ dictionary }: { dictionary: any }) {
   const [trackingCode, setTrackingCode] = useState('');
