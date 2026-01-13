@@ -44,9 +44,9 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       !isHomePage && "bg-background/80 shadow-md backdrop-blur-sm"
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-28">
+        <div className="flex items-center justify-between h-36">
           <Link href={`/${lang}`} className="flex items-center gap-2 text-2xl font-bold text-primary">
-            <Logo size={120} />
+            <Logo size={150} />
           </Link>
 
           {/* Desktop Navigation */}
