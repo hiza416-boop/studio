@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 const Logo = ({ size = 32 }: { size?: number }) => (
   <Image 
-    src="/LOGOTRANSIBERIA.JPG" 
+    src="/Transibèria-removebg-previewHICHAMZAAJ.png" 
     alt="Logotip de Transibèria Logistics" 
     width={size} 
     height={size}
