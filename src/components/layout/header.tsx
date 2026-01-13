@@ -31,6 +31,10 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }, []);
 
   const getLinkHref = (href: string) => {
+    // For single-page navigation, keep the hash. For other pages, build the full path.
+    if (href.startsWith('/#')) {
+      return `/${lang}${href.substring(1)}`;
+    }
     return `/${lang}${href}`;
   }
 
@@ -43,8 +47,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href={`/${lang}`} className="flex items-center gap-2 text-2xl font-bold text-primary">
-            <Logo size={50} />
-            <span className="hidden sm:inline">{dictionary.logoText}</span>
+            <Logo size={60} />
           </Link>
 
           {/* Desktop Navigation */}
@@ -72,8 +75,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                    <SheetHeader className="p-4 border-b">
                     <DialogTitle className="sr-only">{dictionary.mobileMenuTitle}</DialogTitle>
                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-                        <Logo size={40} />
-                        <span>{dictionary.logoTextShort}</span>
+                        <Logo size={50} />
                     </Link>
                   </SheetHeader>
                   <nav className="flex flex-col gap-2 p-4">
@@ -101,21 +103,13 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
 
     const changeLanguage = (newLocale: Locale) => {
         if (!pathname) return '/';
+        
         const segments = pathname.split('/');
         
-        const restOfPath = segments.slice(2).join('/');
-        
-        let newPath = `/${newLocale}`;
-        if (restOfPath) {
-          // If we are on a sub-page like /blog/[slug], keep it
-          // This logic is simple and might need adjustments for complex slug translations
-           newPath = `/${newLocale}/${restOfPath}`;
-        } else {
-            // If on homepage, just switch lang. Check for hash
-            if(window.location.hash) {
-                newPath += window.location.hash;
-            }
-        }
+        const currentLang = i18n.locales.find(locale => locale === segments[1]);
+        const restOfPath = currentLang ? segments.slice(2).join('/') : segments.slice(1).join('/');
+
+        const newPath = `/${newLocale}/${restOfPath}`;
         
         router.push(newPath);
     };
