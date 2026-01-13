@@ -106,60 +106,32 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         if (!pathname) return '/';
         const segments = pathname.split('/');
         
-        const oldLocale = segments[1];
         const restOfPath = segments.slice(2);
         
         let newPath = `/${newLocale}`;
 
+        const slugMap: { [key: string]: { [key: string]: string } } = {
+            // ca -> es
+            'serveis': { 'es': 'servicios' },
+            'sobre-nosaltres': { 'es': 'sobre-nosotros' },
+            'avantatges': { 'es': 'ventajas' },
+            'contacte': { 'es': 'contacto' },
+            'seguiment': { 'es': 'seguimiento' },
+             // es -> ca
+            'servicios': { 'ca': 'serveis' },
+            'sobre-nosotros': { 'ca': 'sobre-nosaltres' },
+            'ventajas': { 'ca': 'avantatges' },
+            'contacto': { 'ca': 'contacte' },
+            'seguimiento': { 'ca': 'seguiment' },
+        };
+        
         if (restOfPath.length > 0) {
             const slug = restOfPath[0];
             let newSlug = slug;
-
-            const slugMap: { [key: string]: { [key: string]: string } } = {
-                // ca -> es/en
-                'serveis': { 'es': 'servicios', 'en': 'services' },
-                'flota': { 'es': 'flota', 'en': 'fleet' },
-                'sobre-nosaltres': { 'es': 'sobre-nosotros', 'en': 'about-us' },
-                'cobertura': { 'es': 'cobertura', 'en': 'coverage' },
-                'avantatges': { 'es': 'ventajas', 'en': 'advantages' },
-                'contacte': { 'es': 'contacto', 'en': 'contact' },
-                'seguiment': { 'es': 'seguimiento', 'en': 'tracking' },
-                 // es -> ca/en
-                'servicios': { 'ca': 'serveis', 'en': 'services' },
-                'sobre-nosotros': { 'ca': 'sobre-nosaltres', 'en': 'about-us' },
-                'ventajas': { 'ca': 'avantatges', 'en': 'advantages' },
-                'contacto': { 'ca': 'contacte', 'en': 'contact' },
-                'seguimiento': { 'ca': 'seguiment', 'en': 'tracking' },
-                 // en -> ca/es
-                'services': { 'ca': 'serveis', 'es': 'servicios' },
-                'fleet': { 'ca': 'flota', 'es': 'flota' },
-                'about-us': { 'ca': 'sobre-nosaltres', 'es': 'sobre-nosotros' },
-                'coverage': { 'ca': 'cobertura', 'es': 'cobertura' },
-                'advantages': { 'ca': 'avantatges', 'es': 'ventajas' },
-                'contact': { 'ca': 'contacte', 'es': 'contacto' },
-                'tracking': { 'ca': 'seguiment', 'es': 'seguimiento' },
-            };
             
             if(slugMap[slug] && slugMap[slug][newLocale]) {
                 newSlug = slugMap[slug][newLocale];
-            } else if (slug !== 'blog') {
-                 // Handle reverse mapping (e.g. from es 'servicios' to ca 'serveis')
-                 for (const key in slugMap) {
-                     const langVariants = slugMap[key];
-                     if (Object.values(langVariants).includes(slug)) {
-                         const baseSlug = Object.keys(slugMap).find(s => slugMap[s] === langVariants);
-                         if(baseSlug) {
-                            if(slugMap[baseSlug] && slugMap[baseSlug][newLocale]) {
-                                newSlug = slugMap[baseSlug][newLocale];
-                            } else if (newLocale === 'ca') { // Default to base slug if target is default lang
-                                newSlug = baseSlug;
-                            }
-                         }
-                         break;
-                     }
-                 }
             }
-
 
             restOfPath[0] = newSlug;
             newPath = `/${newLocale}/${restOfPath.join('/')}`;

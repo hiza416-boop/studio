@@ -59,24 +59,6 @@ const posts: Post[] = [
           <p>En conclusión, la digitalización no es solo implementar tecnología, sino reimaginar los procesos logísticos para ser más ágiles, eficientes y resilientes. En Transibèria Logistics, estamos comprometidos con la innovación para ofrecer el mejor servicio a nuestros clientes.</p>
         `,
       },
-      en: {
-        title: "The Digital Transformation in Logistics: Beyond Transportation",
-        description: "We explore how technologies like AI, IoT, and blockchain are revolutionizing supply chain management.",
-        category: "Technology",
-        content: `
-          <h2>A New Era for Logistics</h2>
-          <p>Digital transformation is no longer an option but a critical necessity in the logistics sector. Companies that adopt new technologies not only optimize their operations but also gain a crucial competitive advantage in a globalized market.</p>
-          <h3>Artificial Intelligence (AI) in Demand Forecasting</h3>
-          <p>AI algorithms analyze large volumes of historical and market data to predict future demand with unprecedented accuracy. This allows for better inventory planning, reducing storage costs and preventing stockouts.</p>
-          <h3>Internet of Things (IoT) for Total Visibility</h3>
-          <p>IoT sensors installed in vehicles, containers, and even on the packages themselves offer real-time visibility of the entire supply chain. Location, temperature, humidity, and other conditions can be monitored, ensuring the integrity of the goods, especially in refrigerated transport.</p>
-          <h3>Blockchain for Security and Transparency</h3>
-          <p>Blockchain technology creates an immutable and transparent record of every transaction and movement within the supply chain. This increases security, combats counterfeiting, and enhances trust among all parties involved, from the producer to the end consumer.</p>
-          <h3>Warehouse Automation</h3>
-          <p>Autonomous Mobile Robots (AMRs) that organize stock, automated picking systems, and drones for inventory are transforming warehouses into highly efficient centers. Automation reduces human errors, speeds up processes, and improves workplace safety.</p>
-          <p>In conclusion, digitalization is not just about implementing technology, but about reimagining logistics processes to be more agile, efficient, and resilient. At Transibèria Logistics, we are committed to innovation to offer the best service to our clients.</p>
-        `,
-      },
     },
   },
   {
@@ -125,26 +107,6 @@ const posts: Post[] = [
           <p>En conclusión, la optimización de rutas es un proceso dinámico que combina tecnología, análisis de datos y una planificación estratégica. Aplicando estas claves, tu empresa puede lograr una mejora sustancial en la eficiencia, la satisfacción del cliente y la rentabilidad.</p>
         `,
       },
-      en: {
-        title: "5 Keys to Route Optimization in Freight Transport",
-        description: "Discover how technology and strategic planning can reduce costs and improve the efficiency of your shipments.",
-        category: "Logistics",
-        content: `
-          <h2>Introduction to Route Optimization</h2>
-          <p>Route optimization is a critical component in modern logistics management. It's not just about finding the shortest path, but considering a multitude of variables to achieve maximum efficiency. In this article, we will explore five fundamental keys to mastering this process.</p>
-          <h3>1. Use Advanced Planning Software</h3>
-          <p>Technology is your best ally. Modern route planning tools use complex algorithms that take into account real-time traffic, delivery windows, vehicle capacity, and road restrictions. Investing in good software can generate a significant return in fuel and time savings.</p>
-          <h3>2. Consolidate Shipments</h3>
-          <p>Grouping multiple shipments into fewer vehicles (Less-Than-Truckload or LTL) is an effective strategy to reduce costs. Good planning allows for maximizing the capacity of each truck, decreasing the total number of trips and, therefore, the environmental impact and operational costs.</p>
-          <h3>3. Analyze Historical Data</h3>
-          <p>Your past operations are a goldmine of information. Analyze data such as delivery times, common delays in certain areas, or traffic peak hours. This analysis will allow you to anticipate problems and design more realistic and efficient routes.</p>
-          <h3>4. Real-Time Flexibility and Adaptation</h3>
-          <p>A planned route does not have to be inflexible. Equip your vehicles with GPS systems that allow real-time communication. This makes it possible to divert routes to avoid unexpected traffic jams, accidents, or road closures, minimizing delays.</p>
-          <h3>5. Preventive Fleet Maintenance</h3>
-          <p>A broken-down vehicle midway is one of the biggest enemies of optimization. Implementing a rigorous preventive maintenance plan for the entire fleet ensures that trucks are in optimal condition, reducing the risk of unexpected breakdowns that can disrupt the most careful planning.</p>
-          <p>In conclusion, route optimization is a dynamic process that combines technology, data analysis, and strategic planning. By applying these keys, your company can achieve a substantial improvement in efficiency, customer satisfaction, and profitability.</p>
-        `,
-      },
     },
   },
   {
@@ -189,25 +151,6 @@ const posts: Post[] = [
             <li><strong>Personal formado:</strong> Los conductores y operarios deben ser conscientes de la importancia de minimizar las aperturas de puertas y actuar rápidamente ante cualquier alarma de temperatura.</li>
           </ul>
           <p>En Transibèria Logistics, nos tomamos muy en serio la cadena de frío. Nuestra flota de frigoríficos está equipada con la tecnología más avanzada y nuestro personal recibe formación continua para garantizar que tu mercancía llegue siempre en perfectas condiciones.</p>
-        `,
-      },
-      en: {
-        title: "The Importance of the Cold Chain in Refrigerated Transport",
-        description: "Ensuring the integrity of perishable products is key. Learn about the challenges and best practices of temperature-controlled transport.",
-        category: "Tips",
-        content: `
-          <h2>What is the Cold Chain?</h2>
-          <p>The cold chain refers to the constant control of the temperature of perishable products, from production to consumption. Breaking this chain, even for a brief period, can compromise the safety, quality, and shelf life of the products.</p>
-          <h3>Challenges in Refrigerated Transport</h3>
-          <p>Maintaining a constant temperature during road transport faces several challenges: external weather conditions, door openings during loading and unloading, and the possibility of refrigeration equipment failure.</p>
-          <h3>Best Practices for Ensuring the Cold Chain</h3>
-          <ul>
-            <li><strong>Vehicle Pre-cooling:</strong> Before loading the goods, the truck's compartment must reach the required temperature.</li>
-            <li><strong>Continuous Monitoring:</strong> The use of sensors and data logging systems (dataloggers) is essential for real-time temperature control and a travel history.</li>
-            <li><strong>Proper Airflow:</strong> Correct stowage of the cargo, leaving space for cold air circulation, is crucial for maintaining a homogeneous temperature.</li>
-            <li><strong>Trained Personnel:</strong> Drivers and operators must be aware of the importance of minimizing door openings and acting quickly in response to any temperature alarm.</li>
-          </ul>
-          <p>At Transibèria Logistics, we take the cold chain very seriously. Our fleet of refrigerated trucks is equipped with the most advanced technology, and our staff receives continuous training to ensure your merchandise always arrives in perfect condition.</p>
         `,
       },
     },
@@ -280,37 +223,6 @@ const posts: Post[] = [
           <p>El transporte de mercancías peligrosas es una operación de alta responsabilidad que requiere conocimiento y rigor. Confiar en una empresa como Transibèria Logistics, con experiencia y certificación en ADR, es la mejor garantía de seguridad y cumplimiento normativo.</p>
         `
       },
-      en: {
-        title: "Basic Guide to ADR Regulations for Dangerous Goods",
-        description: "Understanding ADR regulations is essential for transporting dangerous goods safely and legally. We explain the key points.",
-        category: "Regulations",
-        content: `
-          <h2>What is ADR?</h2>
-          <p>The ADR (European Agreement concerning the International Carriage of Dangerous Goods by Road) is the regulatory framework that governs how these types of substances must be transported to ensure public safety and protect the environment.</p>
-          
-          <h3>Classification of Dangerous Goods</h3>
-          <p>ADR classifies goods into different classes according to the risk they present:</p>
-          <ul>
-            <li><strong>Class 1:</strong> Explosives</li>
-            <li><strong>Class 2:</strong> Gases</li>
-            <li><strong>Class 3:</strong> Flammable liquids</li>
-            <li><strong>Class 4:</strong> Flammable solids</li>
-            <li><strong>Class 5:</strong> Oxidizing substances and organic peroxides</li>
-            <li><strong>Class 6:</strong> Toxic and infectious substances</li>
-            <li><strong>Class 7:</strong> Radioactive materials</li>
-            <li><strong>Class 8:</strong> Corrosive substances</li>
-            <li><strong>Class 9:</strong> Miscellaneous dangerous substances and articles</li>
-          </ul>
-
-          <h3>Obligations of the Consignor and the Carrier</h3>
-          <p>Both the sender of the goods and the transporter have clear responsibilities. The consignor must correctly classify, pack, and label the cargo, as well as provide the necessary documentation (the consignment note). The carrier, in turn, must ensure that the vehicle is appropriate, has the correct signage (orange panels), and that the driver has the necessary ADR training.</p>
-          
-          <h3>The Vehicle and Equipment</h3>
-          <p>Vehicles transporting ADR must pass specific technical inspections and carry mandatory safety equipment, including fire extinguishers, wheel chocks, warning signs, and personal protective equipment (PPE) for the driver.</p>
-
-          <p>Transporting dangerous goods is a high-responsibility operation that requires knowledge and rigor. Trusting a company like Transibèria Logistics, with experience and ADR certification, is the best guarantee of safety and regulatory compliance.</p>
-        `
-      }
     }
   },
   {
@@ -355,24 +267,6 @@ const posts: Post[] = [
           <p>El futuro de la logística será verde, o no será. En Transibèria Logistics estamos comprometidos a integrar prácticas sostenibles en todas nuestras operaciones, contribuyendo a un planeta más saludable para las próximas generaciones.</p>
         `
       },
-      en: {
-        title: "Sustainable Logistics: The Green Future of Transport",
-        description: "How the logistics industry is adopting more environmentally friendly practices to reduce its environmental impact and move towards a greener future.",
-        category: "Sustainability",
-        content: `
-          <h2>The Path to Green Logistics</h2>
-          <p>Sustainability has evolved from a trend to a strategic necessity for the transport sector. Reducing the carbon footprint is not only an environmental responsibility but also a growing demand from consumers and a pathway to innovation and efficiency.</p>
-          <h3>Electric Vehicles and Alternative Fuels</h3>
-          <p>The transition to fleets of electric vehicles or those using alternative fuels such as green hydrogen or LNG (Liquefied Natural Gas) is a fundamental step. These vehicles drastically reduce greenhouse gas emissions and noise pollution in cities.</p>
-          <h3>Route and Load Optimization</h3>
-          <p>As we saw in a previous article, route optimization is key. Planning the most efficient routes and consolidating loads to maximize truck capacity reduces fuel consumption and the number of vehicles on the road.</p>
-          <h3>Eco-friendly Packaging</h3>
-          <p>Sustainability also extends to packaging. Using recycled, recyclable, or biodegradable materials and optimizing package sizes to avoid unnecessary material use and reduce transported volume is an increasingly common practice.</p>
-          <h3>Circular Economy in Logistics</h3>
-          <p>Implementing a circular economy model, known as reverse logistics, is another key. It involves efficiently managing product returns, their repair, recycling, or reuse, closing the product life cycle and minimizing waste.</p>
-          <p>The future of logistics will be green, or it will not be. At Transibèria Logistics, we are committed to integrating sustainable practices into all our operations, contributing to a healthier planet for future generations.</p>
-        `
-      }
     }
   }
 ];

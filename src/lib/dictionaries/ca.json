@@ -19,8 +19,7 @@
       "selectLanguage": "Seleccionar idioma",
       "languages": {
         "ca": "Català",
-        "es": "Español",
-        "en": "English"
+        "es": "Español"
       }
     }
   },
@@ -267,6 +266,8 @@
     "statuses": {
       "En magatzem": "En magatzem",
       "En trànsit": "En trànsit",
+      "En trànsit Origen": "En trànsit (Origen)",
+      "En trànsit Destí": "En trànsit (Destí)",
       "En aduana": "En aduana",
       "Retenció documental": "Retenció documental",
       "Última milla": "Última milla",

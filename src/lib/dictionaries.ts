@@ -2,7 +2,6 @@ import 'server-only';
 import type { Locale } from '@/i18n-config';
 
 const dictionaries = {
-  en: () => import('./dictionaries/en.json').then((module) => module.default),
   es: () => import('./dictionaries/es.json').then((module) => module.default),
   ca: () => import('./dictionaries/ca.json').then((module) => module.default),
 };
