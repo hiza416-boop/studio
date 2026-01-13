@@ -44,9 +44,9 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       !isHomePage && "bg-background/80 shadow-md backdrop-blur-sm"
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-28">
           <Link href={`/${lang}`} className="flex items-center gap-2 text-2xl font-bold text-primary">
-            <Logo size={80} />
+            <Logo size={120} />
           </Link>
 
           {/* Desktop Navigation */}
@@ -74,7 +74,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                    <SheetHeader className="p-4 border-b">
                     <DialogTitle className="sr-only">{dictionary.mobileMenuTitle}</DialogTitle>
                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-                        <Logo size={60} />
+                        <Logo size={80} />
                     </Link>
                   </SheetHeader>
                   <nav className="flex flex-col gap-2 p-4">
