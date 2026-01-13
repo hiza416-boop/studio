@@ -2,9 +2,8 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { CheckCircle } from 'lucide-react';
 import Link from 'next/link';
-import { Locale } from '@/i18n-config';
 
-const Coverage = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
+const Coverage = ({ dictionary }: { dictionary: any }) => {
   const mapImage = PlaceHolderImages.find(p => p.id === 'coverage-map');
 
   return (
@@ -39,7 +38,7 @@ const Coverage = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
               ))}
             </ul>
             <p className="mt-6 text-muted-foreground">
-              {dictionary.customSolutions.text} <Link href={`/${lang}/contacte`} className="text-primary font-semibold hover:underline">{dictionary.customSolutions.link}</Link>.
+              {dictionary.customSolutions.text} <Link href="/contacte" className="text-primary font-semibold hover:underline">{dictionary.customSolutions.link}</Link>.
             </p>
           </div>
         </div>
