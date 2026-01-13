@@ -31,11 +31,6 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }, []);
 
   const getLinkHref = (href: string) => {
-    // For single page app, links are hashes, except for blog and tracking
-    if (href.startsWith('#')) {
-      return `/${lang}${href}`;
-    }
-    // For external pages like blog or tracking
     return `/${lang}${href}`;
   }
 

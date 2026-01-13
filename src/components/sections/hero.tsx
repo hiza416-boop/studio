@@ -29,10 +29,10 @@ const Hero = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" asChild className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-            <Link href={`/${lang}/#contacte`}>{dictionary.button1}</Link>
+            <Link href={`/${lang}/contacte`}>{dictionary.button1}</Link>
           </Button>
           <Button size="lg" variant="outline" asChild className="bg-transparent border-white text-white hover:bg-white hover:text-primary">
-            <Link href={`/${lang}/#serveis`}>{dictionary.button2}</Link>
+            <Link href={`/${lang}/serveis`}>{dictionary.button2}</Link>
           </Button>
         </div>
       </div>

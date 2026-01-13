@@ -39,7 +39,7 @@ const Coverage = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
               ))}
             </ul>
             <p className="mt-6 text-muted-foreground">
-              {dictionary.customSolutions.text} <Link href={`/${lang}/#contacte`} className="text-primary font-semibold hover:underline">{dictionary.customSolutions.link}</Link>.
+              {dictionary.customSolutions.text} <Link href={`/${lang}/contacte`} className="text-primary font-semibold hover:underline">{dictionary.customSolutions.link}</Link>.
             </p>
           </div>
         </div>
