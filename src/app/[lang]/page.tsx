@@ -4,8 +4,6 @@ import Hero from '@/components/sections/hero';
 import WhatsAppFAB from '@/components/whatsapp-fab';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
-import BlogPreview from '@/components/sections/blog-preview';
-
 
 export default async function LangHome({ params: { lang } }: { params: { lang: Locale } }) {
   const dictionary = await getDictionary(lang);
@@ -15,7 +13,6 @@ export default async function LangHome({ params: { lang } }: { params: { lang: L
       <Header dictionary={dictionary.header} lang={lang} />
       <main className="flex-grow">
         <Hero dictionary={dictionary.hero} lang={lang} />
-        <BlogPreview dictionary={dictionary.blogPreview} lang={lang} />
       </main>
       <Footer dictionary={dictionary.footer} lang={lang} />
       <WhatsAppFAB dictionary={dictionary.whatsapp} />
