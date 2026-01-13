@@ -43,7 +43,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-            <Logo size={32} />
+            <Logo size={40} />
             <span className="hidden sm:inline">{dictionary.logoText}</span>
           </Link>
 
@@ -72,7 +72,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                    <SheetHeader className="p-4 border-b">
                     <DialogTitle className="sr-only">{dictionary.mobileMenuTitle}</DialogTitle>
                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
-                        <Logo size={32} />
+                        <Logo size={40} />
                         <span>{dictionary.logoTextShort}</span>
                     </Link>
                   </SheetHeader>
