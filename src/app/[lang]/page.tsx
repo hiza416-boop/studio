@@ -19,11 +19,11 @@ export default async function LangHome({ params: { lang } }: { params: { lang: L
     <div className="flex flex-col min-h-screen">
       <Header dictionary={dictionary.header} lang={lang} />
       <main className="flex-grow">
-        <Hero dictionary={dictionary.hero} />
+        <Hero dictionary={dictionary.hero} lang={lang} />
         <Services dictionary={dictionary.services} />
         <Fleet dictionary={dictionary.fleet} />
         <About dictionary={dictionary.about} />
-        <Coverage dictionary={dictionary.coverage} />
+        <Coverage dictionary={dictionary.coverage} lang={lang} />
         <Advantages dictionary={dictionary.advantages} />
         <BlogPreview dictionary={dictionary.blogPreview} lang={lang} />
         <Contact dictionary={dictionary.contact} />
