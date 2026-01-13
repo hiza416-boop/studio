@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { Linkedin, Facebook } from 'lucide-react';
 import Logo from '@/components/logo';
+import { Locale } from '@/i18n-config';
 
-const Footer = ({ dictionary }: { dictionary: any }) => {
+const Footer = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2 text-xl font-bold">
+            <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold">
               <Logo size={28} />
               <span>Transibèria Logistics</span>
             </Link>
@@ -23,7 +24,7 @@ const Footer = ({ dictionary }: { dictionary: any }) => {
             <h3 className="text-lg font-semibold uppercase tracking-wider">{dictionary.quickLinks.title}</h3>
             <ul className="mt-4 space-y-2 text-sm">
               {dictionary.quickLinks.links.map((link: any) => (
-                <li key={link.href}><Link href={link.href} className="hover:underline">{link.label}</Link></li>
+                <li key={link.href}><Link href={`/${lang}${link.href}`} className="hover:underline">{link.label}</Link></li>
               ))}
             </ul>
           </div>

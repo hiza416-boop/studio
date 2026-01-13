@@ -31,9 +31,11 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }, []);
 
   const getLinkHref = (href: string) => {
-    if (href === '/') {
-        return `/${lang}`;
+    // For single page app, links are hashes, except for blog and tracking
+    if (href.startsWith('#')) {
+      return `/${lang}${href}`;
     }
+    // For external pages like blog or tracking
     return `/${lang}${href}`;
   }
 
@@ -106,35 +108,18 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         if (!pathname) return '/';
         const segments = pathname.split('/');
         
-        const restOfPath = segments.slice(2);
+        const restOfPath = segments.slice(2).join('/');
         
         let newPath = `/${newLocale}`;
-
-        const slugMap: { [key: string]: { [key: string]: string } } = {
-            // ca -> es
-            'serveis': { 'es': 'servicios' },
-            'sobre-nosaltres': { 'es': 'sobre-nosotros' },
-            'avantatges': { 'es': 'ventajas' },
-            'contacte': { 'es': 'contacto' },
-            'seguiment': { 'es': 'seguimiento' },
-             // es -> ca
-            'servicios': { 'ca': 'serveis' },
-            'sobre-nosotros': { 'ca': 'sobre-nosaltres' },
-            'ventajas': { 'ca': 'avantatges' },
-            'contacto': { 'ca': 'contacte' },
-            'seguimiento': { 'ca': 'seguiment' },
-        };
-        
-        if (restOfPath.length > 0) {
-            const slug = restOfPath[0];
-            let newSlug = slug;
-            
-            if(slugMap[slug] && slugMap[slug][newLocale]) {
-                newSlug = slugMap[slug][newLocale];
+        if (restOfPath) {
+          // If we are on a sub-page like /blog/[slug], keep it
+          // This logic is simple and might need adjustments for complex slug translations
+           newPath = `/${newLocale}/${restOfPath}`;
+        } else {
+            // If on homepage, just switch lang. Check for hash
+            if(window.location.hash) {
+                newPath += window.location.hash;
             }
-
-            restOfPath[0] = newSlug;
-            newPath = `/${newLocale}/${restOfPath.join('/')}`;
         }
         
         router.push(newPath);

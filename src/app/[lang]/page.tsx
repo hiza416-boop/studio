@@ -28,7 +28,7 @@ export default async function LangHome({ params: { lang } }: { params: { lang: L
         <BlogPreview dictionary={dictionary.blogPreview} lang={lang} />
         <Contact dictionary={dictionary.contact} />
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} lang={lang} />
       <WhatsAppFAB dictionary={dictionary.whatsapp} />
     </div>
   );
