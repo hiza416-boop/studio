@@ -197,6 +197,8 @@
     },
     "otherContact": {
       "title": "Otras vías de contacto",
+      "phone": { "text": "+34 93 123 45 67", "href": "tel:+34931234567" },
+      "email": { "text": "info@transiberia.cat", "href": "mailto:info@transiberia.cat" },
       "address": {
         "line1": "Carrer de la Logística, 123",
         "line2": "08040 Barcelona, España"
@@ -264,9 +266,8 @@
     "timelineTitle": "Línea de tiempo del envío",
     "statuses": {
       "En magatzem": "En almacén",
-      "En trànsit Origen": "En tránsito (Origen)",
+      "En trànsit": "En tránsito",
       "En aduana": "En aduana",
-      "En trànsit Destí": "En tránsito (Destino)",
       "Retenció documental": "Retención documental",
       "Última milla": "Última milla",
       "Lliurat": "Entregado",

@@ -77,13 +77,13 @@ const Contact = ({ dictionary }: { dictionary: any }) => {
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold">{t.otherContact.title}</h3>
             <div className="space-y-4 text-lg">
-              <a href="tel:+34931234567" className="flex items-center gap-3 group">
+              <a href={t.otherContact.phone.href} className="flex items-center gap-3 group">
                 <Phone className="h-6 w-6 text-primary group-hover:text-secondary transition-colors" />
-                <span className="group-hover:underline">+34 93 123 45 67</span>
+                <span className="group-hover:underline">{t.otherContact.phone.text}</span>
               </a>
-              <a href="mailto:info@transiberia.cat" className="flex items-center gap-3 group">
+              <a href={t.otherContact.email.href} className="flex items-center gap-3 group">
                 <Mail className="h-6 w-6 text-primary group-hover:text-secondary transition-colors" />
-                <span className="group-hover:underline">info@transiberia.cat</span>
+                <span className="group-hover:underline">{t.otherContact.email.text}</span>
               </a>
               <div className="flex items-start gap-3">
                 <MapPin className="h-6 w-6 text-primary mt-1 flex-shrink-0" />

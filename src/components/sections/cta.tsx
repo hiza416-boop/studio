@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/logo';
+import { Locale } from '@/i18n-config';
 
-const CtaSection = ({ dictionary }: { dictionary: any }) => {
+const CtaSection = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
   return (
     <section className="py-20 lg:py-28 bg-card">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -15,7 +16,7 @@ const CtaSection = ({ dictionary }: { dictionary: any }) => {
         </p>
         <div className="mt-8">
           <Button size="lg" asChild>
-            <Link href="/contacte">{dictionary.button}</Link>
+            <Link href={`/${lang}/contacte`}>{dictionary.button}</Link>
           </Button>
         </div>
       </div>
