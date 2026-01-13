@@ -264,14 +264,18 @@
     "timelineTitle": "Línea de tiempo del envío",
     "statuses": {
       "En magatzem": "En almacén",
-      "En trànsit": "En tránsito",
+      "En trànsit Origen": "En tránsito (Origen)",
       "En aduana": "En aduana",
+      "En trànsit Destí": "En tránsito (Destino)",
       "Retenció documental": "Retención documental",
       "Última milla": "Última milla",
       "Lliurat": "Entregado",
       "No entregat": "No entregado"
     }
+  },
+   "cta": {
+    "title": "¿Listo para empezar?",
+    "subtitle": "Solicita un presupuesto sin compromiso y descubre por qué somos tu socio logístico de confianza.",
+    "button": "Solicitar presupuesto"
   }
 }
-
-    
