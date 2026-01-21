@@ -18,54 +18,10 @@ type Post = {
 
 const posts: Post[] = [
   {
-    slug: "transformacion-digital-logistica",
-    date: "10 de setembre de 2024",
-    readingTime: 5,
-    image: "https://images.unsplash.com/photo-1605792657660-596af9009e82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsb2dpc3RpY3MlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc2NDE1OTk1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-    content: {
-      ca: {
-        title: "La Transformació Digital en la Logística: Més Enllà del Transport",
-        description: "Explorem com tecnologies com la IA, l'IoT i el blockchain estan revolucionant la gestió de la cadena de subministrament.",
-        category: "Tecnologia",
-        content: `
-          <h2>Una nova era per a la logística</h2>
-          <p>La transformació digital ha deixat de ser una opció per convertir-se en una necessitat imperiosa en el sector logístic. Les empreses que adopten noves tecnologies no només optimitzen les seves operacions, sinó que també guanyen una avantatge competitiva crucial en un mercat globalitzat.</p>
-          <h3>Intel·ligència Artificial (IA) en la predicció de la demanda</h3>
-          <p>Els algoritmes d'IA analitzen grans volums de dades històriques i de mercat per predir la demanda futura amb una precisió sense precedents. Això permet una millor planificació d'inventaris, reduint costos d'emmagatzematge i evitant trencaments d'estoc.</p>
-          <h3>Internet de les Coses (IoT) per a una visibilitat total</h3>
-          <p>Els sensors IoT instal·lats en vehicles, contenidors i fins i tot en els mateixos paquets ofereixen una visibilitat en temps real de tota la cadena de subministrament. Es pot monitorar la ubicació, la temperatura, la humitat i altres condicions, garantint la integritat de la mercaderia, especialment en el transport frigorífic.</p>
-          <h3>Blockchain per a la seguretat i la transparència</h3>
-          <p>La tecnologia blockchain crea un registre immutable i transparent de cada transacció i moviment dins de la cadena de subministrament. Això augmenta la seguretat, combat la falsificació i millora la confiança entre totes les parts implicades, des del productor fins al consumidor final.</p>
-          <h3>L'automatització de magatzems</h3>
-          <p>Robots autònoms (AMR) que organitzen l'estoc, sistemes de picking automatitzat i drons per a l'inventari estan transformant els magatzems en centres altament eficients. L'automatització redueix errors humans, accelera els processos i millora la seguretat laboral.</p>
-          <p>En conclusió, la digitalització no és només implementar tecnologia, sinó reimaginar els processos logístics per ser més àgils, eficients i resilients. A Transibèria Logistics, estem compromesos amb la innovació per oferir el millor servei als nostres clients.</p>
-        `,
-      },
-      es: {
-        title: "La Transformación Digital en la Logística: Más Allá del Transporte",
-        description: "Exploramos cómo tecnologías como la IA, el IoT y el blockchain están revolucionando la gestión de la cadena de suministro.",
-        category: "Tecnología",
-        content: `
-          <h2>Una nueva era para la logística</h2>
-          <p>La transformación digital ha dejado de ser una opción para convertirse en una necesidad imperiosa en el sector logístico. Las empresas que adoptan nuevas tecnologías no solo optimizan sus operaciones, sino que también ganan una ventaja competitiva crucial en un mercado globalizado.</p>
-          <h3>Inteligencia Artificial (IA) en la predicción de la demanda</h3>
-          <p>Los algoritmos de IA analizan grandes volúmenes de datos históricos y de mercado para predecir la demanda futura con una precisión sin precedentes. Esto permite una mejor planificación de inventarios, reduciendo costes de almacenaje y evitando roturas de stock.</p>
-          <h3>Internet de las Cosas (IoT) para una visibilidad total</h3>
-          <p>Los sensores IoT instalados en vehículos, contenedores e incluso en los propios paquetes ofrecen una visibilidad en tiempo real de toda la cadena de suministro. Se puede monitorizar la ubicación, la temperatura, la humedad y otras condiciones, garantizando la integridad de la mercancía, especialmente en el transporte frigorífico.</p>
-          <h3>Blockchain para la seguridad y la transparencia</h3>
-          <p>La tecnología blockchain crea un registro inmutable y transparente de cada transacción y movimiento dentro de la cadena de suministro. Esto aumenta la seguridad, combate la falsificación y mejora la confianza entre todas las partes implicadas, desde el productor hasta el consumidor final.</p>
-          <h3>La automatización de almacenes</h3>
-          <p>Robots autónomos (AMR) que organizan el stock, sistemas de picking automatizado y drones para el inventario están transformando los almacenes en centros altamente eficientes. La automatización reduce errores humanos, acelera los procesos y mejora la seguridad laboral.</p>
-          <p>En conclusión, la digitalización no es solo implementar tecnología, sino reimaginar los procesos logísticos para ser más ágiles, eficientes y resilientes. En Transibèria Logistics, estamos comprometidos con la innovación para ofrecer el mejor servicio a nuestros clientes.</p>
-        `,
-      },
-    },
-  },
-  {
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
-    image: "/RUTABLOG.JPG",
+    image: "https://images.unsplash.com/photo-1547042555-a62bf78a48e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0cmFuc3BvcnQlMjByb3V0ZXxlbnwwfHx8fDE3NjQxNjAxMzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
     content: {
       ca: {
         title: "5 claus per a l'optimització de rutes en el transport de mercaderies",
@@ -221,50 +177,6 @@ const posts: Post[] = [
           <p>Los vehículos que transportan ADR deben pasar inspecciones técnicas específicas y llevar un equipamiento de seguridad obligatorio, que incluye extintores, calzos para las ruedas, señales de advertencia y equipos de protección individual (EPI) para el conductor.</p>
 
           <p>El transporte de mercancías peligrosas es una operación de alta responsabilidad que requiere conocimiento y rigor. Confiar en una empresa como Transibèria Logistics, con experiencia y certificación en ADR, es la mejor garantía de seguridad y cumplimiento normativo.</p>
-        `
-      },
-    }
-  },
-  {
-    slug: "logistica-sostenible-futur-transport",
-    date: "20 de setembre de 2024",
-    readingTime: 5,
-    image: "https://images.unsplash.com/photo-1621287636601-2a1834240905?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlbGVjdHJpYyUyMHRydWNrfGVufDB8fHx8MTc2NDExNjk1NXww&ixlib=rb-4.1.0&q=80&w=1080",
-    content: {
-      ca: {
-        title: "Logística Sostenible: El Futur Verd del Transport",
-        description: "Com la indústria logística està adoptant pràctiques més ecològiques per reduir el seu impacte ambiental i avançar cap a un futur més verd.",
-        category: "Sostenibilitat",
-        content: `
-          <h2>El camí cap a una logística verda</h2>
-          <p>La sostenibilitat ha passat de ser una tendència a una necessitat estratègica per al sector del transport. Reduir la petjada de carboni no només és una responsabilitat ambiental, sinó també una demanda creixent per part dels consumidors i una via per a la innovació i l'eficiència.</p>
-          <h3>Vehicles Elèctrics i Combustibles Alternatius</h3>
-          <p>La transició cap a flotes de vehicles elèctrics o que utilitzen combustibles alternatius com l'hidrogen verd o el GNL (Gas Natural Liquat) és un pas fonamental. Aquests vehicles redueixen dràsticament les emissions de gasos d'efecte hivernacle i la contaminació acústica a les ciutats.</p>
-          <h3>Optimització de Rutes i Càrregues</h3>
-          <p>Com vam veure en un article anterior, l'optimització de rutes és clau. Planificar els trajectes més eficients i consolidar les càrregues per maximitzar la capacitat dels camions redueix el consum de combustible i el nombre de vehicles a la carretera.</p>
-          <h3>L'Embalatge Ecològic (Packaging)</h3>
-          <p>La sostenibilitat també arriba a l'embalatge. Utilitzar materials reciclats, reciclables o biodegradables i optimitzar la mida dels paquets per evitar l'ús innecessari de material i reduir el volum transportat, és una pràctica cada cop més estesa.</p>
-          <h3>Economia Circular a la Logística</h3>
-          <p>Implementar un model d'economia circular, conegut com a logística inversa, és una altra clau. Consisteix a gestionar eficientment la devolució de productes, la seva reparació, reciclatge o reutilització, tancant el cicle de vida del producte i minimitzant els residus.</p>
-          <p>El futur de la logística serà verd, o no serà. A Transibèria Logistics estem compromesos a integrar pràctiques sostenibles en totes les nostres operacions, contribuint a un planeta més saludable per a les properes generacions.</p>
-        `
-      },
-      es: {
-        title: "Logística Sostenible: El Futuro Verde del Transporte",
-        description: "Cómo la industria logística está adoptando prácticas más ecológicas para reducir su impacto ambiental y avanzar hacia un futuro más verde.",
-        category: "Sostenibilidad",
-        content: `
-          <h2>El camino hacia una logística verde</h2>
-          <p>La sostenibilidad ha pasado de ser una tendencia a una necesidad estratégica para el sector del transporte. Reducir la huella de carbono no solo es una responsabilidad ambiental, sino también una demanda creciente por parte de los consumidores y una vía para la innovación y la eficiencia.</p>
-          <h3>Vehículos Eléctricos y Combustibles Alternativos</h3>
-          <p>La transición hacia flotas de vehículos eléctricos o que utilizan combustibles alternativos como el hidrógeno verde o el GNL (Gas Natural Licuado) es un paso fundamental. Estos vehículos reducen drásticamente las emisiones de gases de efecto invernadero y la contaminación acústica en las ciudades.</p>
-          <h3>Optimización de Rutas y Cargas</h3>
-          <p>Como vimos en un artículo anterior, la optimización de rutas es clave. Planificar los trayectos más eficientes y consolidar las cargas para maximizar la capacidad de los camiones reduce el consumo de combustible y el número de vehículos en la carretera.</p>
-          <h3>El Embalaje Ecológico (Packaging)</h3>
-          <p>La sostenibilidad también llega al embalaje. Utilizar materiales reciclados, reciclables o biodegradables y optimizar el tamaño de los paquetes para evitar el uso innecesario de material y reducir el volumen transportado, es una práctica cada vez más extendida.</p>
-          <h3>Economía Circular en la Logística</h3>
-          <p>Implementar un modelo de economía circular, conocido como logística inversa, es otra clave. Consiste en gestionar eficientemente la devolución de productos, su reparación, reciclaje o reutilización, cerrando el ciclo de vida del producto y minimizando los residuos.</p>
-          <p>El futuro de la logística será verde, o no será. En Transibèria Logistics estamos comprometidos a integrar prácticas sostenibles en todas nuestras operaciones, contribuyendo a un planeta más saludable para las próximas generaciones.</p>
         `
       },
     }
