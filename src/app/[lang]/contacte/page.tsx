@@ -10,7 +10,7 @@ export default async function ContactPage({ params: { lang } }: { params: { lang
   return (
     <div className="flex flex-col min-h-screen">
       <Header dictionary={dictionary.header} lang={lang} />
-      <main className="flex-grow pt-20">
+      <main className="flex-grow pt-48">
         <Contact dictionary={dictionary.contact} />
       </main>
       <Footer dictionary={dictionary.footer} lang={lang} />

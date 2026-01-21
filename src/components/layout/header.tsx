@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader } from '@/components/ui/sheet';
@@ -14,22 +13,6 @@ import Logo from '@/components/logo';
 
 
 export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const pathname = usePathname();
-  const isHomePage = pathname === `/${lang}` || pathname === '/';
-  
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
   const getLinkHref = (href: string) => {
     if (href.startsWith('/#')) {
         return `/${lang}${href.substring(1)}`;
@@ -40,8 +23,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      (isScrolled || !isHomePage) ? "bg-background/80 shadow-md backdrop-blur-sm" : "bg-transparent",
-      !isHomePage && "bg-background/80 shadow-md backdrop-blur-sm"
+      "bg-background/80 shadow-md backdrop-blur-sm"
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-48">

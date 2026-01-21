@@ -15,7 +15,7 @@ export default async function BlogPage({ params: { lang } }: { params: { lang: L
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header dictionary={dictionary.header} lang={lang} />
-      <main className="flex-grow pt-20">
+      <main className="flex-grow pt-48">
         <section className="py-20 lg:py-28">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
