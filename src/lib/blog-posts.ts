@@ -21,7 +21,7 @@ const posts: Post[] = [
     slug: "optimizacion-rutas-transporte",
     date: "15 d'agost de 2024",
     readingTime: 5,
-    image: "https://images.unsplash.com/photo-1547042555-a62bf78a48e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0cmFuc3BvcnQlMjByb3V0ZXxlbnwwfHx8fDE3NjQxNjAxMzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "/rutes.jpg",
     content: {
       ca: {
         title: "5 claus per a l'optimització de rutes en el transport de mercaderies",
@@ -69,7 +69,7 @@ const posts: Post[] = [
     slug: "transporte-frigorifico-cadena-frio",
     date: "01 d'agost de 2024",
     readingTime: 4,
-    image: "https://images.unsplash.com/photo-1615903991953-ea3bd5654a32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWZyaWdlcmF0ZWQlMjB0cnVja3xlbnwwfHx8fDE3NjQxMTY4NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "/cadena.webp",
     content: {
       ca: {
         title: "La importància de la cadena de fred en el transport frigorífic",
@@ -115,7 +115,7 @@ const posts: Post[] = [
     slug: "normativa-adr-mercancias-peligrosas",
     date: "25 de juliol de 2024",
     readingTime: 6,
-    image: "https://images.unsplash.com/photo-1613801292828-793537a13962?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYXphcmRvdXMlMjBtYXRlcmlhbHMlMjB0cmFuc3BvcnR8ZW58MHx8fHwxNzY0MTE2ODk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    image: "/ADR.png",
     content: {
       ca: {
         title: "Guia bàsica de la normativa ADR per a mercaderies perilloses",
