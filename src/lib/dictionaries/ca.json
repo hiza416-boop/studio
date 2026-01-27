@@ -24,7 +24,8 @@
         "es": "Español"
       }
     },
-    "logoutLabel": "Tancar sessió"
+    "logoutLabel": "Tancar sessió",
+    "myProfile": "El Meu Perfil"
   },
   "hero": {
     "h1": "Transport de mercaderies per carretera nacional i internacional",
@@ -308,5 +309,18 @@
     "logoutButton": "Sortir",
     "noProfile": "No s'ha pogut carregar el perfil. Si us plau, torna a iniciar sessió.",
     "backToLogin": "Tornar a l'inici"
+  },
+  "profileModal": {
+    "title": "Perfil d'usuari",
+    "description": "Les teves dades registrades.",
+    "labels": {
+      "Usuari": "Usuari",
+      "Empresa": "Empresa",
+      "Fiscal ID": "ID Fiscal",
+      "Adreça": "Adreça",
+      "Nom": "Nom",
+      "Rol": "Rol",
+      "Telèfon": "Telèfon"
+    }
   }
 }

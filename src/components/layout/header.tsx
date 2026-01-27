@@ -3,8 +3,19 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader } from '@/components/ui/sheet';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Menu, Globe } from 'lucide-react';
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuTrigger,
+  DropdownMenuSeparator
+} from "@/components/ui/dropdown-menu";
+import { 
+  Dialog,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import ProfileModal from '@/components/sections/profile-modal';
+import { Menu, Globe, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
@@ -15,6 +26,7 @@ import { useState, useEffect } from 'react';
 
 export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
   const [user, setUser] = useState<any | null>(null);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -72,20 +84,43 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 <Link href={getLinkHref(link.href)} className="text-sm font-medium">{link.label}</Link>
               </Button>
             ))}
-            {user ? (
-              <Button variant="ghost" onClick={handleLogout} className="text-sm font-medium">
-                {dictionary.logoutLabel}
-              </Button>
-            ) : (
-              loginLink &&
-              <Button variant="ghost" asChild>
-                <Link href={getLinkHref(loginLink.href)} className="text-sm font-medium">{loginLink.label}</Link>
-              </Button>
-            )}
           </nav>
           
           <div className="flex items-center gap-2">
             <LanguageSelector lang={lang} dictionary={dictionary.languageSelector} />
+            
+            <div className="hidden lg:flex">
+              {user ? (
+                <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost">
+                        <User className="mr-2 h-4 w-4" />
+                        <span>{user.Nom}</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                      <DialogTrigger asChild>
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                          {dictionary.header.myProfile}
+                        </DropdownMenuItem>
+                      </DialogTrigger>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={handleLogout}>
+                        {dictionary.header.logoutLabel}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <ProfileModal dictionary={dictionary.profileModal} user={user} />
+                </Dialog>
+              ) : (
+                loginLink && (
+                  <Button asChild>
+                    <Link href={getLinkHref(loginLink.href)}>{loginLink.label}</Link>
+                  </Button>
+                )
+              )}
+            </div>
             
             {/* Mobile Navigation */}
             <div className="lg:hidden">
@@ -112,11 +147,21 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                       </SheetClose>
                     ))}
                     {user ? (
-                      <SheetClose asChild>
-                         <button onClick={handleLogout} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
-                          {dictionary.logoutLabel}
-                        </button>
-                      </SheetClose>
+                      <>
+                        <SheetClose asChild>
+                           <button
+                             onClick={() => setIsProfileOpen(true)}
+                             className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
+                           >
+                             {dictionary.header.myProfile}
+                           </button>
+                        </SheetClose>
+                        <SheetClose asChild>
+                           <button onClick={handleLogout} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+                            {dictionary.header.logoutLabel}
+                          </button>
+                        </SheetClose>
+                      </>
                     ) : (
                        loginLink &&
                       <SheetClose asChild>

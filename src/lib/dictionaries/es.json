@@ -24,7 +24,8 @@
         "es": "Español"
       }
     },
-    "logoutLabel": "Cerrar sesión"
+    "logoutLabel": "Cerrar sesión",
+    "myProfile": "Mi Perfil"
   },
   "hero": {
     "h1": "Transporte de mercancías por carretera nacional e internacional",
@@ -307,5 +308,18 @@
     "logoutButton": "Salir",
     "noProfile": "No se ha podido cargar el perfil. Por favor, vuelve a iniciar sesión.",
     "backToLogin": "Volver al inicio"
+  },
+  "profileModal": {
+    "title": "Perfil de usuario",
+    "description": "Tus datos registrados.",
+    "labels": {
+      "Usuari": "Usuario",
+      "Empresa": "Empresa",
+      "Fiscal ID": "ID Fiscal",
+      "Adreça": "Dirección",
+      "Nom": "Nombre",
+      "Rol": "Rol",
+      "Telèfon": "Teléfono"
+    }
   }
 }
