@@ -38,7 +38,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }
 
   const navLinks = dictionary.navLinks.filter((link: any) => {
-    if (link.href.includes('seguiment') && !user) return false;
+    if ((link.href.includes('seguiment') || link.href.includes('seguimiento')) && !user) return false;
     if (link.href.includes('login') || link.href.includes('acceso')) return false; // Always filter out login, handle it separately
     return true;
   });
