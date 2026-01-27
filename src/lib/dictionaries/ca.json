@@ -11,7 +11,8 @@
       { "href": "/avantatges", "label": "Avantatges" },
       { "href": "/blog", "label": "Blog" },
       { "href": "/seguiment", "label": "Seguiment" },
-      { "href": "/contacte", "label": "Contacte" }
+      { "href": "/contacte", "label": "Contacte" },
+      { "href": "/login", "label": "Login" }
     ],
     "openMenu": "Obrir menú",
     "mobileMenuTitle": "Menú principal",
@@ -273,6 +274,30 @@
       "Última milla": "Última milla",
       "Lliurat": "Lliurat",
       "No entregat": "No entregat"
+    }
+  },
+  "login": {
+    "title": "Accés d'usuaris",
+    "subtitle": "Introdueix les teves credencials per accedir.",
+    "form": {
+      "user": {
+        "label": "Usuari",
+        "placeholder": "El teu nom d'usuari"
+      },
+      "password": {
+        "label": "Contrasenya",
+        "placeholder": "La teva contrasenya"
+      },
+      "submit": "Entrar",
+      "loading": "Iniciant sessió..."
+    },
+    "errors": {
+      "invalidCredentials": "Usuari o contrasenya incorrectes.",
+      "apiError": "No s'ha pogut connectar. Intenta-ho de nou més tard."
+    },
+    "success": {
+        "title": "Benvingut!",
+        "description": "Has iniciat sessió correctament."
     }
   }
 }

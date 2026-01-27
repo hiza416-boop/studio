@@ -11,7 +11,8 @@
       { "href": "/ventajas", "label": "Ventajas" },
       { "href": "/blog", "label": "Blog" },
       { "href": "/seguimiento", "label": "Seguimiento" },
-      { "href": "/contacto", "label": "Contacto" }
+      { "href": "/contacto", "label": "Contacto" },
+      { "href": "/acceso", "label": "Login" }
     ],
     "openMenu": "Abrir menú",
     "mobileMenuTitle": "Menú principal",
@@ -273,6 +274,30 @@
       "Última milla": "Última milla",
       "Lliurat": "Entregado",
       "No entregat": "No entregado"
+    }
+  },
+  "login": {
+    "title": "Acceso de usuarios",
+    "subtitle": "Introduce tus credenciales para acceder.",
+    "form": {
+      "user": {
+        "label": "Usuario",
+        "placeholder": "Tu nombre de usuario"
+      },
+      "password": {
+        "label": "Contraseña",
+        "placeholder": "Tu contraseña"
+      },
+      "submit": "Entrar",
+      "loading": "Iniciando sesión..."
+    },
+    "errors": {
+      "invalidCredentials": "Usuario o contraseña incorrectos.",
+      "apiError": "No se pudo conectar. Inténtalo de nuevo más tarde."
+    },
+    "success": {
+        "title": "¡Bienvenido!",
+        "description": "Has iniciado sesión correctamente."
     }
   }
 }
