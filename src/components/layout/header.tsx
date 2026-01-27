@@ -38,8 +38,16 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }
 
   const navLinks = dictionary.navLinks.filter((link: any) => {
-    if ((link.href.includes('seguiment') || link.href.includes('seguimiento') || link.href.includes('dashboard') || link.href.includes('escritorio')) && !user) return false;
-    if (link.href.includes('login') || link.href.includes('acceso')) return false; // Always filter out login, handle it separately
+    const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog', 'serveis', 'servicios'];
+    const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
+
+    if (isProtectedRoute && !user) {
+      return false;
+    }
+
+    if (link.href.includes('login') || link.href.includes('acceso')) {
+      return false; // Always filter out login, handle it separately
+    }
     return true;
   });
 
@@ -49,7 +57,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      "bg-background/80 shadow-md backdrop-blur-sm"
+      "bg-background shadow-lg"
     )}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-48">
@@ -190,5 +198,3 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         </DropdownMenu>
     )
 }
-
-    
