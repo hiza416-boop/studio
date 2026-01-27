@@ -9,9 +9,9 @@ import { Locale } from '@/i18n-config';
 import { Loader2, User, Building, Briefcase } from 'lucide-react';
 
 type UserProfile = {
-  Nom: string;
-  Empresa: string;
-  Rol: string;
+  nom: string;
+  empresa: string;
+  rol: string;
 };
 
 export default function DashboardClient({ dictionary, lang }: { dictionary: any, lang: Locale }) {
@@ -59,7 +59,7 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
     <Card className="w-full max-w-2xl shadow-xl">
       <CardHeader>
         <CardTitle className="text-3xl font-bold text-primary">{dictionary.title}</CardTitle>
-        <CardDescription>{dictionary.welcome} {user.Nom}.</CardDescription>
+        <CardDescription>{dictionary.welcome} {user.nom}.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
@@ -68,21 +68,21 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
                 <User className="h-6 w-6 text-muted-foreground" />
                 <div>
                     <p className="text-sm text-muted-foreground">{dictionary.nameLabel}</p>
-                    <p className="font-medium">{user.Nom}</p>
+                    <p className="font-medium">{user.nom}</p>
                 </div>
             </div>
              <div className="flex items-center gap-4 p-4 border rounded-lg">
                 <Building className="h-6 w-6 text-muted-foreground" />
                 <div>
                     <p className="text-sm text-muted-foreground">{dictionary.companyLabel}</p>
-                    <p className="font-medium">{user.Empresa}</p>
+                    <p className="font-medium">{user.empresa}</p>
                 </div>
             </div>
             <div className="flex items-center gap-4 p-4 border rounded-lg">
                 <Briefcase className="h-6 w-6 text-muted-foreground" />
                 <div>
                     <p className="text-sm text-muted-foreground">{dictionary.roleLabel}</p>
-                    <p className="font-medium capitalize">{user.Rol}</p>
+                    <p className="font-medium capitalize">{user.rol}</p>
                 </div>
             </div>
         </div>
@@ -93,5 +93,3 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
     </Card>
   );
 }
-
-    
