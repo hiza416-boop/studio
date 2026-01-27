@@ -34,7 +34,7 @@ const Hero = ({ dictionary, lang }: { dictionary: any, lang: Locale }) => {
       <div className="relative z-10 p-4 max-w-4xl mx-auto">
         {user ? (
            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">
-            {dictionary.welcomeMessage}, {user.nom}!
+            {dictionary.welcomeMessage}, {user.Nom}!
           </h1>
         ) : (
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 animate-fade-in-down">

@@ -9,9 +9,9 @@ import { Locale } from '@/i18n-config';
 import { Loader2, User, Building, Briefcase } from 'lucide-react';
 
 type UserProfile = {
-  nom: string;
+  Nom: string;
   empresa: string;
-  rol: string;
+  Rol: string;
 };
 
 export default function DashboardClient({ dictionary, lang }: { dictionary: any, lang: Locale }) {
@@ -59,7 +59,7 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
     <Card className="w-full max-w-2xl shadow-xl">
       <CardHeader>
         <CardTitle className="text-3xl font-bold text-primary">{dictionary.title}</CardTitle>
-        <CardDescription>{dictionary.welcome} {user.nom}.</CardDescription>
+        <CardDescription>{dictionary.welcome} {user.Nom}.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
@@ -68,7 +68,7 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
                 <User className="h-6 w-6 text-muted-foreground" />
                 <div>
                     <p className="text-sm text-muted-foreground">{dictionary.nameLabel}</p>
-                    <p className="font-medium">{user.nom}</p>
+                    <p className="font-medium">{user.Nom}</p>
                 </div>
             </div>
              <div className="flex items-center gap-4 p-4 border rounded-lg">
@@ -82,7 +82,7 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
                 <Briefcase className="h-6 w-6 text-muted-foreground" />
                 <div>
                     <p className="text-sm text-muted-foreground">{dictionary.roleLabel}</p>
-                    <p className="font-medium capitalize">{user.rol}</p>
+                    <p className="font-medium capitalize">{user.Rol}</p>
                 </div>
             </div>
         </div>

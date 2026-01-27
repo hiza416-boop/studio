@@ -24,7 +24,7 @@ export default function LoginForm({ dictionary, lang }: { dictionary: any, lang:
     setError(null);
 
     try {
-      const response = await fetch(`https://sheetdb.io/api/v1/kr9h1r9umeia4/search?usuari=${encodeURIComponent(user)}&contrasenya=${encodeURIComponent(password)}&sheet=usuaris`);
+      const response = await fetch(`https://sheetdb.io/api/v1/kr9h1r9umeia4/search?usuari=${encodeURIComponent(user)}&password=${encodeURIComponent(password)}&sheet=usuaris`);
       
       if (!response.ok) {
         setError(dictionary.errors.invalidCredentials);
