@@ -304,16 +304,9 @@
     }
   },
   "dashboard": {
-    "title": "El Teu Escriptori",
-    "welcome": "Benvingut/da de nou,",
-    "profileInfo": "Informació del Perfil",
-    "nameLabel": "Nom:",
-    "companyLabel": "Empresa:",
-    "roleLabel": "Rol:",
-    "viewTracking": "Veure seguiment d'enviaments",
+    "title": "Benvingut a la teva zona privada,",
+    "logoutButton": "Sortir",
     "noProfile": "No s'ha pogut carregar el perfil. Si us plau, torna a iniciar sessió.",
     "backToLogin": "Tornar a l'inici"
   }
 }
-
-    

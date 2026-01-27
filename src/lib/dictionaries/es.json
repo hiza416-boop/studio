@@ -303,16 +303,9 @@
     }
   },
   "dashboard": {
-    "title": "Tu Escritorio",
-    "welcome": "Bienvenido/a de nuevo,",
-    "profileInfo": "Información del Perfil",
-    "nameLabel": "Nombre:",
-    "companyLabel": "Empresa:",
-    "roleLabel": "Rol:",
-    "viewTracking": "Ver seguimiento de envíos",
+    "title": "Bienvenido a tu zona privada,",
+    "logoutButton": "Salir",
     "noProfile": "No se ha podido cargar el perfil. Por favor, vuelve a iniciar sesión.",
     "backToLogin": "Volver al inicio"
   }
 }
-
-    

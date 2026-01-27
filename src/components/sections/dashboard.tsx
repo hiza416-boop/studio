@@ -2,16 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { Locale } from '@/i18n-config';
-import { Loader2, User, Building, Briefcase } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 type UserProfile = {
   Nom: string;
-  Empresa: string;
-  Rol: string;
 };
 
 export default function DashboardClient({ dictionary, lang }: { dictionary: any, lang: Locale }) {
@@ -36,58 +33,29 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
     setLoading(false);
   }, [router, lang]);
 
+  const handleLogout = () => {
+    localStorage.removeItem('userProfile');
+    window.location.href = `/${lang}/login`;
+  };
+
   if (loading) {
     return <Loader2 className="h-16 w-16 animate-spin text-primary" />;
   }
 
   if (!user) {
-    return (
-      <Card className="w-full max-w-lg">
-        <CardHeader>
-          <CardTitle>{dictionary.noProfile}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Button asChild>
-            <Link href={`/${lang}/login`}>{dictionary.backToLogin}</Link>
-          </Button>
-        </CardContent>
-      </Card>
-    );
+    return null; // The redirect in useEffect should handle this.
   }
 
   return (
-    <Card className="w-full max-w-2xl shadow-xl">
+    <Card className="w-full max-w-lg text-center shadow-xl">
       <CardHeader>
-        <CardTitle className="text-3xl font-bold text-primary">{dictionary.title}</CardTitle>
-        <CardDescription>{dictionary.welcome} {user.Nom}.</CardDescription>
+        <CardTitle className="text-3xl font-bold text-primary">
+          {dictionary.title} {user.Nom}
+        </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="space-y-4">
-            <h3 className="text-xl font-semibold">{dictionary.profileInfo}</h3>
-            <div className="flex items-center gap-4 p-4 border rounded-lg">
-                <User className="h-6 w-6 text-muted-foreground" />
-                <div>
-                    <p className="text-sm text-muted-foreground">{dictionary.nameLabel}</p>
-                    <p className="font-medium">{user.Nom}</p>
-                </div>
-            </div>
-             <div className="flex items-center gap-4 p-4 border rounded-lg">
-                <Building className="h-6 w-6 text-muted-foreground" />
-                <div>
-                    <p className="text-sm text-muted-foreground">{dictionary.companyLabel}</p>
-                    <p className="font-medium">{user.Empresa}</p>
-                </div>
-            </div>
-            <div className="flex items-center gap-4 p-4 border rounded-lg">
-                <Briefcase className="h-6 w-6 text-muted-foreground" />
-                <div>
-                    <p className="text-sm text-muted-foreground">{dictionary.roleLabel}</p>
-                    <p className="font-medium capitalize">{user.Rol}</p>
-                </div>
-            </div>
-        </div>
-        <Button asChild className="w-full">
-          <Link href={`/${lang}/seguiment`}>{dictionary.viewTracking}</Link>
+      <CardContent>
+        <Button onClick={handleLogout} size="lg">
+          {dictionary.logoutButton}
         </Button>
       </CardContent>
     </Card>
