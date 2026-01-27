@@ -27,22 +27,22 @@ export default function LoginForm({ dictionary, lang }: { dictionary: any, lang:
       const response = await fetch(`https://sheetdb.io/api/v1/kr9h1r9umeia4/search?Usuari=${encodeURIComponent(user)}&Contrasenya=${encodeURIComponent(password)}&sheet=usuaris`);
       
       if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-
-      const data = await response.json();
-
-      if (data && data.length > 0) {
-        // User found
-        toast({
-          title: dictionary.success.title,
-          description: dictionary.success.description,
-        });
-        // Redirect to home page on successful login
-        router.push(`/${lang}`);
-      } else {
-        // User not found or wrong password
         setError(dictionary.errors.invalidCredentials);
+      } else {
+        const data = await response.json();
+
+        if (data && data.length > 0) {
+          // User found
+          toast({
+            title: dictionary.success.title,
+            description: dictionary.success.description,
+          });
+          // Redirect to home page on successful login
+          router.push(`/${lang}`);
+        } else {
+          // User not found or wrong password
+          setError(dictionary.errors.invalidCredentials);
+        }
       }
     } catch (err) {
       console.error(err);
