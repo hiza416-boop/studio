@@ -10,15 +10,41 @@ import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import Logo from '@/components/logo';
+import { useState, useEffect } from 'react';
 
 
 export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
+  const [user, setUser] = useState<any | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const userProfile = localStorage.getItem('userProfile');
+    if (userProfile) {
+      setUser(JSON.parse(userProfile));
+    }
+  }, []);
+  
+  const handleLogout = () => {
+    localStorage.removeItem('userProfile');
+    setUser(null);
+    window.location.href = `/${lang}`;
+  };
+
   const getLinkHref = (href: string) => {
     if (href.startsWith('/#')) {
         return `/${lang}${href.substring(1)}`;
     }
     return `/${lang}${href}`;
   }
+
+  const navLinks = dictionary.navLinks.filter((link: any) => {
+    if (link.href.includes('seguiment') && !user) return false;
+    if (link.href.includes('login') || link.href.includes('acceso')) return false; // Always filter out login, handle it separately
+    return true;
+  });
+
+  const loginLink = dictionary.navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
+
 
   return (
     <header className={cn(
@@ -33,11 +59,21 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {dictionary.navLinks.map((link: any) => (
+            {navLinks.map((link: any) => (
               <Button key={link.href} variant="ghost" asChild>
                 <Link href={getLinkHref(link.href)} className="text-sm font-medium">{link.label}</Link>
               </Button>
             ))}
+            {user ? (
+              <Button variant="ghost" onClick={handleLogout} className="text-sm font-medium">
+                {dictionary.logoutLabel}
+              </Button>
+            ) : (
+              loginLink &&
+              <Button variant="ghost" asChild>
+                <Link href={getLinkHref(loginLink.href)} className="text-sm font-medium">{loginLink.label}</Link>
+              </Button>
+            )}
           </nav>
           
           <div className="flex items-center gap-2">
@@ -60,13 +96,27 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     </Link>
                   </SheetHeader>
                   <nav className="flex flex-col gap-2 p-4">
-                    {dictionary.navLinks.map((link: any) => (
+                    {navLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
                         <Link href={getLinkHref(link.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
                           {link.label}
                         </Link>
                       </SheetClose>
                     ))}
+                    {user ? (
+                      <SheetClose asChild>
+                         <button onClick={handleLogout} className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+                          {dictionary.logoutLabel}
+                        </button>
+                      </SheetClose>
+                    ) : (
+                       loginLink &&
+                      <SheetClose asChild>
+                         <Link href={getLinkHref(loginLink.href)} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground">
+                          {loginLink.label}
+                        </Link>
+                      </SheetClose>
+                    )}
                   </nav>
                 </SheetContent>
               </Sheet>

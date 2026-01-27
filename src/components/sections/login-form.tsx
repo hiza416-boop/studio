@@ -33,12 +33,13 @@ export default function LoginForm({ dictionary, lang }: { dictionary: any, lang:
 
         if (data && data.length > 0) {
           // User found
+          localStorage.setItem('userProfile', JSON.stringify(data[0]));
           toast({
             title: dictionary.success.title,
             description: dictionary.success.description,
           });
           // Redirect to home page on successful login
-          router.push(`/${lang}`);
+          window.location.href = `/${lang}`;
         } else {
           // User not found or wrong password
           setError(dictionary.errors.invalidCredentials);

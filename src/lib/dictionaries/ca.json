@@ -22,13 +22,15 @@
         "ca": "Català",
         "es": "Español"
       }
-    }
+    },
+    "logoutLabel": "Tancar sessió"
   },
   "hero": {
     "h1": "Transport de mercaderies per carretera nacional i internacional",
     "p": "Solucions logístiques eficients, segures i puntuals per a la teva empresa.",
     "button1": "Sol·licitar pressupost",
-    "button2": "Veure serveis"
+    "button2": "Veure serveis",
+    "welcomeMessage": "Benvingut/da"
   },
   "services": {
     "title": "Els Nostres Serveis",

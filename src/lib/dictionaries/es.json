@@ -22,13 +22,15 @@
         "ca": "Català",
         "es": "Español"
       }
-    }
+    },
+    "logoutLabel": "Cerrar sesión"
   },
   "hero": {
     "h1": "Transporte de mercancías por carretera nacional e internacional",
     "p": "Soluciones logísticas eficientes, seguras y puntuales para tu empresa.",
     "button1": "Solicitar presupuesto",
-    "button2": "Ver servicios"
+    "button2": "Ver servicios",
+    "welcomeMessage": "Bienvenido/a"
   },
   "services": {
     "title": "Nuestros Servicios",
@@ -263,7 +265,6 @@
     "destination": "Destino",
     "eta": "Fecha prevista (ETA)",
     "currentLocation": "Ubicación actual",
-    "timelineTitle": "Línea de tiempo del envío",
     "statuses": {
       "En magatzem": "En almacén",
       "En trànsit": "En tránsito",
