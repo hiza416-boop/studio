@@ -10,7 +10,7 @@ import { Loader2, User, Building, Briefcase } from 'lucide-react';
 
 type UserProfile = {
   Nom: string;
-  empresa: string;
+  Empresa: string;
   Rol: string;
 };
 
@@ -75,7 +75,7 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
                 <Building className="h-6 w-6 text-muted-foreground" />
                 <div>
                     <p className="text-sm text-muted-foreground">{dictionary.companyLabel}</p>
-                    <p className="font-medium">{user.empresa}</p>
+                    <p className="font-medium">{user.Empresa}</p>
                 </div>
             </div>
             <div className="flex items-center gap-4 p-4 border rounded-lg">
