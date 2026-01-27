@@ -38,8 +38,8 @@ export default function LoginForm({ dictionary, lang }: { dictionary: any, lang:
             title: dictionary.success.title,
             description: dictionary.success.description,
           });
-          // Redirect to home page on successful login
-          window.location.href = `/${lang}`;
+          // Redirect to dashboard page on successful login
+          window.location.href = `/${lang}/dashboard`;
         } else {
           // User not found or wrong password
           setError(dictionary.errors.invalidCredentials);
@@ -99,3 +99,5 @@ export default function LoginForm({ dictionary, lang }: { dictionary: any, lang:
     </Card>
   );
 }
+
+    

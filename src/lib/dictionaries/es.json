@@ -10,6 +10,7 @@
       { "href": "/cobertura", "label": "Cobertura" },
       { "href": "/ventajas", "label": "Ventajas" },
       { "href": "/blog", "label": "Blog" },
+      { "href": "/escritorio", "label": "Escritorio" },
       { "href": "/seguimiento", "label": "Seguimiento" },
       { "href": "/contacto", "label": "Contacto" },
       { "href": "/acceso", "label": "Login" }
@@ -300,5 +301,18 @@
         "title": "¡Bienvenido!",
         "description": "Has iniciado sesión correctamente."
     }
+  },
+  "dashboard": {
+    "title": "Tu Escritorio",
+    "welcome": "Bienvenido/a de nuevo,",
+    "profileInfo": "Información del Perfil",
+    "nameLabel": "Nombre:",
+    "companyLabel": "Empresa:",
+    "roleLabel": "Rol:",
+    "viewTracking": "Ver seguimiento de envíos",
+    "noProfile": "No se ha podido cargar el perfil. Por favor, vuelve a iniciar sesión.",
+    "backToLogin": "Volver al inicio"
   }
 }
+
+    

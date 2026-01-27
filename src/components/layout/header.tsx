@@ -38,7 +38,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   }
 
   const navLinks = dictionary.navLinks.filter((link: any) => {
-    if ((link.href.includes('seguiment') || link.href.includes('seguimiento')) && !user) return false;
+    if ((link.href.includes('seguiment') || link.href.includes('seguimiento') || link.href.includes('dashboard') || link.href.includes('escritorio')) && !user) return false;
     if (link.href.includes('login') || link.href.includes('acceso')) return false; // Always filter out login, handle it separately
     return true;
   });
@@ -140,8 +140,35 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         const currentLang = i18n.locales.find(locale => locale === segments[1]);
         const restOfPath = currentLang ? segments.slice(2).join('/') : segments.slice(1).join('/');
 
-        const newPath = `/${newLocale}/${restOfPath}`;
-        
+        let newPath;
+
+        // Handle special route name changes
+        const routeMappings: { [key: string]: { [key: string]: string } } = {
+            'dashboard': { 'es': 'escritorio' },
+            'escritorio': { 'ca': 'dashboard' },
+            'seguiment': { 'es': 'seguimiento' },
+            'seguimiento': { 'ca': 'seguiment' },
+             'login': { 'es': 'acceso' },
+             'acceso': { 'ca': 'login' },
+             'serveis': { 'es': 'servicios' },
+             'servicios': { 'ca': 'serveis' },
+             'sobre-nosaltres': { 'es': 'sobre-nosotros' },
+             'sobre-nosotros': { 'ca': 'sobre-nosaltres' },
+             'avantatges': { 'es': 'ventajas' },
+             'ventajas': { 'ca': 'avantatges' },
+             'contacte': { 'es': 'contacto' },
+             'contacto': { 'ca': 'contacte' },
+        };
+
+        const firstSegment = restOfPath.split('/')[0];
+        if (routeMappings[firstSegment] && routeMappings[firstSegment][newLocale]) {
+             const newFirstSegment = routeMappings[firstSegment][newLocale];
+             const remainingPath = restOfPath.substring(firstSegment.length);
+             newPath = `/${newLocale}/${newFirstSegment}${remainingPath}`;
+        } else {
+             newPath = `/${newLocale}/${restOfPath}`;
+        }
+
         router.push(newPath);
     };
 
@@ -163,3 +190,5 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         </DropdownMenu>
     )
 }
+
+    
