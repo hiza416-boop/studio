@@ -9,7 +9,7 @@ export default async function CoveragePage({ params: { lang } }: { params: { lan
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header dictionary={dictionary.header} lang={lang} />
+      <Header dictionary={dictionary} lang={lang} />
       <main className="flex-grow pt-48">
         <Coverage dictionary={dictionary.coverage} lang={lang} />
       </main>

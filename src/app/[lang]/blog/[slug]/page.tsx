@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: { params: { lang: Locale,
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <Header dictionary={dictionary.header} lang={lang} />
+      <Header dictionary={dictionary} lang={lang} />
       <main className="flex-grow pt-48">
         <article className="py-20 lg:py-28">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">

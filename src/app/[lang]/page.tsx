@@ -10,7 +10,7 @@ export default async function LangHome({ params: { lang } }: { params: { lang: L
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header dictionary={dictionary.header} lang={lang} />
+      <Header dictionary={dictionary} lang={lang} />
       <main className="flex-grow">
         <Hero dictionary={dictionary.hero} lang={lang} />
       </main>

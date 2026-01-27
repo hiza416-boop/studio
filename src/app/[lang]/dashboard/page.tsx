@@ -9,7 +9,7 @@ export default async function DashboardPage({ params: { lang } }: { params: { la
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header dictionary={dictionary.header} lang={lang} />
+      <Header dictionary={dictionary} lang={lang} />
       <main className="flex-grow pt-48 flex items-center justify-center bg-background">
         <DashboardClient dictionary={dictionary.dashboard} lang={lang} />
       </main>

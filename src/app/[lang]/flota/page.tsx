@@ -9,7 +9,7 @@ export default async function FleetPage({ params: { lang } }: { params: { lang: 
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header dictionary={dictionary.header} lang={lang} />
+      <Header dictionary={dictionary} lang={lang} />
       <main className="flex-grow pt-48">
         <Fleet dictionary={dictionary.fleet} />
       </main>

@@ -49,7 +49,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return `/${lang}${href}`;
   }
 
-  const navLinks = dictionary.navLinks.filter((link: any) => {
+  const navLinks = dictionary.header.navLinks.filter((link: any) => {
     const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog', 'serveis', 'servicios'];
     const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
 
@@ -63,7 +63,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return true;
   });
 
-  const loginLink = dictionary.navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
+  const loginLink = dictionary.header.navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
 
 
   return (
@@ -87,7 +87,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           </nav>
           
           <div className="flex items-center gap-2">
-            <LanguageSelector lang={lang} dictionary={dictionary.languageSelector} />
+            <LanguageSelector lang={lang} dictionary={dictionary.header.languageSelector} />
             
             <div className="hidden lg:flex">
               {user ? (
@@ -128,12 +128,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 <SheetTrigger asChild>
                   <Button variant="outline" size="icon">
                     <Menu className="h-6 w-6" />
-                    <span className="sr-only">{dictionary.openMenu}</span>
+                    <span className="sr-only">{dictionary.header.openMenu}</span>
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="p-0">
                    <SheetHeader className="p-4 border-b">
-                    <DialogTitle className="sr-only">{dictionary.mobileMenuTitle}</DialogTitle>
+                    <DialogTitle className="sr-only">{dictionary.header.mobileMenuTitle}</DialogTitle>
                      <Link href={`/${lang}`} className="flex items-center gap-2 text-xl font-bold text-primary">
                         <Logo size={80} />
                     </Link>

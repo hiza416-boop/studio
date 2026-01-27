@@ -9,7 +9,7 @@ export default async function LoginPage({ params: { lang } }: { params: { lang: 
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header dictionary={dictionary.header} lang={lang} />
+      <Header dictionary={dictionary} lang={lang} />
       <main className="flex-grow pt-48 flex items-center justify-center bg-background">
         <LoginForm dictionary={dictionary.login} lang={lang} />
       </main>
