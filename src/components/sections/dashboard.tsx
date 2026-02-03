@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -35,7 +36,7 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
 
   const handleLogout = () => {
     localStorage.removeItem('userProfile');
-    window.location.href = `/${lang}/login`;
+    window.location.href = `/${lang}`;
   };
 
   if (loading) {
@@ -47,14 +48,14 @@ export default function DashboardClient({ dictionary, lang }: { dictionary: any,
   }
 
   return (
-    <Card className="w-full max-w-lg text-center shadow-xl">
+    <Card className="w-full max-w-lg text-center shadow-xl border-none ring-1 ring-border">
       <CardHeader>
         <CardTitle className="text-3xl font-bold text-primary">
           {dictionary.title} {user.Nom}
         </CardTitle>
       </CardHeader>
-      <CardContent>
-        <Button onClick={handleLogout} size="lg">
+      <CardContent className="pt-6">
+        <Button onClick={handleLogout} size="lg" variant="destructive" className="w-full sm:w-auto px-12">
           {dictionary.logoutButton}
         </Button>
       </CardContent>
