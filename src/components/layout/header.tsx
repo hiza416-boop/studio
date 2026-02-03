@@ -24,7 +24,6 @@ import { DialogTitle } from '@radix-ui/react-dialog';
 import Logo from '@/components/logo';
 import { useState, useEffect } from 'react';
 
-
 export default function Header({ dictionary, lang }: { dictionary: any, lang: Locale }) {
   const [user, setUser] = useState<any | null>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -38,7 +37,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     }
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -58,11 +57,11 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return `/${lang}${href}`;
   }
 
-  // Filter protected links
+  // Filter protected links logic
   const filterLinks = (links: any[]) => {
     return links.filter((link: any) => {
       // Protected routes that REQUIRE login
-      const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog'];
+      const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio'];
       const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
 
       // If it's a protected route and user is not logged in, hide it
@@ -70,27 +69,29 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
         return false;
       }
 
-      // Hide login link if user is already logged in (it's handled by the profile dropdown)
+      // Hide login link if user is already logged in
       if ((link.href.includes('login') || link.href.includes('acceso')) && user) {
         return false; 
       }
       
-      // Home link is usually the logo, but if it's in nav we keep it
+      // Home link is usually the logo
+      if (link.href === '/' || link.href === '/#') {
+          return false;
+      }
+
       return true;
     });
   };
 
   const allNavLinks = filterLinks(dictionary.header.navLinks);
   
-  // Define Direct Access Links (Always visible and outside "More" dropdown)
+  // Define Direct Access Links (Always visible)
   const directAccessHrefs = ['/serveis', '/servicios', '/sobre-nosaltres', '/sobre-nosotros'];
   const directLinks = allNavLinks.filter(link => directAccessHrefs.some(href => link.href.includes(href)));
   
-  // Define More Links (everything else that is not direct and not Inici)
+  // Define More Links
   const moreLinks = allNavLinks.filter(link => 
     !directAccessHrefs.some(href => link.href.includes(href)) && 
-    link.href !== '/' &&
-    link.href !== '/#' &&
     !link.href.includes('login') && 
     !link.href.includes('acceso')
   );
@@ -99,38 +100,53 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-      isScrolled 
-        ? "bg-background/80 backdrop-blur-md shadow-md h-20" 
-        : "bg-background shadow-lg h-24"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out px-4 sm:px-6 lg:px-8 pt-4",
+      isScrolled ? "pt-2" : "pt-4"
     )}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-full">
-        <div className="flex items-center justify-between h-full">
-          <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105">
-            <Logo size={isScrolled ? 150 : 180} />
+      <div className={cn(
+        "container mx-auto transition-all duration-500 ease-in-out rounded-2xl border border-white/10 shadow-lg",
+        isScrolled 
+          ? "bg-background/70 backdrop-blur-xl h-16" 
+          : "bg-background h-20"
+      )}>
+        <div className="flex items-center justify-between h-full px-6">
+          {/* Logo Area */}
+          <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 active:scale-95">
+            <Logo size={isScrolled ? 130 : 160} />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {/* Direct Links (Serveis, Sobre Nosaltres) */}
+          <nav className="hidden lg:flex items-center gap-2">
+            {/* Direct Links (Public) */}
             {directLinks.map((link: any) => (
-              <Button key={link.href} variant="ghost" asChild className="hover:text-primary transition-colors">
-                <Link href={getLinkHref(link.href)} className="text-sm font-semibold">{link.label}</Link>
+              <Button 
+                key={link.href} 
+                variant="ghost" 
+                asChild 
+                className="relative overflow-hidden group hover:bg-transparent"
+              >
+                <Link href={getLinkHref(link.href)} className="text-sm font-bold tracking-tight">
+                  <span className="relative z-10 transition-colors duration-300 group-hover:text-primary">
+                    {link.label}
+                  </span>
+                  <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-primary transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 origin-left" />
+                </Link>
               </Button>
             ))}
 
-            {/* More Links Dropdown (Blog, Tracking, Fleet, etc.) */}
+            {/* More Links Dropdown */}
             {moreLinks.length > 0 && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="hover:text-primary transition-colors text-sm font-semibold">
-                    {dictionary.header.moreLabel} <ChevronDown className="ml-1 h-4 w-4" />
+                  <Button variant="ghost" className="hover:text-primary transition-all text-sm font-bold group">
+                    {dictionary.header.moreLabel} 
+                    <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48">
+                <DropdownMenuContent align="end" className="w-56 p-2 rounded-xl backdrop-blur-xl bg-background/95 border-white/10 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                   {moreLinks.map((link: any) => (
-                    <DropdownMenuItem key={link.href} asChild>
-                      <Link href={getLinkHref(link.href)} className="cursor-pointer w-full">
+                    <DropdownMenuItem key={link.href} asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
+                      <Link href={getLinkHref(link.href)} className="w-full font-medium">
                         {link.label}
                       </Link>
                     </DropdownMenuItem>
@@ -140,7 +156,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             )}
           </nav>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <LanguageSelector lang={lang} dictionary={dictionary.header.languageSelector} />
             
             <div className="hidden lg:flex">
@@ -148,19 +164,22 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white transition-all">
+                      <Button 
+                        variant="default" 
+                        className="rounded-full px-5 py-5 h-10 bg-primary text-primary-foreground shadow-xl hover:shadow-primary/20 transition-all active:scale-95"
+                      >
                         <User className="mr-2 h-4 w-4" />
-                        <span>{user.Nom}</span>
+                        <span className="font-bold">{user.Nom}</span>
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56 mt-2">
+                    <DropdownMenuContent align="end" className="w-60 p-2 mt-4 rounded-xl backdrop-blur-xl bg-background/95 border-white/10 shadow-2xl">
                       <DialogTrigger asChild>
-                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer">
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                           {dictionary.header.myProfile}
                         </DropdownMenuItem>
                       </DialogTrigger>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">
+                      <DropdownMenuSeparator className="my-2 bg-white/10" />
+                      <DropdownMenuItem onClick={handleLogout} className="rounded-lg text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer py-2.5">
                         {dictionary.header.logoutLabel}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -169,7 +188,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 </Dialog>
               ) : (
                 loginLink && (
-                  <Button asChild className="shadow-md hover:shadow-lg transition-all">
+                  <Button asChild className="rounded-full px-8 h-10 shadow-lg hover:shadow-primary/30 transition-all active:scale-95 font-bold">
                     <Link href={getLinkHref(loginLink.href)}>{loginLink.label}</Link>
                   </Button>
                 )
@@ -180,39 +199,43 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="icon" className="border-primary text-primary">
+                  <Button variant="outline" size="icon" className="rounded-xl border-white/10 text-primary">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">{dictionary.header.openMenu}</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0">
-                   <SheetHeader className="p-6 border-b">
+                <SheetContent side="left" className="p-0 border-r-white/10">
+                   <SheetHeader className="p-6 border-b border-white/10">
                     <DialogTitle className="sr-only">{dictionary.header.mobileMenuTitle}</DialogTitle>
                      <Link href={`/${lang}`} className="flex items-center gap-2">
-                        <Logo size={120} />
+                        <Logo size={140} />
                     </Link>
                   </SheetHeader>
                   <nav className="flex flex-col gap-2 p-6">
-                    {/* On mobile we keep a flat list for better accessibility */}
+                    {/* Public Links */}
+                    <Link href={`/${lang}`} className="px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
+                        {dictionary.header.navLinks[0].label}
+                    </Link>
                     {allNavLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
-                        <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-lg text-lg font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-all">
+                        <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
                           {link.label}
                         </Link>
                       </SheetClose>
                     ))}
+                    <div className="mt-4 pt-4 border-t border-white/10">
                     {user ? (
                       <>
                         <SheetClose asChild>
                            <button
                              onClick={() => setIsProfileOpen(true)}
-                             className="block w-full text-left px-4 py-3 rounded-lg text-lg font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-all"
+                             className="block w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all"
                            >
                              {dictionary.header.myProfile}
                            </button>
                         </SheetClose>
                         <SheetClose asChild>
-                           <button onClick={handleLogout} className="block w-full text-left px-4 py-3 rounded-lg text-lg font-medium text-destructive hover:bg-destructive/10 transition-all">
+                           <button onClick={handleLogout} className="block w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-destructive hover:bg-destructive/10 transition-all">
                             {dictionary.header.logoutLabel}
                           </button>
                         </SheetClose>
@@ -220,11 +243,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     ) : (
                        loginLink &&
                       <SheetClose asChild>
-                         <Link href={getLinkHref(loginLink.href)} className="block px-4 py-3 rounded-lg text-lg font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-all">
+                         <Link href={getLinkHref(loginLink.href)} className="block px-4 py-3 rounded-xl text-lg font-bold bg-primary text-primary-foreground text-center shadow-lg active:scale-95 transition-all">
                           {loginLink.label}
                         </Link>
                       </SheetClose>
                     )}
+                    </div>
                   </nav>
                 </SheetContent>
               </Sheet>
@@ -244,7 +268,6 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         if (!pathname) return '/';
         
         const segments = pathname.split('/');
-        
         const currentLang = i18n.locales.find(locale => locale === segments[1]);
         const restOfPath = currentLang ? segments.slice(2).join('/') : segments.slice(1).join('/');
 
@@ -282,14 +305,22 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="hover:text-primary">
+                <Button variant="ghost" size="icon" className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all">
                     <Globe className="h-5 w-5" />
                     <span className="sr-only">{dictionary.selectLanguage}</span>
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="mt-2">
+            <DropdownMenuContent align="end" className="mt-4 p-2 rounded-xl backdrop-blur-xl bg-background/95 border-white/10 shadow-2xl animate-in slide-in-from-top-2 duration-200">
                 {i18n.locales.map((locale) => (
-                    <DropdownMenuItem key={locale} onSelect={() => changeLanguage(locale)} disabled={lang === locale} className="cursor-pointer">
+                    <DropdownMenuItem 
+                      key={locale} 
+                      onSelect={() => changeLanguage(locale)} 
+                      disabled={lang === locale} 
+                      className={cn(
+                        "rounded-lg cursor-pointer py-2 px-4 transition-all",
+                        lang === locale ? "bg-primary/20 text-primary font-bold" : "hover:bg-primary/10"
+                      )}
+                    >
                         {dictionary.languages[locale]}
                     </DropdownMenuItem>
                 ))}
