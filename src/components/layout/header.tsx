@@ -75,16 +75,22 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const allNavLinks = filterLinks(dictionary.header.navLinks);
   
-  // Define which links are shown directly based on user request: Serveis, Sobre Nosaltres, Contacte
-  const directAccessHrefs = [
-    '/serveis', '/servicios', 
-    '/sobre-nosaltres', '/sobre-nosotros', 
-    '/contacte', '/contacto'
+  // Custom ordering for central menu
+  const centralHrefs = [
+    '/serveis', '/servicios',
+    '/contacte', '/contacto',
+    '/sobre-nosaltres', '/sobre-nosotros'
   ];
   
-  const directLinks = allNavLinks.filter(link => directAccessHrefs.some(href => link.href.includes(href)));
+  // Extract direct links in the specific order requested
+  const serveisLink = allNavLinks.find(l => l.href.includes('/serveis') || l.href.includes('/servicios'));
+  const contacteLink = allNavLinks.find(l => l.href.includes('/contacte') || l.href.includes('/contacto'));
+  const sobreNosaltresLink = allNavLinks.find(l => l.href.includes('/sobre-nosaltres') || l.href.includes('/sobre-nosotros'));
+
+  const directLinks = [serveisLink, contacteLink, sobreNosaltresLink].filter(Boolean);
+
   const moreLinks = allNavLinks.filter(link => 
-    !directAccessHrefs.some(href => link.href.includes(href)) && 
+    !centralHrefs.some(href => link.href.includes(href)) && 
     !link.href.includes('login') && 
     !link.href.includes('acceso')
   );
@@ -107,7 +113,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             <Logo size={isScrolled ? 110 : 140} />
           </Link>
 
-          <nav className="hidden lg:flex items-center justify-center gap-2 flex-grow">
+          <nav className="hidden lg:flex items-center justify-center gap-4 flex-grow">
             {directLinks.map((link: any) => (
               <Button 
                 key={link.href} 
@@ -119,7 +125,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   <span className="relative z-10 transition-colors duration-300 group-hover:text-primary">
                     {link.label}
                   </span>
-                  <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-primary transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 origin-left" />
+                  <span className="absolute bottom-1 left-2 right-2 h-0.5 bg-primary transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100 origin-left" />
                 </Link>
               </Button>
             ))}
@@ -182,7 +188,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 </Dialog>
               ) : (
                 loginLink && (
-                  <Button asChild className="rounded-lg px-8 h-10 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-primary/30 hover:-translate-y-0.5 transition-all active:scale-95 font-bold">
+                  <Button asChild className="rounded-full px-8 h-10 shadow-lg bg-[#fce4ec] hover:bg-[#f8bbd0] text-[#880e4f] hover:-translate-y-0.5 transition-all active:scale-95 font-bold border-none">
                     <Link href={getLinkHref(loginLink.href)}>{loginLink.label}</Link>
                   </Button>
                 )
@@ -214,7 +220,14 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                             {dictionary.header.navLinks[0].label}
                         </Link>
                     </SheetClose>
-                    {allNavLinks.map((link: any) => (
+                    {directLinks.map((link: any) => (
+                      <SheetClose asChild key={link.href}>
+                        <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
+                          {link.label}
+                        </Link>
+                      </SheetClose>
+                    ))}
+                    {moreLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
                         <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
                           {link.label}
@@ -246,7 +259,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     ) : (
                        loginLink &&
                       <SheetClose asChild>
-                         <Link href={getLinkHref(loginLink.href)} className="block px-4 py-3 rounded-xl text-lg font-bold bg-primary text-primary-foreground text-center shadow-lg active:scale-95 transition-all">
+                         <Link href={getLinkHref(loginLink.href)} className="block px-4 py-3 rounded-xl text-lg font-bold bg-[#fce4ec] text-[#880e4f] text-center shadow-lg active:scale-95 transition-all">
                           {loginLink.label}
                         </Link>
                       </SheetClose>
