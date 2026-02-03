@@ -77,7 +77,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return aIdx - bIdx;
   });
 
-  // More links: everything else (including Sobre nosaltres)
+  // More links: everything else (now including Sobre nosaltres)
   const moreLinks = navLinks.filter((link: any) => {
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
     const isLogin = link.href.includes('login') || link.href.includes('acceso');
@@ -89,6 +89,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
     if (isProtectedRoute && !user) return false;
     
+    // We explicitly want Sobre Nosaltres in the "More" menu
     return !isDirect && !isLogin && !isHome;
   });
 
@@ -106,11 +107,13 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           : "bg-background h-20"
       )}>
         <div className="flex items-center justify-between h-full px-6">
+          {/* Logo Section */}
           <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 active:scale-95 flex-shrink-0">
             <Logo size={isScrolled ? 110 : 140} />
           </Link>
 
-          <nav className="hidden lg:flex items-center justify-center gap-2 flex-grow">
+          {/* Desktop Navigation - CENTER */}
+          <nav className="hidden lg:flex items-center justify-center gap-1 flex-grow">
             {directLinks.map((link: any) => (
               <Button 
                 key={link.href} 
@@ -149,6 +152,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             )}
           </nav>
           
+          {/* Right Section - Globe & Login */}
           <div className="flex items-center gap-3 flex-shrink-0">
             <LanguageSelector lang={lang} dictionary={dictionary.header.languageSelector} />
             
@@ -199,6 +203,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
               )}
             </div>
             
+            {/* Mobile Menu Icon */}
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
