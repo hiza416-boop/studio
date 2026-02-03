@@ -61,23 +61,28 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   // Filter protected links
   const filterLinks = (links: any[]) => {
     return links.filter((link: any) => {
-      const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog', 'serveis', 'servicios'];
+      // Protected routes that REQUIRE login
+      const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog'];
       const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
 
+      // If it's a protected route and user is not logged in, hide it
       if (isProtectedRoute && !user) {
         return false;
       }
 
-      if (link.href.includes('login') || link.href.includes('acceso')) {
+      // Hide login link if user is already logged in (it's handled by the profile dropdown)
+      if ((link.href.includes('login') || link.href.includes('acceso')) && user) {
         return false; 
       }
+      
+      // Home link is usually the logo, but if it's in nav we keep it
       return true;
     });
   };
 
   const allNavLinks = filterLinks(dictionary.header.navLinks);
   
-  // Define Direct Access Links
+  // Define Direct Access Links (Always visible and outside "More" dropdown)
   const directAccessHrefs = ['/serveis', '/servicios', '/sobre-nosaltres', '/sobre-nosotros'];
   const directLinks = allNavLinks.filter(link => directAccessHrefs.some(href => link.href.includes(href)));
   
@@ -85,7 +90,9 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   const moreLinks = allNavLinks.filter(link => 
     !directAccessHrefs.some(href => link.href.includes(href)) && 
     link.href !== '/' &&
-    link.href !== '/#'
+    link.href !== '/#' &&
+    !link.href.includes('login') && 
+    !link.href.includes('acceso')
   );
 
   const loginLink = dictionary.header.navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
@@ -105,14 +112,14 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {/* Direct Links */}
+            {/* Direct Links (Serveis, Sobre Nosaltres) */}
             {directLinks.map((link: any) => (
               <Button key={link.href} variant="ghost" asChild className="hover:text-primary transition-colors">
                 <Link href={getLinkHref(link.href)} className="text-sm font-semibold">{link.label}</Link>
               </Button>
             ))}
 
-            {/* More Links Dropdown */}
+            {/* More Links Dropdown (Blog, Tracking, Fleet, etc.) */}
             {moreLinks.length > 0 && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
