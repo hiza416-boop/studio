@@ -16,7 +16,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import ProfileModal from '@/components/sections/profile-modal';
-import { Menu, Globe, User, ChevronDown, LogOut, Settings } from 'lucide-react';
+import { Menu, Globe, User, ChevronDown, LogOut, Settings, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
@@ -62,11 +62,10 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const navLinks = dictionary.header.navLinks;
 
-  // Exact mappings for central links
+  // Strategic links for the center
   const serveisLink = navLinks.find((l: any) => l.href.includes('/serveis') || l.href.includes('/servicios'));
   const productesLink = navLinks.find((l: any) => l.label.toLowerCase().includes('product'));
   const sobreNosaltresLink = navLinks.find((l: any) => l.href.includes('/sobre-nosaltres') || l.href.includes('/sobre-nosotros'));
-  const contacteLink = navLinks.find((l: any) => l.href.includes('/contacte') || l.href.includes('/contacto'));
 
   const directLinks = [serveisLink, productesLink, sobreNosaltresLink].filter(Boolean);
 
@@ -77,7 +76,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     const isHome = link.href === '/' || link.href === '/#';
     
     // Check for protected routes
-    const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio'];
+    const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio', 'documents'];
     const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
 
     if (isProtectedRoute && !user) return false;
@@ -132,6 +131,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   {moreLinks.map((link: any) => (
                     <DropdownMenuItem key={link.href} asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                       <Link href={getLinkHref(link.href)} className="w-full font-medium">
+                        {link.href.includes('documents') && <FileText className="mr-2 h-4 w-4" />}
                         {link.label}
                       </Link>
                     </DropdownMenuItem>
@@ -167,6 +167,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                           <span>{dictionary.profileModal.title}</span>
                         </DropdownMenuItem>
                       </DialogTrigger>
+                      <DropdownMenuItem asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
+                        <Link href={`/${lang}/documents`}>
+                          <FileText className="mr-2 h-4 w-4" />
+                          <span>{lang === 'ca' ? 'Factures' : 'Facturas'}</span>
+                        </Link>
+                      </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-white/10" />
                       <DropdownMenuItem onClick={handleLogout} className="rounded-lg text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer py-2.5">
                         <LogOut className="mr-2 h-4 w-4" />
@@ -200,8 +206,6 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                         <Link href={`/${lang}`} className="flex items-center gap-2">
                             <Logo size={120} />
                         </Link>
-                        <SheetClose className="opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
-                        </SheetClose>
                      </div>
                   </SheetHeader>
                   <nav className="flex flex-col gap-1 p-6">
@@ -238,6 +242,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                              <Settings className="mr-3 h-5 w-5" />
                              {dictionary.profileModal.title}
                            </button>
+                        </SheetClose>
+                        <SheetClose asChild>
+                           <Link href={`/${lang}/documents`} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
+                             <FileText className="mr-3 h-5 w-5" />
+                             {lang === 'ca' ? 'Factures' : 'Facturas'}
+                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
                            <button onClick={handleLogout} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-destructive hover:bg-destructive/10 transition-all">
@@ -339,3 +349,4 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         </DropdownMenu>
     )
 }
+    

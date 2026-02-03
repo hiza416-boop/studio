@@ -14,7 +14,8 @@
       { "href": "/escritorio", "label": "Escritorio" },
       { "href": "/seguimiento", "label": "Seguimiento" },
       { "href": "/contacto", "label": "Contacto" },
-      { "href": "/acceso", "label": "Login" }
+      { "href": "/acceso", "label": "Login" },
+      { "href": "/documents", "label": "Facturas" }
     ],
     "moreLabel": "Más",
     "openMenu": "Abrir menú",
@@ -337,3 +338,4 @@
     }
   }
 }
+    

@@ -14,7 +14,8 @@
       { "href": "/dashboard", "label": "Escriptori" },
       { "href": "/seguiment", "label": "Seguiment" },
       { "href": "/contacte", "label": "Contacte" },
-      { "href": "/login", "label": "Login" }
+      { "href": "/login", "label": "Login" },
+      { "href": "/documents", "label": "Factures" }
     ],
     "moreLabel": "Més",
     "openMenu": "Obrir menú",
@@ -338,3 +339,4 @@
     }
   }
 }
+    
