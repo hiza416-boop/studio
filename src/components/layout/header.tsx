@@ -62,7 +62,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const navLinks = dictionary.header.navLinks;
 
-  // Direct links in the center: Serveis, Contacte, Productes (Flota)
+  // Direct links: Serveis, Contacte, Productes (Flota)
   const directLinks = navLinks.filter((link: any) => {
     const href = link.href.toLowerCase();
     return (
@@ -71,14 +71,13 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       href.includes('/flota')
     );
   }).sort((a: any, b: any) => {
-    // Force specific order: Serveis, Contacte, Productes
     const order = ['serveis', 'servicios', 'contacte', 'contacto', 'flota'];
     const aIdx = order.findIndex(o => a.href.includes(o));
     const bIdx = order.findIndex(o => b.href.includes(o));
     return aIdx - bIdx;
   });
 
-  // More links excluding the direct ones, login, and home
+  // More links: everything else (including Sobre nosaltres)
   const moreLinks = navLinks.filter((link: any) => {
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
     const isLogin = link.href.includes('login') || link.href.includes('acceso');
@@ -318,7 +317,7 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
              'ventajas': { 'ca': 'avantatges' },
              'contacte': { 'es': 'contacto' },
              'contacto': { 'ca': 'contacte' },
-             'flota': { 'es': 'flota' }, // Maintain fleet mapping
+             'flota': { 'es': 'flota' },
         };
 
         const firstSegment = restOfPath.split('/')[0];
