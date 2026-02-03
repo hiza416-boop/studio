@@ -10,7 +10,7 @@ import { Locale } from '@/i18n-config';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Loader2, Printer, FileText, ArrowLeft, Download, ShieldCheck } from 'lucide-react';
+import { Loader2, Printer, FileText, ArrowLeft, Download, ShieldCheck, CheckCircle2, Clock } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import Logo from '@/components/logo';
@@ -27,6 +27,7 @@ interface InvoiceItem {
   iva: string;
   dte: string;
   albara?: string;
+  estat?: string; // Columna 'estat' del Sheets
 }
 
 interface UserProfile {
@@ -154,6 +155,26 @@ export default function DocumentsPage() {
   const selectedClient = selectedItems ? getClientForInvoice(selectedItems[0].usuari) : null;
   const totals = selectedItems ? calculateInvoiceTotals(selectedItems) : null;
 
+  // Helper per a l'etiqueta d'estat
+  const StatusBadge = ({ estat }: { estat?: string }) => {
+    if (!estat) return null;
+    const isPaid = estat.toLowerCase() === 'pagada' || estat.toLowerCase() === 'cobrada' || estat.toLowerCase() === 'pagado';
+    
+    return (
+      <Badge 
+        className={cn(
+          "px-3 py-1 text-xs font-bold uppercase tracking-wider",
+          isPaid 
+            ? "bg-green-500 hover:bg-green-600 text-white border-none" 
+            : "bg-destructive hover:bg-destructive/90 text-white border-none"
+        )}
+      >
+        {isPaid ? <CheckCircle2 className="w-3 h-3 mr-1" /> : <Clock className="w-3 h-3 mr-1" />}
+        {estat}
+      </Badge>
+    );
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <div className="print:hidden">
@@ -212,6 +233,7 @@ export default function DocumentsPage() {
               ) : (
                 Object.entries(groupedInvoices).map(([num, items]) => {
                   const itemTotals = calculateInvoiceTotals(items);
+                  const invoiceStatus = items[0].estat;
                   return (
                     <Card key={num} className="group hover:shadow-lg transition-all duration-300 border-none ring-1 ring-border overflow-hidden">
                       <div className="flex flex-col sm:flex-row items-center p-6 gap-6">
@@ -219,7 +241,12 @@ export default function DocumentsPage() {
                           <FileText className="h-7 w-7" />
                         </div>
                         <div className="flex-grow text-center sm:text-left">
-                          <h3 className="text-xl font-bold text-primary">Factura #{num}</h3>
+                          <div className="flex items-center justify-center sm:justify-start gap-3">
+                            <h3 className="text-xl font-bold text-primary">Factura #{num}</h3>
+                            <div className="hidden sm:block">
+                               <StatusBadge estat={invoiceStatus} />
+                            </div>
+                          </div>
                           <div className="flex flex-wrap justify-center sm:justify-start gap-3 mt-1 text-sm text-muted-foreground">
                             <span>{items[0].data}</span>
                             <span className="hidden sm:inline">•</span>
@@ -232,6 +259,9 @@ export default function DocumentsPage() {
                                 </Badge>
                               </>
                             )}
+                          </div>
+                          <div className="sm:hidden mt-3">
+                             <StatusBadge estat={invoiceStatus} />
                           </div>
                         </div>
                         <div className="text-center sm:text-right shrink-0">
@@ -289,6 +319,11 @@ export default function DocumentsPage() {
                   <div className="space-y-1">
                     <p className="text-sm uppercase font-bold text-muted-foreground tracking-widest">Número</p>
                     <p className="text-2xl font-bold">#{selectedInvoiceNum}</p>
+                    
+                    <div className="mt-2">
+                       <StatusBadge estat={selectedItems![0].estat} />
+                    </div>
+
                     <p className="text-sm uppercase font-bold text-muted-foreground tracking-widest mt-4">Data</p>
                     <p className="text-lg">{selectedItems![0].data}</p>
                   </div>
