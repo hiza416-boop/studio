@@ -6,7 +6,7 @@
     "navLinks": [
       { "href": "/", "label": "Inici" },
       { "href": "/serveis", "label": "Serveis" },
-      { "href": "/flota", "label": "Flota" },
+      { "href": "/flota", "label": "Productes" },
       { "href": "/sobre-nosaltres", "label": "Sobre nosaltres" },
       { "href": "/cobertura", "label": "Cobertura" },
       { "href": "/avantatges", "label": "Avantatges" },

@@ -60,42 +60,32 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return `/${lang}${href}`;
   }
 
-  const filterLinks = (links: any[]) => {
-    return links.filter((link: any) => {
-      const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio'];
-      const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
+  const navLinks = dictionary.header.navLinks;
 
-      if (isProtectedRoute && !user) return false;
-      if ((link.href.includes('login') || link.href.includes('acceso')) && user) return false;
-      if (link.href === '/' || link.href === '/#') return false;
+  // Exact mappings for central links
+  const serveisLink = navLinks.find((l: any) => l.href.includes('/serveis') || l.href.includes('/servicios'));
+  const productesLink = navLinks.find((l: any) => l.label.toLowerCase().includes('product'));
+  const sobreNosaltresLink = navLinks.find((l: any) => l.href.includes('/sobre-nosaltres') || l.href.includes('/sobre-nosotros'));
+  const contacteLink = navLinks.find((l: any) => l.href.includes('/contacte') || l.href.includes('/contacto'));
 
-      return true;
-    });
-  };
+  const directLinks = [serveisLink, productesLink, sobreNosaltresLink].filter(Boolean);
 
-  const allNavLinks = filterLinks(dictionary.header.navLinks);
-  
-  // Custom ordering for central menu
-  const centralHrefs = [
-    '/serveis', '/servicios',
-    '/contacte', '/contacto',
-    '/sobre-nosaltres', '/sobre-nosotros'
-  ];
-  
-  // Extract direct links in the specific order requested
-  const serveisLink = allNavLinks.find(l => l.href.includes('/serveis') || l.href.includes('/servicios'));
-  const contacteLink = allNavLinks.find(l => l.href.includes('/contacte') || l.href.includes('/contacto'));
-  const sobreNosaltresLink = allNavLinks.find(l => l.href.includes('/sobre-nosaltres') || l.href.includes('/sobre-nosotros'));
+  // More links excluding the direct ones and login/home
+  const moreLinks = navLinks.filter((link: any) => {
+    const isDirect = directLinks.some((dl: any) => dl.href === link.href);
+    const isLogin = link.href.includes('login') || link.href.includes('acceso');
+    const isHome = link.href === '/' || link.href === '/#';
+    
+    // Check for protected routes
+    const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio'];
+    const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
 
-  const directLinks = [serveisLink, contacteLink, sobreNosaltresLink].filter(Boolean);
+    if (isProtectedRoute && !user) return false;
+    
+    return !isDirect && !isLogin && !isHome;
+  });
 
-  const moreLinks = allNavLinks.filter(link => 
-    !centralHrefs.some(href => link.href.includes(href)) && 
-    !link.href.includes('login') && 
-    !link.href.includes('acceso')
-  );
-
-  const loginLink = dictionary.header.navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
+  const loginLink = navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
 
   return (
     <header className={cn(
@@ -113,7 +103,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             <Logo size={isScrolled ? 110 : 140} />
           </Link>
 
-          <nav className="hidden lg:flex items-center justify-center gap-4 flex-grow">
+          <nav className="hidden lg:flex items-center justify-center gap-2 flex-grow">
             {directLinks.map((link: any) => (
               <Button 
                 key={link.href} 
@@ -121,7 +111,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 asChild 
                 className="relative overflow-hidden group hover:bg-transparent"
               >
-                <Link href={getLinkHref(link.href)} className="text-sm font-bold tracking-tight">
+                <Link href={getLinkHref(link.href)} className="text-sm font-bold tracking-tight px-4">
                   <span className="relative z-10 transition-colors duration-300 group-hover:text-primary">
                     {link.label}
                   </span>
@@ -133,7 +123,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             {moreLinks.length > 0 && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="hover:text-primary transition-all text-sm font-bold group">
+                  <Button variant="ghost" className="hover:text-primary transition-all text-sm font-bold group px-4">
                     {dictionary.header.moreLabel} 
                     <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                   </Button>
@@ -188,7 +178,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 </Dialog>
               ) : (
                 loginLink && (
-                  <Button asChild className="rounded-full px-8 h-10 shadow-lg bg-[#fce4ec] hover:bg-[#f8bbd0] text-[#880e4f] hover:-translate-y-0.5 transition-all active:scale-95 font-bold border-none">
+                  <Button asChild className="rounded-full px-8 h-10 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground hover:-translate-y-0.5 transition-all active:scale-95 font-bold border-none">
                     <Link href={getLinkHref(loginLink.href)}>{loginLink.label}</Link>
                   </Button>
                 )
@@ -259,7 +249,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     ) : (
                        loginLink &&
                       <SheetClose asChild>
-                         <Link href={getLinkHref(loginLink.href)} className="block px-4 py-3 rounded-xl text-lg font-bold bg-[#fce4ec] text-[#880e4f] text-center shadow-lg active:scale-95 transition-all">
+                         <Link href={getLinkHref(loginLink.href)} className="block px-4 py-3 rounded-xl text-lg font-bold bg-primary text-primary-foreground text-center shadow-lg active:scale-95 transition-all">
                           {loginLink.label}
                         </Link>
                       </SheetClose>
