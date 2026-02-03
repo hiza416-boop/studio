@@ -16,7 +16,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import ProfileModal from '@/components/sections/profile-modal';
-import { Menu, Globe, User } from 'lucide-react';
+import { Menu, Globe, User, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
@@ -58,22 +58,37 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return `/${lang}${href}`;
   }
 
-  const navLinks = dictionary.header.navLinks.filter((link: any) => {
-    const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog', 'serveis', 'servicios'];
-    const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
+  // Filter protected links
+  const filterLinks = (links: any[]) => {
+    return links.filter((link: any) => {
+      const protectedRoutes = ['seguiment', 'seguimiento', 'dashboard', 'escritorio', 'blog', 'serveis', 'servicios'];
+      const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
 
-    if (isProtectedRoute && !user) {
-      return false;
-    }
+      if (isProtectedRoute && !user) {
+        return false;
+      }
 
-    if (link.href.includes('login') || link.href.includes('acceso')) {
-      return false; 
-    }
-    return true;
-  });
+      if (link.href.includes('login') || link.href.includes('acceso')) {
+        return false; 
+      }
+      return true;
+    });
+  };
+
+  const allNavLinks = filterLinks(dictionary.header.navLinks);
+  
+  // Define Direct Access Links
+  const directAccessHrefs = ['/serveis', '/servicios', '/sobre-nosaltres', '/sobre-nosotros'];
+  const directLinks = allNavLinks.filter(link => directAccessHrefs.some(href => link.href.includes(href)));
+  
+  // Define More Links (everything else that is not direct and not Inici)
+  const moreLinks = allNavLinks.filter(link => 
+    !directAccessHrefs.some(href => link.href.includes(href)) && 
+    link.href !== '/' &&
+    link.href !== '/#'
+  );
 
   const loginLink = dictionary.header.navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
-
 
   return (
     <header className={cn(
@@ -90,11 +105,32 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link: any) => (
+            {/* Direct Links */}
+            {directLinks.map((link: any) => (
               <Button key={link.href} variant="ghost" asChild className="hover:text-primary transition-colors">
                 <Link href={getLinkHref(link.href)} className="text-sm font-semibold">{link.label}</Link>
               </Button>
             ))}
+
+            {/* More Links Dropdown */}
+            {moreLinks.length > 0 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="hover:text-primary transition-colors text-sm font-semibold">
+                    {dictionary.header.moreLabel} <ChevronDown className="ml-1 h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-48">
+                  {moreLinks.map((link: any) => (
+                    <DropdownMenuItem key={link.href} asChild>
+                      <Link href={getLinkHref(link.href)} className="cursor-pointer w-full">
+                        {link.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </nav>
           
           <div className="flex items-center gap-2">
@@ -150,7 +186,8 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     </Link>
                   </SheetHeader>
                   <nav className="flex flex-col gap-2 p-6">
-                    {navLinks.map((link: any) => (
+                    {/* On mobile we keep a flat list for better accessibility */}
+                    {allNavLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
                         <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-lg text-lg font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-all">
                           {link.label}

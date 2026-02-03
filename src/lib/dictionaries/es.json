@@ -1,3 +1,4 @@
+
 {
   "header": {
     "logoText": "Transibèria Logistics",
@@ -15,6 +16,7 @@
       { "href": "/contacto", "label": "Contacto" },
       { "href": "/acceso", "label": "Login" }
     ],
+    "moreLabel": "Más",
     "openMenu": "Abrir menú",
     "mobileMenuTitle": "Menú principal",
     "languageSelector": {
