@@ -97,7 +97,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       )}>
         <div className="flex items-center justify-between h-full px-6">
           <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 active:scale-95">
-            <Logo size={isScrolled ? 120 : 150} />
+            <Logo size={isScrolled ? 110 : 140} />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-2">
@@ -190,17 +190,24 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     <span className="sr-only">{dictionary.header.openMenu}</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0 border-r-white/10 bg-background/95 backdrop-blur-xl">
+                <SheetContent side="top" className="p-0 border-b-white/10 bg-background/95 backdrop-blur-xl rounded-b-3xl max-h-[90vh] overflow-y-auto">
                    <SheetHeader className="p-6 border-b border-white/10">
                     <DialogTitle className="sr-only">{dictionary.header.mobileMenuTitle}</DialogTitle>
-                     <Link href={`/${lang}`} className="flex items-center gap-2">
-                        <Logo size={140} />
-                    </Link>
+                     <div className="flex items-center justify-between">
+                        <Link href={`/${lang}`} className="flex items-center gap-2">
+                            <Logo size={120} />
+                        </Link>
+                        <SheetClose className="opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                           {/* The Sheet component already provides a close button in the top right, but we can add content here if needed */}
+                        </SheetClose>
+                     </div>
                   </SheetHeader>
-                  <nav className="flex flex-col gap-2 p-6">
-                    <Link href={`/${lang}`} className="px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
-                        {dictionary.header.navLinks[0].label}
-                    </Link>
+                  <nav className="flex flex-col gap-1 p-6">
+                    <SheetClose asChild>
+                        <Link href={`/${lang}`} className="px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
+                            {dictionary.header.navLinks[0].label}
+                        </Link>
+                    </SheetClose>
                     {allNavLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
                         <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
@@ -210,11 +217,13 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     ))}
                     <div className="mt-4 pt-4 border-t border-white/10">
                     {user ? (
-                      <div className="space-y-2">
+                      <div className="space-y-1">
                         <div className="px-4 py-2 text-xs font-bold text-muted-foreground uppercase tracking-widest">{user.Nom}</div>
                         <SheetClose asChild>
                            <button
-                             onClick={() => setIsProfileOpen(true)}
+                             onClick={() => {
+                               setIsProfileOpen(true);
+                             }}
                              className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all"
                            >
                              <Settings className="mr-3 h-5 w-5" />
@@ -244,6 +253,11 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           </div>
         </div>
       </div>
+      {user && (
+         <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
+            <ProfileModal dictionary={dictionary.profileModal} user={user} />
+         </Dialog>
+      )}
     </header>
   );
 }
