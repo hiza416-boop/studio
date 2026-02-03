@@ -213,16 +213,6 @@
   },
   "footer": {
     "tagline": "Tu solución de confianza para el transporte de mercancías por carretera, nacional e internacional.",
-    "quickLinks": {
-      "title": "Enlaces rápidos",
-      "links": [
-        { "href": "/servicios", "label": "Servicios" },
-        { "href": "/flota", "label": "Flota" },
-        { "href": "/blog", "label": "Blog" },
-        { "href": "/sobre-nosotros", "label": "Sobre Nosotros" },
-        { "href": "/contacto", "label": "Contacto" }
-      ]
-    },
     "contact": {
       "title": "Contacto",
       "details": [
@@ -232,6 +222,14 @@
         { "text": "08040 Barcelona, España" },
         { "text": "Tel: +34 93 123 45 67", "href": "tel:+34931234567" },
         { "text": "info@transiberia.cat", "href": "mailto:info@transiberia.cat" }
+      ]
+    },
+    "legal": {
+      "title": "Legal",
+      "links": [
+        { "href": "/aviso-legal", "label": "Aviso Legal" },
+        { "href": "/privacidad", "label": "Privacidad" },
+        { "href": "/politica-cookies", "label": "Política de Cookies" }
       ]
     },
     "followUs": {
@@ -322,6 +320,20 @@
       "Nom": "Nombre",
       "Rol": "Rol",
       "Telèfon": "Teléfono"
+    }
+  },
+  "legal": {
+    "legalNotice": {
+      "title": "Aviso Legal",
+      "content": "Este es el aviso legal de Transibèria Logistics, SL. B12345678. Carrer de la Logística, 123. 08040 Barcelona."
+    },
+    "privacyPolicy": {
+      "title": "Política de Privacidad",
+      "content": "Nos tomamos en serio su privacidad. Los datos recogidos solo se utilizarán para gestionar sus solicitudes."
+    },
+    "cookiePolicy": {
+      "title": "Política de Cookies",
+      "content": "Este sitio web utiliza cookies propias para mejorar la experiencia del usuario."
     }
   }
 }

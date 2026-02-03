@@ -74,7 +74,7 @@
   },
   "fleet": {
     "title": "La Nostra Flota",
-    "subtitle": "Disposem d'una flota moderna i diversa per adaptar-nos a qualsevol tipus de mercaderia.",
+    "subtitle": "Disposem d'una flota moderna i diversa per adaptar-nos a qualezvol tipus de mercaderia.",
     "fleetData": [
       {
         "id": "fleet-tautliner",
@@ -213,16 +213,6 @@
   },
   "footer": {
     "tagline": "La teva solució de confiança per al transport de mercaderies per carretera, nacional i internacional.",
-    "quickLinks": {
-      "title": "Enllaços ràpids",
-      "links": [
-        { "href": "/serveis", "label": "Serveis" },
-        { "href": "/flota", "label": "Flota" },
-        { "href": "/blog", "label": "Blog" },
-        { "href": "/sobre-nosaltres", "label": "Sobre Nosaltres" },
-        { "href": "/contacte", "label": "Contacte" }
-      ]
-    },
     "contact": {
       "title": "Contacte",
       "details": [
@@ -232,6 +222,14 @@
         { "text": "08040 Barcelona, Espanya" },
         { "text": "Tel: +34 93 123 45 67", "href": "tel:+34931234567" },
         { "text": "info@transiberia.cat", "href": "mailto:info@transiberia.cat" }
+      ]
+    },
+    "legal": {
+      "title": "Legal",
+      "links": [
+        { "href": "/avis-legal", "label": "Avís Legal" },
+        { "href": "/privacitat", "label": "Privacitat" },
+        { "href": "/cookies", "label": "Política de Cookies" }
       ]
     },
     "followUs": {
@@ -323,6 +321,20 @@
       "Nom": "Nom",
       "Rol": "Rol",
       "Telèfon": "Telèfon"
+    }
+  },
+  "legal": {
+    "legalNotice": {
+      "title": "Avís Legal",
+      "content": "Aquest és l'avís legal de Transibèria Logistics, SL. B12345678. Carrer de la Logística, 123. 08040 Barcelona."
+    },
+    "privacyPolicy": {
+      "title": "Política de Privacitat",
+      "content": "Ens prenem seriosament la teva privacitat. Les dades recollides només s'utilitzaran per gestionar les teves sol·licituds."
+    },
+    "cookiePolicy": {
+      "title": "Política de Cookies",
+      "content": "Aquest lloc web utilitza cookies pròpies per millorar l'experiència de l'usuari."
     }
   }
 }
