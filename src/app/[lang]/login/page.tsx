@@ -1,3 +1,4 @@
+
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import LoginForm from '@/components/sections/login-form';
@@ -11,7 +12,7 @@ export default async function LoginPage({ params }: { params: Promise<{ lang: Lo
   return (
     <div className="flex flex-col min-h-screen">
       <Header dictionary={dictionary} lang={lang} />
-      <main className="flex-grow pt-48 flex items-center justify-center bg-background">
+      <main className="flex-grow pt-32 flex items-center justify-center bg-background px-4">
         <LoginForm dictionary={dictionary.login} lang={lang} />
       </main>
       <Footer dictionary={dictionary.footer} lang={lang} />

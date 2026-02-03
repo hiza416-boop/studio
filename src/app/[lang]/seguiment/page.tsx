@@ -1,3 +1,4 @@
+
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import Tracking from '@/components/sections/tracking';
@@ -11,7 +12,7 @@ export default async function TrackingPage({ params }: { params: Promise<{ lang:
   return (
     <div className="flex flex-col min-h-screen">
       <Header dictionary={dictionary} lang={lang} />
-      <main className="flex-grow pt-48">
+      <main className="flex-grow pt-32">
         <Tracking dictionary={dictionary.tracking} />
       </main>
       <Footer dictionary={dictionary.footer} lang={lang} />

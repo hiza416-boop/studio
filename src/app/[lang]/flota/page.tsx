@@ -1,3 +1,4 @@
+
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import Fleet from '@/components/sections/fleet';
@@ -11,7 +12,7 @@ export default async function FleetPage({ params }: { params: Promise<{ lang: Lo
   return (
     <div className="flex flex-col min-h-screen">
       <Header dictionary={dictionary} lang={lang} />
-      <main className="flex-grow pt-48">
+      <main className="flex-grow pt-32">
         <Fleet dictionary={dictionary.fleet} />
       </main>
       <Footer dictionary={dictionary.footer} lang={lang} />

@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { getPosts } from "@/lib/blog-posts";
@@ -16,7 +17,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: Loc
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header dictionary={dictionary} lang={lang} />
-      <main className="flex-grow pt-48">
+      <main className="flex-grow pt-32">
         <section className="py-20 lg:py-28">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -28,7 +29,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: Loc
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {posts.map((post) => (
                 <Link key={post.slug} href={`/${lang}/blog/${post.slug}`} className="block group">
-                  <Card className="h-full overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                  <Card className="h-full overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition-transform duration-300 flex flex-col border-none ring-1 ring-border">
                     <CardHeader className="p-0">
                       <div className="relative h-56 w-full">
                         <Image
