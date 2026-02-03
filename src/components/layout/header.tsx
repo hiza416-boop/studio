@@ -62,16 +62,21 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const navLinks = dictionary.header.navLinks;
 
-  // Direct links: Serveis, Contacte, Sobre Nosaltres
+  // Direct links: Sobre nosaltres, Serveis, Contacte (En aquest ordre exacte)
   const directLinks = navLinks.filter((link: any) => {
     const href = link.href.toLowerCase();
     return (
+      href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros') ||
       href.includes('/serveis') || href.includes('/servicios') ||
-      href.includes('/contacte') || href.includes('/contacto') ||
-      href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros')
+      href.includes('/contacte') || href.includes('/contacto')
     );
   }).sort((a: any, b: any) => {
-    const order = ['serveis', 'servicios', 'contacte', 'contacto', 'sobre-nosaltres', 'sobre-nosotros'];
+    // Ordre demanat: 1. Sobre nosaltres, 2. Serveis, 3. Contacte
+    const order = [
+      'sobre-nosaltres', 'sobre-nosotros',
+      'serveis', 'servicios',
+      'contacte', 'contacto'
+    ];
     const aIdx = order.findIndex(o => a.href.includes(o));
     const bIdx = order.findIndex(o => b.href.includes(o));
     return aIdx - bIdx;
