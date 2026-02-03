@@ -62,17 +62,17 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const navLinks = dictionary.header.navLinks;
 
-  // Direct links in the center: Serveis, Contacte, Sobre nosaltres
+  // Direct links in the center: Serveis, Contacte, Productes (Flota)
   const directLinks = navLinks.filter((link: any) => {
     const href = link.href.toLowerCase();
     return (
       href.includes('/serveis') || href.includes('/servicios') ||
-      href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros') ||
-      href.includes('/contacte') || href.includes('/contacto')
+      href.includes('/contacte') || href.includes('/contacto') ||
+      href.includes('/flota')
     );
   }).sort((a: any, b: any) => {
-    // Force specific order
-    const order = ['serveis', 'servicios', 'contacte', 'contacto', 'sobre-nosaltres', 'sobre-nosotros'];
+    // Force specific order: Serveis, Contacte, Productes
+    const order = ['serveis', 'servicios', 'contacte', 'contacto', 'flota'];
     const aIdx = order.findIndex(o => a.href.includes(o));
     const bIdx = order.findIndex(o => b.href.includes(o));
     return aIdx - bIdx;
@@ -318,6 +318,7 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
              'ventajas': { 'ca': 'avantatges' },
              'contacte': { 'es': 'contacto' },
              'contacto': { 'ca': 'contacte' },
+             'flota': { 'es': 'flota' }, // Maintain fleet mapping
         };
 
         const firstSegment = restOfPath.split('/')[0];
