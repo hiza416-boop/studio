@@ -175,7 +175,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 </Dialog>
               ) : (
                 loginLink && (
-                  <Button asChild className="rounded-full px-8 h-10 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-primary/30 hover:-translate-y-0.5 transition-all active:scale-95 font-bold">
+                  <Button asChild className="rounded-lg px-8 h-10 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-primary/30 hover:-translate-y-0.5 transition-all active:scale-95 font-bold">
                     <Link href={getLinkHref(loginLink.href)}>{loginLink.label}</Link>
                   </Button>
                 )
@@ -293,8 +293,8 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all bg-background/50 backdrop-blur-sm border border-white/5">
-                    <Globe className="h-5 w-5" />
+                <Button variant="ghost" size="icon" className="rounded-xl hover:bg-primary/10 transition-all border-none">
+                    <Globe className="h-5 w-5 text-foreground/70" />
                     <span className="sr-only">{dictionary.selectLanguage}</span>
                 </Button>
             </DropdownMenuTrigger>
