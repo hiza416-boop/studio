@@ -74,7 +74,14 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   };
 
   const allNavLinks = filterLinks(dictionary.header.navLinks);
-  const directAccessHrefs = ['/serveis', '/servicios', '/sobre-nosaltres', '/sobre-nosotros'];
+  
+  // Define which links are shown directly based on user request: Serveis, Sobre Nosaltres, Contacte
+  const directAccessHrefs = [
+    '/serveis', '/servicios', 
+    '/sobre-nosaltres', '/sobre-nosotros', 
+    '/contacte', '/contacto'
+  ];
+  
   const directLinks = allNavLinks.filter(link => directAccessHrefs.some(href => link.href.includes(href)));
   const moreLinks = allNavLinks.filter(link => 
     !directAccessHrefs.some(href => link.href.includes(href)) && 
@@ -96,11 +103,11 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           : "bg-background h-20"
       )}>
         <div className="flex items-center justify-between h-full px-6">
-          <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 active:scale-95">
+          <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 active:scale-95 flex-shrink-0">
             <Logo size={isScrolled ? 110 : 140} />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-2">
+          <nav className="hidden lg:flex items-center justify-center gap-2 flex-grow">
             {directLinks.map((link: any) => (
               <Button 
                 key={link.href} 
@@ -125,7 +132,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 p-2 rounded-xl backdrop-blur-xl bg-background/95 border border-white/10 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+                <DropdownMenuContent align="center" className="w-56 p-2 rounded-xl backdrop-blur-xl bg-background/95 border border-white/10 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                   {moreLinks.map((link: any) => (
                     <DropdownMenuItem key={link.href} asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                       <Link href={getLinkHref(link.href)} className="w-full font-medium">
@@ -138,7 +145,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             )}
           </nav>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-shrink-0">
             <LanguageSelector lang={lang} dictionary={dictionary.header.languageSelector} />
             
             <div className="hidden lg:flex">
@@ -198,7 +205,6 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                             <Logo size={120} />
                         </Link>
                         <SheetClose className="opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
-                           {/* The Sheet component already provides a close button in the top right, but we can add content here if needed */}
                         </SheetClose>
                      </div>
                   </SheetHeader>
