@@ -62,14 +62,23 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const navLinks = dictionary.header.navLinks;
 
-  // Strategic links for the center
-  const serveisLink = navLinks.find((l: any) => l.href.includes('/serveis') || l.href.includes('/servicios'));
-  const productesLink = navLinks.find((l: any) => l.label.toLowerCase().includes('product'));
-  const sobreNosaltresLink = navLinks.find((l: any) => l.href.includes('/sobre-nosaltres') || l.href.includes('/sobre-nosotros'));
+  // Direct links in the center: Serveis, Contacte, Sobre nosaltres
+  const directLinks = navLinks.filter((link: any) => {
+    const href = link.href.toLowerCase();
+    return (
+      href.includes('/serveis') || href.includes('/servicios') ||
+      href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros') ||
+      href.includes('/contacte') || href.includes('/contacto')
+    );
+  }).sort((a: any, b: any) => {
+    // Force specific order
+    const order = ['serveis', 'servicios', 'contacte', 'contacto', 'sobre-nosaltres', 'sobre-nosotros'];
+    const aIdx = order.findIndex(o => a.href.includes(o));
+    const bIdx = order.findIndex(o => b.href.includes(o));
+    return aIdx - bIdx;
+  });
 
-  const directLinks = [serveisLink, productesLink, sobreNosaltresLink].filter(Boolean);
-
-  // More links excluding the direct ones and login/home
+  // More links excluding the direct ones, login, and home
   const moreLinks = navLinks.filter((link: any) => {
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
     const isLogin = link.href.includes('login') || link.href.includes('acceso');
@@ -349,4 +358,3 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         </DropdownMenu>
     )
 }
-    
