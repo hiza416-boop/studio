@@ -4,7 +4,8 @@ import DashboardClient from '@/components/sections/dashboard';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function DashboardPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function DashboardPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (
@@ -17,5 +18,3 @@ export default async function DashboardPage({ params: { lang } }: { params: { la
     </div>
   );
 }
-
-    

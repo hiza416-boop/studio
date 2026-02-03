@@ -4,7 +4,8 @@ import Advantages from '@/components/sections/advantages';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function AdvantagesPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function AdvantagesPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (

@@ -4,7 +4,8 @@ import Services from '@/components/sections/services';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function ServicesPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function ServicesPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (

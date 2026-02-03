@@ -4,7 +4,8 @@ import Coverage from '@/components/sections/coverage';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function CoveragePage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function CoveragePage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (

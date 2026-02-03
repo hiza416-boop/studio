@@ -8,7 +8,8 @@ import { getDictionary } from "@/lib/dictionaries";
 import { Locale } from "@/i18n-config";
 import { Badge } from "@/components/ui/badge";
 
-export default async function BlogPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function BlogPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
   const posts = getPosts(lang);
 
@@ -53,7 +54,7 @@ export default async function BlogPage({ params: { lang } }: { params: { lang: L
           </div>
         </section>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} lang={lang} />
     </div>
   );
 }

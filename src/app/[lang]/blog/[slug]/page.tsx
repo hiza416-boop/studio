@@ -13,7 +13,6 @@ export async function generateStaticParams() {
   const allParams = rawPosts.flatMap((post) =>
     i18n.locales
       .map((lang) => {
-        // Check if content for this language exists for the post
         if (post.content[lang]) {
           return {
             lang: lang,
@@ -27,8 +26,8 @@ export async function generateStaticParams() {
   return allParams;
 }
 
-export default async function BlogPostPage({ params }: { params: { lang: Locale, slug: string } }) {
-  const { lang, slug } = params;
+export default async function BlogPostPage({ params }: { params: Promise<{ lang: Locale, slug: string }> }) {
+  const { lang, slug } = await params;
   const dictionary = await getDictionary(lang);
   const post = getPostBySlug(slug, lang);
 
@@ -76,7 +75,7 @@ export default async function BlogPostPage({ params }: { params: { lang: Locale,
           </div>
         </article>
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} lang={lang} />
     </div>
   );
 }

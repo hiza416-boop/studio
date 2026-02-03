@@ -13,15 +13,17 @@ export const metadata: Metadata = {
   keywords: 'transport mercaderies, logística, càrrega completa, càrrega fraccionada, transport urgent, transport frigorífic, ADR, Transibèria, carretera, nacional, internacional',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }>) {
+  const { lang } = await params;
+
   return (
-    <html lang={params.lang}>
+    <html lang={lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

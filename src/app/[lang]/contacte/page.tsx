@@ -4,7 +4,8 @@ import Contact from '@/components/sections/contact';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function ContactPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function ContactPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (

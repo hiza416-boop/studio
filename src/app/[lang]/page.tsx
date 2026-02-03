@@ -5,7 +5,8 @@ import WhatsAppFAB from '@/components/whatsapp-fab';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function LangHome({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function LangHome({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (

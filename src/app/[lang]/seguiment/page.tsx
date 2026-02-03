@@ -4,7 +4,8 @@ import Tracking from '@/components/sections/tracking';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function TrackingPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function TrackingPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (
@@ -13,7 +14,7 @@ export default async function TrackingPage({ params: { lang } }: { params: { lan
       <main className="flex-grow pt-48">
         <Tracking dictionary={dictionary.tracking} />
       </main>
-      <Footer dictionary={dictionary.footer} />
+      <Footer dictionary={dictionary.footer} lang={lang} />
     </div>
   );
 }

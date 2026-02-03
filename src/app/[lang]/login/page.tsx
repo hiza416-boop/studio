@@ -4,7 +4,8 @@ import LoginForm from '@/components/sections/login-form';
 import { getDictionary } from '@/lib/dictionaries';
 import { Locale } from '@/i18n-config';
 
-export default async function LoginPage({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function LoginPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const dictionary = await getDictionary(lang);
 
   return (
