@@ -60,18 +60,18 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return `/${lang}${href}`;
   }
 
-  const navLinks = dictionary.header.navLinks;
+  // Safe access to navLinks with optional chaining and fallback
+  const navLinks = dictionary?.header?.navLinks ?? [];
 
   // Direct links: Sobre nosaltres, Serveis, Contacte (En aquest ordre exacte)
   const directLinks = navLinks.filter((link: any) => {
-    const href = link.href.toLowerCase();
+    const href = link?.href?.toLowerCase() ?? '';
     return (
       href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros') ||
       href.includes('/serveis') || href.includes('/servicios') ||
       href.includes('/contacte') || href.includes('/contacto')
     );
   }).sort((a: any, b: any) => {
-    // Ordre demanat: 1. Sobre nosaltres, 2. Serveis, 3. Contacte
     const order = [
       'sobre-nosaltres', 'sobre-nosotros',
       'serveis', 'servicios',
@@ -85,19 +85,19 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   // More links: everything else (including Productes/Flota)
   const moreLinks = navLinks.filter((link: any) => {
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
-    const isLogin = link.href.includes('login') || link.href.includes('acceso');
-    const isHome = link.href === '/' || link.href === '/#';
+    const isLogin = link?.href?.includes('login') || link?.href?.includes('acceso');
+    const isHome = link?.href === '/' || link?.href === '/#';
     
     // Check for protected routes
     const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio', 'documents'];
-    const isProtectedRoute = protectedRoutes.some(route => link.href.includes(route));
+    const isProtectedRoute = protectedRoutes.some(route => link?.href?.includes(route));
 
     if (isProtectedRoute && !user) return false;
     
     return !isDirect && !isLogin && !isHome;
   });
 
-  const loginLink = navLinks.find((link: any) => link.href.includes('login') || link.href.includes('acceso'));
+  const loginLink = navLinks.find((link: any) => link?.href?.includes('login') || link?.href?.includes('acceso'));
 
   return (
     <header className={cn(
@@ -138,7 +138,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="hover:text-primary transition-all text-sm font-bold group px-4">
-                    {dictionary.header.moreLabel} 
+                    {dictionary?.header?.moreLabel ?? 'Més'} 
                     <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -158,7 +158,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           
           {/* Right Section - Globe & Login */}
           <div className="flex items-center gap-3 flex-shrink-0">
-            <LanguageSelector lang={lang} dictionary={dictionary.header.languageSelector} />
+            <LanguageSelector lang={lang} dictionary={dictionary?.header?.languageSelector} />
             
             <div className="hidden lg:flex">
               {user ? (
@@ -175,12 +175,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-64 p-2 mt-2 rounded-xl backdrop-blur-xl bg-background/95 border border-white/10 shadow-2xl animate-in slide-in-from-top-2 duration-200">
                       <div className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-widest">
-                        {dictionary.header.myProfile}
+                        {dictionary?.header?.myProfile ?? 'El Meu Perfil'}
                       </div>
                       <DialogTrigger asChild>
                         <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                           <Settings className="mr-2 h-4 w-4" />
-                          <span>{dictionary.profileModal.title}</span>
+                          <span>{dictionary?.profileModal?.title ?? 'Perfil'}</span>
                         </DropdownMenuItem>
                       </DialogTrigger>
                       <DropdownMenuItem asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
@@ -192,11 +192,11 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                       <DropdownMenuSeparator className="my-2 bg-white/10" />
                       <DropdownMenuItem onClick={handleLogout} className="rounded-lg text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer py-2.5">
                         <LogOut className="mr-2 h-4 w-4" />
-                        <span>{dictionary.header.logoutLabel}</span>
+                        <span>{dictionary?.header?.logoutLabel ?? 'Tancar sessió'}</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                  <ProfileModal dictionary={dictionary.profileModal} user={user} />
+                  <ProfileModal dictionary={dictionary?.profileModal} user={user} />
                 </Dialog>
               ) : (
                 loginLink && (
@@ -213,12 +213,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                 <SheetTrigger asChild>
                   <Button variant="outline" size="icon" className="rounded-xl border-white/10 text-primary bg-background/50 backdrop-blur-sm">
                     <Menu className="h-6 w-6" />
-                    <span className="sr-only">{dictionary.header.openMenu}</span>
+                    <span className="sr-only">{dictionary?.header?.openMenu ?? 'Obrir'}</span>
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="top" className="p-0 border-b-white/10 bg-background/95 backdrop-blur-xl rounded-b-3xl max-h-[90vh] overflow-y-auto">
                    <SheetHeader className="p-6 border-b border-white/10">
-                    <DialogTitle className="sr-only">{dictionary.header.mobileMenuTitle}</DialogTitle>
+                    <DialogTitle className="sr-only">{dictionary?.header?.mobileMenuTitle ?? 'Menú'}</DialogTitle>
                      <div className="flex items-center justify-between">
                         <Link href={`/${lang}`} className="flex items-center gap-2">
                             <Logo size={120} />
@@ -226,11 +226,13 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                      </div>
                   </SheetHeader>
                   <nav className="flex flex-col gap-1 p-6">
-                    <SheetClose asChild>
-                        <Link href={`/${lang}`} className="px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
-                            {dictionary.header.navLinks[0].label}
-                        </Link>
-                    </SheetClose>
+                    {navLinks.length > 0 && (
+                      <SheetClose asChild>
+                          <Link href={`/${lang}`} className="px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
+                              {navLinks[0].label}
+                          </Link>
+                      </SheetClose>
+                    )}
                     {directLinks.map((link: any) => (
                       <SheetClose asChild key={link.href}>
                         <Link href={getLinkHref(link.href)} className="block px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
@@ -257,7 +259,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                              className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all"
                            >
                              <Settings className="mr-3 h-5 w-5" />
-                             {dictionary.profileModal.title}
+                             {dictionary?.profileModal?.title ?? 'Perfil'}
                            </button>
                         </SheetClose>
                         <SheetClose asChild>
@@ -269,7 +271,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                         <SheetClose asChild>
                            <button onClick={handleLogout} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-destructive hover:bg-destructive/10 transition-all">
                             <LogOut className="mr-3 h-5 w-5" />
-                            {dictionary.header.logoutLabel}
+                            {dictionary?.header?.logoutLabel ?? 'Sortir'}
                           </button>
                         </SheetClose>
                       </div>
@@ -291,7 +293,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       </div>
       {user && (
          <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
-            <ProfileModal dictionary={dictionary.profileModal} user={user} />
+            <ProfileModal dictionary={dictionary?.profileModal} user={user} />
          </Dialog>
       )}
     </header>
@@ -346,7 +348,7 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-xl hover:bg-primary/10 transition-all border-none">
                     <Globe className="h-5 w-5 text-foreground/70" />
-                    <span className="sr-only">{dictionary.selectLanguage}</span>
+                    <span className="sr-only">{dictionary?.selectLanguage ?? 'Idioma'}</span>
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="mt-2 p-2 rounded-xl backdrop-blur-xl bg-background/95 border border-white/10 shadow-2xl animate-in slide-in-from-top-2 duration-200">
@@ -360,7 +362,7 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
                         lang === locale ? "bg-primary/20 text-primary font-bold" : "hover:bg-primary/10"
                       )}
                     >
-                        {dictionary.languages[locale]}
+                        {dictionary?.languages?.[locale] ?? locale}
                     </DropdownMenuItem>
                 ))}
             </DropdownMenuContent>

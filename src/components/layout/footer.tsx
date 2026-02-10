@@ -10,6 +10,10 @@ const Footer = ({ dictionary, lang }: { dictionary: any, lang?: Locale }) => {
     return `/${lang}${href}`;
   }
 
+  // Safe access to nested properties
+  const contactDetails = dictionary?.contact?.details ?? [];
+  const legalLinks = dictionary?.legal?.links ?? [];
+
   return (
     <footer className="bg-primary text-primary-foreground border-t border-white/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -21,7 +25,7 @@ const Footer = ({ dictionary, lang }: { dictionary: any, lang?: Locale }) => {
               <span className="tracking-tight">Transibèria Logistics</span>
             </Link>
             <p className="text-sm text-primary-foreground/80 leading-relaxed">
-              {dictionary.tagline}
+              {dictionary?.tagline ?? ''}
             </p>
             {/* Social Media */}
             <div className="flex space-x-5 pt-2">
@@ -38,9 +42,9 @@ const Footer = ({ dictionary, lang }: { dictionary: any, lang?: Locale }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 w-full md:w-auto">
             {/* Contact Info */}
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-secondary mb-6">{dictionary.contact.title}</h3>
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-secondary mb-6">{dictionary?.contact?.title ?? ''}</h3>
               <ul className="space-y-3 text-sm text-primary-foreground/80">
-                {dictionary.contact.details.map((detail: any, index: number) => (
+                {contactDetails.map((detail: any, index: number) => (
                    <li key={index} className="flex items-start">
                      {detail.href ? (
                         <a href={detail.href} className="hover:text-secondary transition-colors underline-offset-4 hover:underline decoration-secondary/50">
@@ -56,9 +60,9 @@ const Footer = ({ dictionary, lang }: { dictionary: any, lang?: Locale }) => {
 
             {/* Legal Links */}
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-secondary mb-6">{dictionary.legal.title}</h3>
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-secondary mb-6">{dictionary?.legal?.title ?? ''}</h3>
               <ul className="space-y-3 text-sm text-primary-foreground/80">
-                {dictionary.legal.links.map((link: any) => (
+                {legalLinks.map((link: any) => (
                   <li key={link.href}>
                     <Link href={getLinkHref(link.href)} className="hover:text-secondary transition-colors underline-offset-4 hover:underline decoration-secondary/50">
                       {link.label}
@@ -71,7 +75,7 @@ const Footer = ({ dictionary, lang }: { dictionary: any, lang?: Locale }) => {
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-primary-foreground/40 font-medium tracking-wide">
-          <p>{dictionary.copy} &copy; {new Date().getFullYear()} TRANSIBÈRIA LOGISTICS, SL.</p>
+          <p>{dictionary?.copy ?? 'Tots els drets reservats.'} &copy; {new Date().getFullYear()} TRANSIBÈRIA LOGISTICS, SL.</p>
           <div className="flex gap-6">
              {/* Small legal identifiers if needed */}
              <span>NIF: B12345678</span>
