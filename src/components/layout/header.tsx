@@ -60,10 +60,9 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return `/${lang}${href}`;
   }
 
-  // Safe access to navLinks with optional chaining and fallback
   const navLinks = dictionary?.header?.navLinks ?? [];
 
-  // Direct links: Sobre nosaltres, Serveis, Contacte (En aquest ordre exacte)
+  // Direct links order: Sobre nosaltres, Serveis, Contacte
   const directLinks = navLinks.filter((link: any) => {
     const href = link?.href?.toLowerCase() ?? '';
     return (
@@ -82,17 +81,15 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return aIdx - bIdx;
   });
 
-  // More links: everything else (including Productes/Flota)
+  // More links logic: all other sections are visible, except "Factures" (Documents) which is private
   const moreLinks = navLinks.filter((link: any) => {
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
     const isLogin = link?.href?.includes('login') || link?.href?.includes('acceso');
     const isHome = link?.href === '/' || link?.href === '/#';
     
-    // Check for protected routes
-    const protectedRoutes = ['blog', 'seguiment', 'seguimiento', 'dashboard', 'escritorio', 'documents'];
-    const isProtectedRoute = protectedRoutes.some(route => link?.href?.includes(route));
-
-    if (isProtectedRoute && !user) return false;
+    // Only 'documents' remains strictly private (hidden if not logged in)
+    const isPrivateArea = link?.href?.includes('documents');
+    if (isPrivateArea && !user) return false;
     
     return !isDirect && !isLogin && !isHome;
   });
@@ -111,12 +108,10 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
           : "bg-background h-20"
       )}>
         <div className="flex items-center justify-between h-full px-6">
-          {/* Logo Section */}
           <Link href={`/${lang}`} className="flex items-center gap-2 transition-transform duration-300 hover:scale-105 active:scale-95 flex-shrink-0">
             <Logo size={isScrolled ? 110 : 140} />
           </Link>
 
-          {/* Desktop Navigation - CENTER */}
           <nav className="hidden lg:flex items-center justify-center gap-1 flex-grow">
             {directLinks.map((link: any) => (
               <Button 
@@ -156,7 +151,6 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
             )}
           </nav>
           
-          {/* Right Section - Globe & Login */}
           <div className="flex items-center gap-3 flex-shrink-0">
             <LanguageSelector lang={lang} dictionary={dictionary?.header?.languageSelector} />
             
@@ -207,7 +201,6 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
               )}
             </div>
             
-            {/* Mobile Menu Icon */}
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
