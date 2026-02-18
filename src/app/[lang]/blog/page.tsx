@@ -21,9 +21,9 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: Loc
         <section className="py-20 lg:py-28">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold text-primary">{dictionary.blogPage.title}</h1>
+              <h1 className="text-4xl md:text-5xl font-bold text-primary">{dictionary?.blogPage?.title ?? 'Blog'}</h1>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                {dictionary.blogPage.subtitle}
+                {dictionary?.blogPage?.subtitle ?? ''}
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -45,7 +45,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: Loc
                       <h2 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{post.title}</h2>
                       <p className="text-muted-foreground text-sm mb-4 flex-grow">{post.description}</p>
                       <div className="text-xs text-muted-foreground mt-auto">
-                        <span>{post.date}</span> &middot; <span>{post.readingTime} {dictionary.blogPost.readingTimeSuffix}</span>
+                        <span>{post.date}</span> &middot; <span>{post.readingTime} {dictionary?.blogPost?.readingTimeSuffix ?? 'min'}</span>
                       </div>
                     </CardContent>
                   </Card>
@@ -55,7 +55,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: Loc
           </div>
         </section>
       </main>
-      <Footer dictionary={dictionary.footer} lang={lang} />
+      <Footer dictionary={dictionary?.footer} lang={lang} />
     </div>
   );
 }

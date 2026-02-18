@@ -14,13 +14,13 @@ import {
 import { 
   Dialog,
   DialogTrigger,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import ProfileModal from '@/components/sections/profile-modal';
 import { Menu, Globe, User, ChevronDown, LogOut, Settings, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
-import { DialogTitle } from '@radix-ui/react-dialog';
 import Logo from '@/components/logo';
 import { useState, useEffect } from 'react';
 
@@ -34,7 +34,11 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     if (typeof window !== 'undefined') {
       const userProfile = localStorage.getItem('userProfile');
       if (userProfile) {
-        setUser(JSON.parse(userProfile));
+        try {
+          setUser(JSON.parse(userProfile));
+        } catch (e) {
+          console.error("Failed to parse user profile", e);
+        }
       }
 
       const handleScroll = () => {
@@ -54,6 +58,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
   };
 
   const getLinkHref = (href: string) => {
+    if (!href) return `/${lang}`;
     if (href.startsWith('/#')) {
         return `/${lang}${href.substring(1)}`;
     }
@@ -76,19 +81,20 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
       'serveis', 'servicios',
       'contacte', 'contacto'
     ];
-    const aIdx = order.findIndex(o => a.href.includes(o));
-    const bIdx = order.findIndex(o => b.href.includes(o));
+    const aIdx = order.findIndex(o => a?.href?.toLowerCase().includes(o));
+    const bIdx = order.findIndex(o => b?.href?.toLowerCase().includes(o));
     return aIdx - bIdx;
   });
 
   // More links logic: all other sections are visible, except "Factures" (Documents) which is private
   const moreLinks = navLinks.filter((link: any) => {
+    if (!link?.href) return false;
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
-    const isLogin = link?.href?.includes('login') || link?.href?.includes('acceso');
-    const isHome = link?.href === '/' || link?.href === '/#';
+    const isLogin = link.href.includes('login') || link.href.includes('acceso');
+    const isHome = link.href === '/' || link.href === '/#';
     
     // Only 'documents' remains strictly private (hidden if not logged in)
-    const isPrivateArea = link?.href?.includes('documents');
+    const isPrivateArea = link.href.includes('documents');
     if (isPrivateArea && !user) return false;
     
     return !isDirect && !isLogin && !isHome;
@@ -141,7 +147,7 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   {moreLinks.map((link: any) => (
                     <DropdownMenuItem key={link.href} asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                       <Link href={getLinkHref(link.href)} className="w-full font-medium">
-                        {link.href.includes('documents') && <FileText className="mr-2 h-4 w-4" />}
+                        {link.href?.includes('documents') && <FileText className="mr-2 h-4 w-4" />}
                         {link.label}
                       </Link>
                     </DropdownMenuItem>
