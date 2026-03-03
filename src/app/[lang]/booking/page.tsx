@@ -78,7 +78,7 @@ export default function BookingPage() {
       
       // Filter by current user
       const filtered = data.filter((req: BookingRequest) => req.usuari === username);
-      // Sort by date descending (assuming format dd/mm/yyyy, simplified here)
+      // Sort by date descending
       setRequests(filtered.reverse());
     } catch (error) {
       console.error("Error fetching history:", error);
@@ -204,10 +204,9 @@ export default function BookingPage() {
                         <SelectValue placeholder={dictionary.booking.fields.placeholderService} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value={dictionary.booking.services.maritim}>{dictionary.booking.services.maritim}</SelectItem>
-                        <SelectItem value={dictionary.booking.services.aeri}>{dictionary.booking.services.aeri}</SelectItem>
-                        <SelectItem value={dictionary.booking.services.terrestre}>{dictionary.booking.services.terrestre}</SelectItem>
-                        <SelectItem value={dictionary.booking.services.magatzem}>{dictionary.booking.services.magatzem}</SelectItem>
+                        {Object.entries(dictionary.booking.services).map(([key, value]) => (
+                          <SelectItem key={key} value={value as string}>{value as string}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>

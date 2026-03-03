@@ -341,10 +341,13 @@
       "placeholderLoad": "Ej: 2 palets de 500kg cada uno"
     },
     "services": {
-      "maritim": "Transporte Marítimo",
-      "aeri": "Transporte Aéreo",
-      "terrestre": "Transporte Terrestre",
-      "magatzem": "Almacén"
+      "ftl": "Carga Completa (FTL)",
+      "ltl": "Carga Fraccionada (LTL)",
+      "urgent": "Transporte Urgente / Exprés",
+      "frigo": "Transporte Frigorífico",
+      "adr": "Transporte ADR",
+      "lleuger": "Transporte Ligero",
+      "logistica": "Logística y Almacenaje"
     },
     "status": {
       "pendent": "Pendiente",
@@ -371,5 +374,3 @@
     }
   }
 }
-
-    

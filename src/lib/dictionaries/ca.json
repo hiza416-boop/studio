@@ -103,7 +103,7 @@
   "about": {
     "title": "Sobre Transibèria Logistics",
     "p1": "Som una empresa familiar amb més de 20 anys d'història, dedicada a oferir solucions logístiques i de transport per carretera. La nostra missió és connectar negocis i persones, garantint sempre la màxima eficiència, seguretat i puntualitat.",
-    "p2": "A Transibèria Logistics, creiem en la innovació constant, la professionalitat del nostre equip i el compromís amb el medi ambient. Cada enviament és un compromís, i cada client, un soci estratègic."
+    "p2": "A Transibèria Logistics, creiem en la innovació constant, la professionalitat del nostre equipo i el compromís amb el medi ambient. Cada enviament és un compromís, i cada client, un soci estratègic."
   },
   "coverage": {
     "title": "La Nostra Àrea de Cobertura",
@@ -342,10 +342,13 @@
       "placeholderLoad": "Ex: 2 palets de 500kg cada un"
     },
     "services": {
-      "maritim": "Transport Marítim",
-      "aeri": "Transport Aeri",
-      "terrestre": "Transport Terrestre",
-      "magatzem": "Magatzem"
+      "ftl": "Càrrega Completa (FTL)",
+      "ltl": "Càrrega Fraccionada (LTL)",
+      "urgent": "Transport Urgent / Express",
+      "frigo": "Transport Frigorífic",
+      "adr": "Transport ADR",
+      "lleuger": "Transport Lleuger",
+      "logistica": "Logística i Emmagatzematge"
     },
     "status": {
       "pendent": "Pendent",
@@ -372,5 +375,3 @@
     }
   }
 }
-
-    
