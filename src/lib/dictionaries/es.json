@@ -14,6 +14,7 @@
       { "href": "/escritorio", "label": "Escritorio" },
       { "href": "/seguimiento", "label": "Seguimiento" },
       { "href": "/contacto", "label": "Contacto" },
+      { "href": "/booking", "label": "Reservas" },
       { "href": "/acceso", "label": "Login" },
       { "href": "/documents", "label": "Facturas" }
     ],
@@ -323,6 +324,38 @@
       "Telèfon": "Teléfono"
     }
   },
+  "booking": {
+    "title": "Gestión de Reservas",
+    "subtitle": "Solicita nuevos servicios de transporte y consulta tu histórico.",
+    "formTitle": "Nueva Solicitud",
+    "formSubtitle": "Rellena los detalles de tu envío.",
+    "historyTitle": "Mis solicitudes",
+    "fields": {
+      "service": "Tipo de Servicio",
+      "origin": "Origen",
+      "destination": "Destino",
+      "load": "Descripción de la Carga (Peso, medidas...)",
+      "placeholderService": "Selecciona el tipo de transporte",
+      "placeholderOrigin": "Ej: Barcelona",
+      "placeholderDest": "Ej: Nueva York",
+      "placeholderLoad": "Ej: 2 palets de 500kg cada uno"
+    },
+    "services": {
+      "maritim": "Transporte Marítimo",
+      "aeri": "Transporte Aéreo",
+      "terrestre": "Transporte Terrestre",
+      "magatzem": "Almacén"
+    },
+    "status": {
+      "pendent": "Pendiente",
+      "aprovat": "Aprobado",
+      "rebutjat": "Rechazado"
+    },
+    "submit": "Enviar Solicitud",
+    "loading": "Enviando...",
+    "success": "¡Solicitud enviada correctamente!",
+    "error": "Error al enviar la solicitud. Inténtalo de nuevo."
+  },
   "legal": {
     "legalNotice": {
       "title": "Aviso Legal",
@@ -338,4 +371,5 @@
     }
   }
 }
+
     

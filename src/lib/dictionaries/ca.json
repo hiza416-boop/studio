@@ -14,6 +14,7 @@
       { "href": "/dashboard", "label": "Escriptori" },
       { "href": "/seguiment", "label": "Seguiment" },
       { "href": "/contacte", "label": "Contacte" },
+      { "href": "/booking", "label": "Comandes" },
       { "href": "/login", "label": "Login" },
       { "href": "/documents", "label": "Factures" }
     ],
@@ -260,8 +261,8 @@
     "subtitle": "Introdueix el teu codi de seguiment per veure l'estat actual del teu lliurament.",
     "inputPlaceholder": "El teu codi de seguiment...",
     "buttonText": "Cercar",
-    "errorNotFound": "Codi d'enviament no trobat. Si us plau, verifica'l i torna-ho a provar.",
-    "errorApi": "No s'ha pogut connectar amb el servidor. Si us plau, intenta-ho més tard.",
+    "errorNotFound": "Codi d'enviament no trobat. Si us palau, verifica'l i torna-ho a provar.",
+    "errorApi": "No s'ha pogut connectar amb el servidor. Si us palau, intenta-ho més tard.",
     "resultsTitle": "Detalls de l'enviament:",
     "resultsSubtitle": "Estat actual:",
     "origin": "Origen",
@@ -324,6 +325,38 @@
       "Telèfon": "Telèfon"
     }
   },
+  "booking": {
+    "title": "Gestió de Comandes",
+    "subtitle": "Sol·licita nous serveis de transport i consulta el teu històric.",
+    "formTitle": "Nova Sol·licitud",
+    "formSubtitle": "Omple els detalls del teu enviament.",
+    "historyTitle": "Les meves sol·licituds",
+    "fields": {
+      "service": "Tipus de Servei",
+      "origin": "Origen",
+      "destination": "Destí",
+      "load": "Descripció de la Càrrega (Pes, mides...)",
+      "placeholderService": "Selecciona el tipus de transport",
+      "placeholderOrigin": "Ex: Barcelona",
+      "placeholderDest": "Ex: Nova York",
+      "placeholderLoad": "Ex: 2 palets de 500kg cada un"
+    },
+    "services": {
+      "maritim": "Transport Marítim",
+      "aeri": "Transport Aeri",
+      "terrestre": "Transport Terrestre",
+      "magatzem": "Magatzem"
+    },
+    "status": {
+      "pendent": "Pendent",
+      "aprovat": "Aprovat",
+      "rebutjat": "Rebutjat"
+    },
+    "submit": "Enviar Sol·licitud",
+    "loading": "Enviant...",
+    "success": "Sol·licitud enviada correctament!",
+    "error": "Error en enviar la sol·licitud. Torna-ho a provar."
+  },
   "legal": {
     "legalNotice": {
       "title": "Avís Legal",
@@ -339,4 +372,5 @@
     }
   }
 }
+
     
