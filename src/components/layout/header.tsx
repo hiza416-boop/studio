@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import ProfileModal from '@/components/sections/profile-modal';
-import { Menu, Globe, User, ChevronDown, LogOut, Settings, FileText } from 'lucide-react';
+import { Menu, Globe, User, ChevronDown, LogOut, Settings, FileText, Package } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n-config';
@@ -86,18 +86,17 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     return aIdx - bIdx;
   });
 
-  // More links logic: all other sections are visible, except "Factures" (Documents) which is private
+  // More links logic: exclude direct links, login, and specifically private areas now moved to profile
   const moreLinks = navLinks.filter((link: any) => {
     if (!link?.href) return false;
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
     const isLogin = link.href.includes('login') || link.href.includes('acceso');
     const isHome = link.href === '/' || link.href === '/#';
     
-    // Only 'documents' remains strictly private (hidden if not logged in)
-    const isPrivateArea = link.href.includes('documents');
-    if (isPrivateArea && !user) return false;
+    // Explicitly exclude these to put them in profile instead
+    const isPrivateManagement = link.href.includes('documents') || link.href.includes('booking');
     
-    return !isDirect && !isLogin && !isHome;
+    return !isDirect && !isLogin && !isHome && !isPrivateManagement;
   });
 
   const loginLink = navLinks.find((link: any) => link?.href?.includes('login') || link?.href?.includes('acceso'));
@@ -147,7 +146,6 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                   {moreLinks.map((link: any) => (
                     <DropdownMenuItem key={link.href} asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                       <Link href={getLinkHref(link.href)} className="w-full font-medium">
-                        {link.href?.includes('documents') && <FileText className="mr-2 h-4 w-4" />}
                         {link.label}
                       </Link>
                     </DropdownMenuItem>
@@ -187,6 +185,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                         <Link href={`/${lang}/documents`}>
                           <FileText className="mr-2 h-4 w-4" />
                           <span>{lang === 'ca' ? 'Factures' : 'Facturas'}</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
+                        <Link href={`/${lang}/booking`}>
+                          <Package className="mr-2 h-4 w-4" />
+                          <span>{lang === 'ca' ? 'Comandes' : 'Reservas'}</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-white/10" />
@@ -265,6 +269,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                            <Link href={`/${lang}/documents`} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
                              <FileText className="mr-3 h-5 w-5" />
                              {lang === 'ca' ? 'Factures' : 'Facturas'}
+                           </Link>
+                        </SheetClose>
+                        <SheetClose asChild>
+                           <Link href={`/${lang}/booking`} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
+                             <Package className="mr-3 h-5 w-5" />
+                             {lang === 'ca' ? 'Comandes' : 'Reservas'}
                            </Link>
                         </SheetClose>
                         <SheetClose asChild>
