@@ -93,8 +93,12 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
     const isLogin = link.href.includes('login') || link.href.includes('acceso');
     const isHome = link.href === '/' || link.href === '/#';
     
-    // Explicitly exclude these to put them in profile instead
-    const isPrivateManagement = link.href.includes('documents') || link.href.includes('booking');
+    // Explicitly exclude these to put them in profile instead or just hide from "Més"
+    const isPrivateManagement = 
+      link.href.includes('documents') || 
+      link.href.includes('booking') || 
+      link.href.includes('dashboard') || 
+      link.href.includes('escritorio');
     
     return !isDirect && !isLogin && !isHome && !isPrivateManagement;
   });
