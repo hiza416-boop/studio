@@ -68,16 +68,19 @@ export default function DocumentsPage() {
       setCurrentUser(user);
 
       try {
+        // Fetch both invoices and full user list to cross-reference fiscal data
         const [docsRes, usersRes] = await Promise.all([
           fetch('https://sheetdb.io/api/v1/kr9h1r9umeia4?sheet=documents'),
           fetch('https://sheetdb.io/api/v1/kr9h1r9umeia4?sheet=usuaris')
         ]);
 
+        if (!docsRes.ok || !usersRes.ok) throw new Error("Failed to fetch data");
+
         const docsData = await docsRes.json();
         const usersData = await usersRes.json();
 
-        setInvoices(docsData);
-        setAllUsers(usersData);
+        setInvoices(docsData || []);
+        setAllUsers(usersData || []);
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {
@@ -90,10 +93,11 @@ export default function DocumentsPage() {
   // --- Logic: Security & Filtering ---
   const filteredInvoices = useMemo(() => {
     if (!currentUser) return [];
-    const isAdmin = ['admin', 'administrador', 'treballador'].includes(currentUser.Rol.toLowerCase());
+    const role = currentUser.Rol?.toLowerCase() || '';
+    const isAdmin = ['admin', 'administrador', 'treballador'].includes(role);
     
     if (isAdmin) return invoices;
-    return invoices.filter(inv => inv.usuari === currentUser.Usuari);
+    return invoices.filter(inv => inv.usuari?.trim().toLowerCase() === currentUser.Usuari?.trim().toLowerCase());
   }, [invoices, currentUser]);
 
   // Group by invoice number
@@ -106,9 +110,11 @@ export default function DocumentsPage() {
     return groups;
   }, [filteredInvoices]);
 
-  // Get specific client data for a selected invoice
+  // Get specific client data for a selected invoice by matching the 'usuari' field
   const getClientForInvoice = (invoiceUser: string) => {
-    return allUsers.find(u => u.Usuari === invoiceUser) || currentUser;
+    if (!invoiceUser) return currentUser;
+    const found = allUsers.find(u => u.Usuari?.trim().toLowerCase() === invoiceUser.trim().toLowerCase());
+    return found || currentUser;
   };
 
   // --- Calculations ---
@@ -127,9 +133,10 @@ export default function DocumentsPage() {
 
       totalNet += lineNet;
 
-      if (!vatBreakdown[item.iva]) vatBreakdown[item.iva] = { base: 0, quota: 0 };
-      vatBreakdown[item.iva].base += lineNet;
-      vatBreakdown[item.iva].quota += lineVat;
+      const rateStr = item.iva || '0';
+      if (!vatBreakdown[rateStr]) vatBreakdown[rateStr] = { base: 0, quota: 0 };
+      vatBreakdown[rateStr].base += lineNet;
+      vatBreakdown[rateStr].quota += lineVat;
     });
 
     const totalVat = Object.values(vatBreakdown).reduce((acc, curr) => acc + curr.quota, 0);
@@ -157,7 +164,8 @@ export default function DocumentsPage() {
 
   const StatusBadge = ({ estat }: { estat?: string }) => {
     if (!estat) return null;
-    const isPaid = estat.toLowerCase() === 'pagada' || estat.toLowerCase() === 'cobrada' || estat.toLowerCase() === 'pagado';
+    const e = estat.toLowerCase();
+    const isPaid = e === 'pagada' || e === 'cobrada' || e === 'pagado';
     
     return (
       <Badge 
@@ -319,11 +327,11 @@ export default function DocumentsPage() {
                 <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
                   <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4">Dades Fiscals del Client</h3>
                   <div className="space-y-1">
-                    <p className="text-xl font-bold text-primary">{selectedClient?.Empresa || selectedClient?.Nom}</p>
-                    <p className="text-sm font-semibold text-muted-foreground">NIF/CIF: {selectedClient?.['Fiscal ID']}</p>
-                    <p className="text-sm text-muted-foreground">{selectedClient?.Adreça}</p>
-                    <p className="text-sm text-muted-foreground">Tel: {selectedClient?.Telèfon}</p>
-                    <p className="text-sm text-muted-foreground">Atenció: {selectedClient?.Nom}</p>
+                    <p className="text-xl font-bold text-primary">{selectedClient?.Empresa || selectedClient?.Nom || 'Client'}</p>
+                    <p className="text-sm font-semibold text-muted-foreground">NIF/CIF: {selectedClient?.['Fiscal ID'] || '-'}</p>
+                    <p className="text-sm text-muted-foreground">{selectedClient?.Adreça || 'Sense adreça'}</p>
+                    <p className="text-sm text-muted-foreground">Tel: {selectedClient?.Telèfon || '-'}</p>
+                    <p className="text-sm text-muted-foreground italic mt-2">Atenció: {selectedClient?.Nom}</p>
                   </div>
                 </div>
                 <div className="flex flex-col justify-end text-right">
@@ -346,21 +354,21 @@ export default function DocumentsPage() {
                   </TableHeader>
                   <TableBody>
                     {selectedItems!.map((item, idx) => {
-                      const price = parseFloat(item.preu_unitari);
-                      const units = parseFloat(item.unitats);
-                      const discount = parseFloat(item.dte);
-                      const total = (price * units) * (1 - discount / 100);
+                      const price = parseFloat(item.preu_unitari) || 0;
+                      const units = parseFloat(item.unitats) || 0;
+                      const discount = parseFloat(item.dte) || 0;
+                      const totalLine = (price * units) * (1 - discount / 100);
                       return (
                         <TableRow key={idx}>
                           <TableCell className="font-medium">
                             {item.concepte}
-                            {item.albara && <p className="text-[10px] text-muted-foreground">Albarà: {item.albara}</p>}
+                            {item.albara && <p className="text-[10px] text-muted-foreground italic">Albarà: {item.albara}</p>}
                           </TableCell>
                           <TableCell className="text-right">{price.toFixed(2)}€</TableCell>
                           <TableCell className="text-right">{units}</TableCell>
                           <TableCell className="text-right">{discount > 0 ? `${discount}%` : '-'}</TableCell>
                           <TableCell className="text-right">{item.iva}%</TableCell>
-                          <TableCell className="text-right font-bold">{total.toFixed(2)}€</TableCell>
+                          <TableCell className="text-right font-bold">{totalLine.toFixed(2)}€</TableCell>
                         </TableRow>
                       );
                     })}
