@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -34,8 +33,8 @@ interface UserProfile {
   Usuari: string;
   Nom: string;
   Empresa: string;
-  'Fiscal ID': string;
-  Adreça: string;
+  Fiscalid: string; // Updated key from image
+  Adreca: string;   // Updated key from image
   Telèfon: string;
   Rol: string;
 }
@@ -328,8 +327,8 @@ export default function DocumentsPage() {
                   <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4">Dades Fiscals del Client</h3>
                   <div className="space-y-1">
                     <p className="text-xl font-bold text-primary">{selectedClient?.Empresa || selectedClient?.Nom || 'Client'}</p>
-                    <p className="text-sm font-semibold text-muted-foreground">NIF/CIF: {selectedClient?.['Fiscal ID'] || '-'}</p>
-                    <p className="text-sm text-muted-foreground">{selectedClient?.Adreça || 'Sense adreça'}</p>
+                    <p className="text-sm font-semibold text-muted-foreground">NIF/CIF: {selectedClient?.Fiscalid || '-'}</p>
+                    <p className="text-sm text-muted-foreground">{selectedClient?.Adreca || 'Sense adreça'}</p>
                     <p className="text-sm text-muted-foreground">Tel: {selectedClient?.Telèfon || '-'}</p>
                     <p className="text-sm text-muted-foreground italic mt-2">Atenció: {selectedClient?.Nom}</p>
                   </div>
