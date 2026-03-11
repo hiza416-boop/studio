@@ -27,7 +27,7 @@ interface InvoiceItem {
   iva: string;
   dte: string;
   albara?: string;
-  estat?: string; // Columna 'estat' del Sheets
+  estat?: string; 
 }
 
 interface UserProfile {
@@ -155,7 +155,6 @@ export default function DocumentsPage() {
   const selectedClient = selectedItems ? getClientForInvoice(selectedItems[0].usuari) : null;
   const totals = selectedItems ? calculateInvoiceTotals(selectedItems) : null;
 
-  // Helper per a l'etiqueta d'estat
   const StatusBadge = ({ estat }: { estat?: string }) => {
     if (!estat) return null;
     const isPaid = estat.toLowerCase() === 'pagada' || estat.toLowerCase() === 'cobrada' || estat.toLowerCase() === 'pagado';
@@ -182,7 +181,6 @@ export default function DocumentsPage() {
       </div>
 
       <main className="flex-grow pt-32 pb-20 container mx-auto px-4">
-        {/* Print Styles */}
         <style>{`
           @media print {
             body * { visibility: hidden; }
@@ -251,14 +249,6 @@ export default function DocumentsPage() {
                             <span>{items[0].data}</span>
                             <span className="hidden sm:inline">•</span>
                             <span>{items.length} {lang === 'ca' ? 'línies' : 'líneas'}</span>
-                            {currentUser?.Rol.toLowerCase() !== 'client' && (
-                              <>
-                                <span className="hidden sm:inline">•</span>
-                                <Badge variant="outline" className="text-xs uppercase font-bold tracking-tighter">
-                                  {items[0].usuari}
-                                </Badge>
-                              </>
-                            )}
                           </div>
                           <div className="sm:hidden mt-3">
                              <StatusBadge estat={invoiceStatus} />
@@ -285,7 +275,6 @@ export default function DocumentsPage() {
             </div>
           </div>
         ) : (
-          /* Detailed Invoice View / Printable View */
           <div className="max-w-5xl mx-auto animate-in fade-in zoom-in-95 duration-300">
             <div className="flex justify-between items-center mb-8 print-hidden">
               <Button variant="ghost" onClick={() => setSelectedInvoiceNum(null)} className="gap-2">
@@ -298,9 +287,7 @@ export default function DocumentsPage() {
               </div>
             </div>
 
-            {/* FACTURA FORMAL (zona-factura) */}
             <Card id="zona-factura" className="p-8 md:p-12 shadow-2xl border-none ring-1 ring-border min-h-[1120px] flex flex-col">
-              {/* Header Invoice */}
               <div className="flex flex-col md:flex-row justify-between items-start gap-8 border-b pb-8 mb-8">
                 <div className="space-y-4">
                   <div className="scale-125 origin-left">
@@ -319,26 +306,24 @@ export default function DocumentsPage() {
                   <div className="space-y-1">
                     <p className="text-sm uppercase font-bold text-muted-foreground tracking-widest">Número</p>
                     <p className="text-2xl font-bold">#{selectedInvoiceNum}</p>
-                    
                     <div className="mt-2">
                        <StatusBadge estat={selectedItems![0].estat} />
                     </div>
-
                     <p className="text-sm uppercase font-bold text-muted-foreground tracking-widest mt-4">Data</p>
                     <p className="text-lg">{selectedItems![0].data}</p>
                   </div>
                 </div>
               </div>
 
-              {/* Client Data */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
                 <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4">Dades del Client</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-secondary mb-4">Dades Fiscals del Client</h3>
                   <div className="space-y-1">
                     <p className="text-xl font-bold text-primary">{selectedClient?.Empresa || selectedClient?.Nom}</p>
-                    <p className="text-muted-foreground">{selectedClient?.['Fiscal ID']}</p>
-                    <p className="text-muted-foreground">{selectedClient?.Adreça}</p>
-                    <p className="text-muted-foreground">Tel: {selectedClient?.Telèfon}</p>
+                    <p className="text-sm font-semibold text-muted-foreground">NIF/CIF: {selectedClient?.['Fiscal ID']}</p>
+                    <p className="text-sm text-muted-foreground">{selectedClient?.Adreça}</p>
+                    <p className="text-sm text-muted-foreground">Tel: {selectedClient?.Telèfon}</p>
+                    <p className="text-sm text-muted-foreground">Atenció: {selectedClient?.Nom}</p>
                   </div>
                 </div>
                 <div className="flex flex-col justify-end text-right">
@@ -347,7 +332,6 @@ export default function DocumentsPage() {
                 </div>
               </div>
 
-              {/* Table Items */}
               <div className="flex-grow">
                 <Table>
                   <TableHeader className="bg-primary/5">
@@ -384,7 +368,6 @@ export default function DocumentsPage() {
                 </Table>
               </div>
 
-              {/* Totals Summary */}
               <div className="mt-12 pt-8 border-t flex flex-col md:flex-row justify-between items-start gap-8">
                 <div className="w-full md:w-1/2 space-y-4">
                   <div className="p-4 bg-secondary/5 rounded-xl border border-secondary/20">
@@ -416,7 +399,6 @@ export default function DocumentsPage() {
                 </div>
               </div>
 
-              {/* Legal Footer */}
               <div className="mt-auto pt-12 border-t text-[10px] text-muted-foreground text-center space-y-2 uppercase tracking-tight">
                 <p>
                   D'acord amb el Reglament General de Protecció de Dades (RGPD), t'informem que les dades personals contingudes en aquesta factura han estat tractades per TRANSIBÈRIA LOGISTICS, SL per a la gestió administrativa i comptable. Pots exercir els teus drets d'accés, rectificació i supressió enviant un correu a info@transiberia.cat.
@@ -436,4 +418,3 @@ export default function DocumentsPage() {
     </div>
   );
 }
-    
