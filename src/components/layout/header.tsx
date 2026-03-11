@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -67,33 +66,31 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
 
   const navLinks = dictionary?.header?.navLinks ?? [];
 
-  // Direct links order: Sobre nosaltres, Serveis, Contacte
+  // Order: Sobre nosaltres (About us), Serveis (Services), Contacte (Contact)
   const directLinks = navLinks.filter((link: any) => {
     const href = link?.href?.toLowerCase() ?? '';
     return (
-      href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros') ||
-      href.includes('/serveis') || href.includes('/servicios') ||
-      href.includes('/contacte') || href.includes('/contacto')
+      href.includes('/sobre-nosaltres') || href.includes('/sobre-nosotros') || href.includes('/about-us') ||
+      href.includes('/serveis') || href.includes('/servicios') || href.includes('/services') ||
+      href.includes('/contacte') || href.includes('/contacto') || href.includes('/contact')
     );
   }).sort((a: any, b: any) => {
     const order = [
-      'sobre-nosaltres', 'sobre-nosotros',
-      'serveis', 'servicios',
-      'contacte', 'contacto'
+      'sobre-nosaltres', 'sobre-nosotros', 'about-us',
+      'serveis', 'servicios', 'services',
+      'contacte', 'contacto', 'contact'
     ];
     const aIdx = order.findIndex(o => a?.href?.toLowerCase().includes(o));
     const bIdx = order.findIndex(o => b?.href?.toLowerCase().includes(o));
     return aIdx - bIdx;
   });
 
-  // More links logic: exclude direct links, login, and specifically private areas now moved to profile
   const moreLinks = navLinks.filter((link: any) => {
     if (!link?.href) return false;
     const isDirect = directLinks.some((dl: any) => dl.href === link.href);
     const isLogin = link.href.includes('login') || link.href.includes('acceso');
     const isHome = link.href === '/' || link.href === '/#';
     
-    // Explicitly exclude these to put them in profile instead or just hide from "Més"
     const isPrivateManagement = 
       link.href.includes('documents') || 
       link.href.includes('booking') || 
@@ -188,13 +185,13 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                       <DropdownMenuItem asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                         <Link href={`/${lang}/documents`}>
                           <FileText className="mr-2 h-4 w-4" />
-                          <span>{lang === 'ca' ? 'Factures' : 'Facturas'}</span>
+                          <span>{lang === 'ca' ? 'Factures' : lang === 'es' ? 'Facturas' : 'Invoices'}</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild className="rounded-lg focus:bg-primary/10 focus:text-primary cursor-pointer py-2.5">
                         <Link href={`/${lang}/booking`}>
                           <Package className="mr-2 h-4 w-4" />
-                          <span>{lang === 'ca' ? 'Comandes' : 'Reservas'}</span>
+                          <span>{lang === 'ca' ? 'Comandes' : lang === 'es' ? 'Reservas' : 'Bookings'}</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-white/10" />
@@ -272,13 +269,13 @@ export default function Header({ dictionary, lang }: { dictionary: any, lang: Lo
                         <SheetClose asChild>
                            <Link href={`/${lang}/documents`} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
                              <FileText className="mr-3 h-5 w-5" />
-                             {lang === 'ca' ? 'Factures' : 'Facturas'}
+                             {lang === 'ca' ? 'Factures' : lang === 'es' ? 'Facturas' : 'Invoices'}
                            </Link>
                         </SheetClose>
                         <SheetClose asChild>
                            <Link href={`/${lang}/booking`} className="flex items-center w-full text-left px-4 py-3 rounded-xl text-lg font-bold text-foreground hover:bg-primary/10 hover:text-primary transition-all">
                              <Package className="mr-3 h-5 w-5" />
-                             {lang === 'ca' ? 'Comandes' : 'Reservas'}
+                             {lang === 'ca' ? 'Comandes' : lang === 'es' ? 'Reservas' : 'Bookings'}
                            </Link>
                         </SheetClose>
                         <SheetClose asChild>
@@ -327,21 +324,38 @@ function LanguageSelector({ lang, dictionary }: { lang: Locale, dictionary: any 
         let newPath;
 
         const routeMappings: { [key: string]: { [key: string]: string } } = {
-            'dashboard': { 'es': 'escritorio' },
-            'escritorio': { 'ca': 'dashboard' },
-            'seguiment': { 'es': 'seguimiento' },
-            'seguimiento': { 'ca': 'seguiment' },
-             'login': { 'es': 'acceso' },
-             'acceso': { 'ca': 'login' },
-             'serveis': { 'es': 'servicios' },
-             'servicios': { 'ca': 'serveis' },
-             'sobre-nosaltres': { 'es': 'sobre-nosotros' },
-             'sobre-nosotros': { 'ca': 'sobre-nosaltres' },
-             'avantatges': { 'es': 'ventajas' },
-             'ventajas': { 'ca': 'avantatges' },
-             'contacte': { 'es': 'contacto' },
-             'contacto': { 'ca': 'contacte' },
-             'flota': { 'es': 'flota' },
+            'dashboard': { 'es': 'escritorio', 'en': 'dashboard' },
+            'escritorio': { 'ca': 'dashboard', 'en': 'dashboard' },
+            'seguiment': { 'es': 'seguimiento', 'en': 'tracking' },
+            'seguimiento': { 'ca': 'seguiment', 'en': 'tracking' },
+            'tracking': { 'ca': 'seguiment', 'es': 'seguimiento' },
+            'login': { 'es': 'acceso', 'en': 'login' },
+            'acceso': { 'ca': 'login', 'en': 'login' },
+            'serveis': { 'es': 'servicios', 'en': 'services' },
+            'servicios': { 'ca': 'serveis', 'en': 'services' },
+            'services': { 'ca': 'serveis', 'es': 'servicios' },
+            'sobre-nosaltres': { 'es': 'sobre-nosotros', 'en': 'about-us' },
+            'sobre-nosotros': { 'ca': 'sobre-nosaltres', 'en': 'about-us' },
+            'about-us': { 'ca': 'sobre-nosaltres', 'es': 'sobre-nosotros' },
+            'avantatges': { 'es': 'ventajas', 'en': 'advantages' },
+            'ventajas': { 'ca': 'avantatges', 'en': 'advantages' },
+            'advantages': { 'ca': 'avantatges', 'es': 'ventajas' },
+            'contacte': { 'es': 'contacto', 'en': 'contact' },
+            'contacto': { 'ca': 'contacte', 'en': 'contact' },
+            'contact': { 'ca': 'contacte', 'es': 'contacto' },
+            'flota': { 'es': 'flota', 'en': 'fleet' },
+            'fleet': { 'ca': 'flota', 'es': 'flota' },
+            'cobertura': { 'es': 'cobertura', 'en': 'coverage' },
+            'coverage': { 'ca': 'cobertura', 'es': 'cobertura' },
+            'avis-legal': { 'es': 'aviso-legal', 'en': 'legal-notice' },
+            'aviso-legal': { 'ca': 'avis-legal', 'en': 'legal-notice' },
+            'legal-notice': { 'ca': 'avis-legal', 'es': 'aviso-legal' },
+            'privacitat': { 'es': 'privacidad', 'en': 'privacy-policy' },
+            'privacidad': { 'ca': 'privacitat', 'en': 'privacy-policy' },
+            'privacy-policy': { 'ca': 'privacitat', 'es': 'privacidad' },
+            'cookies': { 'es': 'politica-cookies', 'en': 'cookie-policy' },
+            'politica-cookies': { 'ca': 'cookies', 'en': 'cookie-policy' },
+            'cookie-policy': { 'ca': 'cookies', 'es': 'politica-cookies' }
         };
 
         const firstSegment = restOfPath.split('/')[0];

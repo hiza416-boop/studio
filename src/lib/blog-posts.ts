@@ -1,4 +1,3 @@
-
 import { Locale } from "@/i18n-config";
 
 type PostContent = {
@@ -63,6 +62,26 @@ const posts: Post[] = [
           <p>En conclusión, la optimización de rutas es un proceso dinámico que combina tecnología, análisis de datos y una planificación estratégica. Aplicando estas claves, tu empresa puede lograr una mejora sustancial en la eficiencia, la satisfacción del cliente y la rentabilidad.</p>
         `,
       },
+      en: {
+        title: "5 Keys to Route Optimization in Freight Transport",
+        description: "Discover how technology and strategic planning can reduce costs and improve the efficiency of your shipments.",
+        category: "Logistics",
+        content: `
+          <h2>Introduction to Route Optimization</h2>
+          <p>Route optimization is a critical component in modern logistics management. It's not just about finding the shortest path, but about considering a multitude of variables to achieve maximum efficiency. In this article, we'll explore five fundamental keys to mastering this process.</p>
+          <h3>1. Use Advanced Planning Software</h3>
+          <p>Technology is your best ally. Modern route planning tools use complex algorithms that take into account real-time traffic, delivery windows, vehicle capacity, and road restrictions. Investing in good software can generate a significant return in fuel and time savings.</p>
+          <h3>2. Consolidate Shipments</h3>
+          <p>Grouping multiple shipments into fewer vehicles (Less than Truckload or LTL) is an effective strategy to reduce costs. Good planning allows maximizing the capacity of each truck, decreasing the total number of trips and, therefore, the environmental impact and operational costs.</p>
+          <h3>3. Analyze Historical Data</h3>
+          <p>Your past operations are a gold mine of information. Analyze data such as delivery times, usual delays in certain areas, or traffic peak hours. This analysis will allow you to anticipate problems and design more realistic and efficient routes.</p>
+          <h3>4. Flexibility and Real-Time Adaptation</h3>
+          <p>A planned route shouldn't be inflexible. Equip your vehicles with GPS systems that allow real-time communication. This makes it possible to divert routes to avoid unexpected traffic jams, accidents, or road closures, minimizing delays.</p>
+          <h3>5. Preventive Fleet Maintenance</h3>
+          <p>A broken-down vehicle halfway is one of the biggest enemies of optimization. Implementing a rigorous preventive maintenance plan for the entire fleet ensures that trucks are in optimal condition, reducing the risk of unexpected breakdowns that can ruin the most careful planning.</p>
+          <p>In conclusion, route optimization is a dynamic process that combines technology, data analysis, and strategic planning. By applying these keys, your company can achieve a substantial improvement in efficiency, customer satisfaction, and profitability.</p>
+        `,
+      },
     },
   },
   {
@@ -109,9 +128,28 @@ const posts: Post[] = [
           <p>En Transibèria Logistics, nos tomamos muy en serio la cadena de frío. Nuestra flota de frigoríficos está equipada con la tecnología más avanzada y nuestro personal recibe formación continua para garantizar que tu mercancía llegue siempre en perfectas condiciones.</p>
         `,
       },
+      en: {
+        title: "The Importance of the Cold Chain in Refrigerated Transport",
+        description: "Ensuring the integrity of perishable products is key. Learn about the challenges and best practices of temperature-controlled transport.",
+        category: "Tips",
+        content: `
+          <h2>What is the Cold Chain?</h2>
+          <p>The cold chain refers to the constant temperature control of perishable products, from production to consumption. Breaking this chain, even for a brief period, can compromise the safety, quality, and shelf life of products.</p>
+          <h3>Challenges of Refrigerated Transport</h3>
+          <p>Maintaining a constant temperature during road transport faces several challenges: external weather conditions, door openings during loading and unloading, and the possibility of breakdowns in refrigeration equipment.</p>
+          <h3>Best Practices to Ensure the Cold Chain</h3>
+          <ul>
+            <li><strong>Vehicle Pre-cooling:</strong> Before loading the goods, the truck compartment must reach the required temperature.</li>
+            <li><strong>Continuous Monitoring:</strong> Using sensors and data recording systems (dataloggers) is essential for real-time temperature control and trip history.</li>
+            <li><strong>Proper Airflow:</strong> Correct cargo stowage, leaving spaces for cold air circulation, is crucial for maintaining a homogeneous temperature.</li>
+            <li><strong>Trained Personnel:</strong> Drivers and operators must be aware of the importance of minimizing door openings and acting quickly in case of any temperature alarm.</li>
+          </ul>
+          <p>At Transibèria Logistics, we take the cold chain very seriously. Our refrigerated fleet is equipped with the latest technology, and our personnel receive continuous training to ensure your goods always arrive in perfect condition.</p>
+        `,
+      },
     },
   },
-    {
+  {
     slug: "normativa-adr-mercancias-peligrosas",
     date: "25 de juliol de 2024",
     readingTime: 6,
@@ -157,7 +195,7 @@ const posts: Post[] = [
           <p>El ADR (Acuerdo Europeo sobre Transporte Internacional de Mercancías Peligrosas por Carretera) es el marco normativo que regula cómo se deben transportar este tipo de sustancias para garantizar la seguridad pública y proteger el medio ambiente.</p>
           
           <h3>Clasificación de las mercancías peligrosas</h3>
-          <p>El ADR clasifica las mercancías en diferentes clases según el riesgo que presentan:</p>
+          <p>El ADR clasifica las mercancías en después clases según el riesgo que presentan:</p>
           <ul>
             <li><strong>Clase 1:</strong> Explosivos</li>
             <li><strong>Clase 2:</strong> Gases</li>
@@ -177,6 +215,37 @@ const posts: Post[] = [
           <p>Los vehículos que transportan ADR deben pasar inspecciones técnicas específicas y llevar un equipamiento de seguridad obligatorio, que incluye extintores, calzos para las ruedas, señales de advertencia y equipos de protección individual (EPI) para el conductor.</p>
 
           <p>El transporte de mercancías peligrosas es una operación de alta responsabilidad que requiere conocimiento y rigor. Confiar en una empresa como Transibèria Logistics, con experiencia y certificación en ADR, es la mejor garantía de seguridad y cumplimiento normativo.</p>
+        `
+      },
+      en: {
+        title: "Basic Guide to ADR Regulations for Dangerous Goods",
+        description: "Understanding ADR regulations is fundamental for transporting dangerous goods safely and legally. We explain the key points.",
+        category: "Regulations",
+        content: `
+          <h2>What is ADR?</h2>
+          <p>ADR (European Agreement concerning the International Carriage of Dangerous Goods by Road) is the regulatory framework that governs how these types of substances must be transported to ensure public safety and protect the environment.</p>
+          
+          <h3>Classification of Dangerous Goods</h3>
+          <p>ADR classifies goods into different classes according to the risk they present:</p>
+          <ul>
+            <li><strong>Class 1:</strong> Explosives</li>
+            <li><strong>Class 2:</strong> Gases</li>
+            <li><strong>Class 3:</strong> Flammable liquids</li>
+            <li><strong>Class 4:</strong> Flammable solids</li>
+            <li><strong>Class 5:</strong> Oxidizing substances and organic peroxides</li>
+            <li><strong>Class 6:</strong> Toxic and infectious substances</li>
+            <li><strong>Class 7:</strong> Radioactive material</li>
+            <li><strong>Class 8:</strong> Corrosive substances</li>
+            <li><strong>Class 9:</strong> Miscellaneous dangerous substances and articles</li>
+          </ul>
+
+          <h3>Obligations of the Consignor and the Carrier</h3>
+          <p>Both the sender of the goods and the transporter have clear responsibilities. The consignor must correctly classify, pack, and label the load, in addition to providing the necessary documentation (the transport document). The carrier, for its part, must ensure the vehicle is suitable, carries the correct signage (orange plates), and that the driver has the necessary ADR training.</p>
+          
+          <h3>The Vehicle and Equipment</h3>
+          <p>Vehicles transporting ADR must undergo specific technical inspections and carry mandatory safety equipment, including extinguishers, wheel chocks, warning signs, and personal protective equipment (PPE) for the driver.</p>
+
+          <p>Transporting dangerous goods is a high-responsibility operation that requires knowledge and rigor. Trusting a company like Transibèria Logistics, with experience and ADR certification, is the best guarantee of safety and regulatory compliance.</p>
         `
       },
     }
@@ -221,5 +290,3 @@ export function getPostBySlug(slug: string, lang: Locale): MappedPost | undefine
   }
   return mapPost(post, lang);
 }
-
-    
