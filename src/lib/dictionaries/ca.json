@@ -16,7 +16,8 @@
       { "href": "/contacte", "label": "Contacte" },
       { "href": "/booking", "label": "Comandes" },
       { "href": "/login", "label": "Login" },
-      { "href": "/documents", "label": "Factures" }
+      { "href": "/documents", "label": "Factures" },
+      { "href": "/queixes-i-suggeriments", "label": "Queixes i Suggeriments" }
     ],
     "moreLabel": "Més",
     "openMenu": "Obrir menú",
@@ -231,7 +232,8 @@
       "links": [
         { "href": "/avis-legal", "label": "Avís Legal" },
         { "href": "/privacitat", "label": "Privacitat" },
-        { "href": "/cookies", "label": "Política de Cookies" }
+        { "href": "/cookies", "label": "Política de Cookies" },
+        { "href": "/queixes-i-suggeriments", "label": "Queixes i Suggeriments" }
       ]
     },
     "followUs": {
@@ -359,6 +361,30 @@
     "loading": "Enviant...",
     "success": "Sol·licitud enviada correctament!",
     "error": "Error en enviar la sol·licitud. Torna-ho a provar."
+  },
+  "complaints": {
+    "title": "Queixes i Suggeriments",
+    "subtitle": "La teva opinió ens ajuda a millorar. Si us plau, utilitza aquest formulari per explicar-nos la teva experiència.",
+    "form": {
+      "title": "Formulari de contacte",
+      "fields": {
+        "name": "Nom",
+        "email": "Correu electrònic",
+        "type": "Tipus de petició",
+        "message": "Missatge",
+        "placeholderName": "El teu nom complet",
+        "placeholderEmail": "correu@exemple.com",
+        "placeholderMessage": "Explica'ns els detalls...",
+        "types": {
+          "complaint": "Queixa",
+          "suggestion": "Suggeriment",
+          "other": "Altres"
+        }
+      },
+      "submit": "Enviar petició",
+      "success": "Moltes gràcies! Hem rebut el teu missatge correctament.",
+      "error": "S'ha produït un error en enviar el formulari. Si us plau, intenta-ho de nou més tard."
+    }
   },
   "legal": {
     "legalNotice": {

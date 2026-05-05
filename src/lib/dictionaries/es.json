@@ -16,7 +16,8 @@
       { "href": "/contacto", "label": "Contacto" },
       { "href": "/booking", "label": "Reservas" },
       { "href": "/acceso", "label": "Login" },
-      { "href": "/documents", "label": "Facturas" }
+      { "href": "/documents", "label": "Facturas" },
+      { "href": "/quejas-y-sugerencias", "label": "Quejas y Sugerencias" }
     ],
     "moreLabel": "Más",
     "openMenu": "Abrir menú",
@@ -231,7 +232,8 @@
       "links": [
         { "href": "/aviso-legal", "label": "Aviso Legal" },
         { "href": "/privacidad", "label": "Privacidad" },
-        { "href": "/politica-cookies", "label": "Política de Cookies" }
+        { "href": "/politica-cookies", "label": "Política de Cookies" },
+        { "href": "/quejas-y-sugerencias", "label": "Quejas y Sugerencias" }
       ]
     },
     "followUs": {
@@ -358,6 +360,30 @@
     "loading": "Enviando...",
     "success": "¡Solicitud enviada correctamente!",
     "error": "Error al enviar la solicitud. Inténtalo de nuevo."
+  },
+  "complaints": {
+    "title": "Quejas y Sugerencias",
+    "subtitle": "Tu opinión nos ayuda a mejorar. Por favor, utiliza este formulario para contarnos tu experiencia.",
+    "form": {
+      "title": "Formulario de contacto",
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "type": "Tipo de petición",
+        "message": "Mensaje",
+        "placeholderName": "Tu nombre completo",
+        "placeholderEmail": "correo@ejemplo.com",
+        "placeholderMessage": "Cuéntanos los detalles...",
+        "types": {
+          "complaint": "Queja",
+          "suggestion": "Sugerencia",
+          "other": "Otros"
+        }
+      },
+      "submit": "Enviar petición",
+      "success": "¡Muchas gracias! Hemos recibido tu mensaje correctamente.",
+      "error": "Se ha producido un error al enviar el formulario. Por favor, inténtalo de nuevo más tarde."
+    }
   },
   "legal": {
     "legalNotice": {
